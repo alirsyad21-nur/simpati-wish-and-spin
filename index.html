@@ -8,7 +8,7 @@
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 547 750'%3E%3Cdefs%3E%3CradialGradient id='g' cx='118.5' cy='320' r='450' gradientUnits='userSpaceOnUse'%3E%3Cstop offset='0' stop-color='%23ffcc00'/%3E%3Cstop offset='0.6' stop-color='%23ff0015'/%3E%3Cstop offset='1' stop-color='%23c6000f'/%3E%3C/radialGradient%3E%3C/defs%3E%3Cpath fill='url(%23g)' d='M239.2 0c-2.2 0-5 1-5 4.7 0 3.7 3.8 11.7 3.6 29.9-.2 18.9-4.6 31.8-31 64.2L102 227.2C41.4 301.5.2 335.4 0 416.4c-.2 81 41.4 120.6 102.1 169.5 60.6 48.8 139.2 112.2 200.3 161.8 1.4 1.1 3.1 2.3 5.3 2.3 2.2 0 5-1 5-4.7 0-3.7-4.1-7.4-3.9-25.6.2-18.9 2.1-30.3 28.7-62.6l110-133.4c61-74 98.8-107.1 99-187.1.2-80.1-41.8-123.8-95.5-165.5C380.2 116.2 298 47.1 244.5 2.3 243.1 1.1 241.4 0 239.2 0z'/%3E%3Cpath fill='%23fff' d='M148.4 274.5v33h93.2v215.2c0 30.2 21.5 44 42.6 44 21.1 0 34.5-7 34.5-7s-12.9-10.4-12.9-56.7c-.1-44.9 0-186.4 0-206.3 0-20-23.3-55.9-61.5-55.9h-59.2c-19.4 0-36.6 15.8-36.6 33.8zm136.9-33.8c-1.2 0-2.2 1-2.2 2.2 0 1.2 1.2 2.1 2.2 2.9 4.1 3 16.7 12 22.8 24.3 6 12.3 6.2 23.4 10.1 29.8 3.9 6.4 10.3 7.6 17.1 7.6h48.7c10.8 0 15-7.2 15-15.8v-50.9z'/%3E%3C/svg%3E" />
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
-    /* Official Telkomsel Fonts loaded locally from www.telkomsel.com */
+    /* Official Telkomsel Fonts */
     @font-face {
       font-family: 'TelkomselBatikSans';
       src: url('./assets/fonts/TelkomselBatikSans-Regular.woff2') format('woff2');
@@ -44,8 +44,8 @@
       padding: 0;
       min-height: 100%;
       font-family: 'Poppins', 'TelkomselBatikSans', system-ui, -apple-system, sans-serif;
-      color: #001A41;
-      background: #F6F8FB;
+      color: #FFFFFF;
+      background: #001A41;
       overflow-x: hidden;
     }
 
@@ -53,21 +53,22 @@
       font-family: 'TelkomselBatikSans', 'Poppins', sans-serif;
     }
 
-    /* Refined, Elegant Official SIMPATI Winter-Festive Page Surface (NO spinning sunburst rays) */
-    .elegant-stage-bg {
+    /* Luxurious Official Telkomsel SIMPATI Deep Navy -> Velvet Crimson Festive Backdrop (NO spinning rays) */
+    .simpati-luxury-bg {
       background:
-        radial-gradient(ellipse 65% 42% at 100% 0%, rgba(237, 2, 38, 0.06) 0%, transparent 65%),
-        radial-gradient(ellipse 55% 42% at 0% 100%, rgba(0, 26, 65, 0.06) 0%, transparent 65%),
-        linear-gradient(180deg, #FFFFFF 0%, #FAFBFD 38%, #FFF7F8 76%, #F3F6FA 100%);
+        radial-gradient(ellipse 68% 48% at 88% 8%, rgba(237, 2, 38, 0.34) 0%, transparent 62%),
+        radial-gradient(ellipse 52% 46% at 14% 62%, rgba(253, 162, 43, 0.16) 0%, transparent 60%),
+        radial-gradient(ellipse 64% 52% at 50% 100%, rgba(185, 0, 36, 0.42) 0%, transparent 72%),
+        linear-gradient(155deg, #001A41 0%, #091E4A 26%, #3D0720 64%, #7A001A 100%);
       position: relative;
       min-height: 100vh;
     }
 
-    /* Official Telkomsel Clean White Topbar (matching telkomsel.com/simpati scrolled official header) */
+    /* Official Telkomsel Dark Navy Glass Navbar (matching telkomsel.com/simpati hero header) */
     .tsel-navbar {
-      background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid #E7EBF0;
+      background: rgba(0, 26, 65, 0.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
     }
 
     /* Official SIMPATI Duta Hero Card */
@@ -75,10 +76,9 @@
       position: relative;
       border-radius: 1.75rem;
       overflow: hidden;
-      background:
-        linear-gradient(96deg, rgba(168, 0, 24, 0.92) 0%, rgba(220, 2, 34, 0.84) 48%, rgba(120, 0, 22, 0.94) 100%);
-      box-shadow: 0 20px 50px rgba(0, 26, 65, 0.16);
-      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: linear-gradient(96deg, rgba(168, 0, 24, 0.94) 0%, rgba(220, 2, 34, 0.86) 48%, rgba(0, 26, 65, 0.94) 100%);
+      box-shadow: 0 24px 55px rgba(0, 8, 24, 0.45);
+      border: 1px solid rgba(255, 226, 154, 0.35);
     }
 
     .hero-duta-photo {
@@ -86,12 +86,24 @@
       object-position: left center;
     }
 
-    /* Official Telkomsel Crisp Card (24px radius, #DAE0E9 border) */
+    /* Luxury Frosted Navy-Crimson Glass Arena Card for Spin Wheel */
+    .tsel-wheel-card {
+      background: linear-gradient(160deg, rgba(6, 24, 58, 0.82) 0%, rgba(56, 6, 26, 0.84) 100%);
+      border-radius: 1.75rem;
+      border: 1.5px solid rgba(255, 226, 154, 0.28);
+      box-shadow:
+        0 22px 50px rgba(0, 8, 24, 0.48),
+        inset 0 1px 0 rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(12px);
+    }
+
+    /* Crisp Official Telkomsel White Card for Katalog Hadiah (high-contrast elegance) */
     .tsel-card {
       background: #FFFFFF;
-      border-radius: 1.5rem;
-      border: 1.5px solid #E2E7EF;
-      box-shadow: 0 12px 34px rgba(0, 26, 65, 0.07);
+      color: #001A41;
+      border-radius: 1.75rem;
+      border: 1.5px solid rgba(255, 255, 255, 0.35);
+      box-shadow: 0 22px 50px rgba(0, 8, 24, 0.42);
     }
 
     .tsel-card-navy-top {
@@ -104,37 +116,38 @@
       background: linear-gradient(79.31deg, #ED0226 52%, #FDA22B 100%);
     }
 
-    /* Official Telkomsel Solid Pill CTA (#ED0226) */
+    /* Official Telkomsel Solid Pill CTA (#ED0226 -> Champagne Gold Accent) */
     .tsel-pill-primary {
-      background: linear-gradient(79.31deg, #ED0226 55%, #FF1F3D 100%);
+      background: linear-gradient(79.31deg, #ED0226 48%, #FF1F3D 82%, #FDA22B 100%);
       color: #FFFFFF;
       border-radius: 9999px;
       font-family: 'TelkomselBatikSans', 'Poppins', sans-serif;
-      box-shadow: 0 10px 26px rgba(237, 2, 38, 0.3);
+      border: 1.5px solid rgba(255, 232, 165, 0.6);
+      box-shadow: 0 12px 30px rgba(237, 2, 38, 0.48);
       transition: transform 0.16s ease, box-shadow 0.16s ease, filter 0.16s ease;
     }
     .tsel-pill-primary:hover:not(:disabled) {
-      filter: brightness(1.05);
+      filter: brightness(1.07);
       transform: translateY(-2px);
-      box-shadow: 0 14px 30px rgba(237, 2, 38, 0.38);
+      box-shadow: 0 16px 36px rgba(253, 162, 43, 0.45);
     }
     .tsel-pill-primary:active:not(:disabled) {
       transform: translateY(1px);
     }
     .tsel-pill-primary:disabled {
-      opacity: 0.58;
+      opacity: 0.62;
       cursor: not-allowed;
     }
 
     .btn-ready-glow {
-      animation: softPulse 1.6s ease-in-out infinite;
+      animation: softPulse 1.5s ease-in-out infinite;
     }
     @keyframes softPulse {
-      0%, 100% { box-shadow: 0 10px 26px rgba(237, 2, 38, 0.32), 0 0 0 0 rgba(237, 2, 38, 0.35); }
-      50% { box-shadow: 0 14px 32px rgba(237, 2, 38, 0.48), 0 0 0 10px rgba(237, 2, 38, 0); }
+      0%, 100% { box-shadow: 0 12px 30px rgba(237, 2, 38, 0.5), 0 0 0 0 rgba(253, 162, 43, 0.48); }
+      50% { box-shadow: 0 16px 36px rgba(253, 162, 43, 0.62), 0 0 0 11px rgba(253, 162, 43, 0); }
     }
 
-    /* Refined soft ambient halo behind wheel (stationary & classy, no spinning rays) */
+    /* Soft stationary luxury halo behind wheel (NO rotating beams) */
     .wheel-stage {
       position: relative;
       display: flex;
@@ -144,10 +157,10 @@
     .wheel-stage::before {
       content: "";
       position: absolute;
-      inset: 4%;
+      inset: 2%;
       border-radius: 9999px;
-      background: radial-gradient(circle, rgba(253, 162, 43, 0.24) 0%, rgba(237, 2, 38, 0.12) 55%, transparent 72%);
-      filter: blur(18px);
+      background: radial-gradient(circle, rgba(253, 162, 43, 0.34) 0%, rgba(237, 2, 38, 0.24) 52%, transparent 74%);
+      filter: blur(22px);
       z-index: 0;
       pointer-events: none;
     }
@@ -157,19 +170,18 @@
       100% { opacity: 1; transform: scale(1) translateY(0); }
     }
     .modal-reveal {
-      animation: modalReveal 0.28s cubic-bezier(0.22, 1.15, 0.36, 1) forwards;
+      animation: modalReveal 0.26s cubic-bezier(0.22, 1.15, 0.36, 1) forwards;
     }
 
     @keyframes prizeWonHighlight {
       0%, 100% { background: #FFF8EC; }
-      50% { background: #FFE8B3; }
+      50% { background: #FFE29A; }
     }
     .prize-highlight {
       animation: prizeWonHighlight 0.65s ease-in-out 4;
       border-color: #ED0226 !important;
     }
 
-    /* Delicate twinkling Christmas accent dots on hero rim */
     .twinkle-a { animation: twA 1.8s ease-in-out infinite; }
     .twinkle-b { animation: twB 1.8s ease-in-out infinite; }
     @keyframes twA { 0%, 100% { opacity: 0.95; } 50% { opacity: 0.35; } }
@@ -180,20 +192,19 @@
     ::-webkit-scrollbar-thumb { background: #C8D1DF; border-radius: 999px; }
   </style>
 </head>
-<body class="elegant-stage-bg">
-  <!-- Subtle Falling Snowflakes Canvas (Clean, Calm, Elegant — NO spinning light beams) -->
+<body class="simpati-luxury-bg">
+  <!-- Subtle Falling Champagne-Gold Snowflakes & Stationary Portal Motif Canvas -->
   <canvas id="snowCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
   <!-- Celebration Confetti Canvas -->
   <canvas id="fxCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-40"></canvas>
 
-  <!-- Official Telkomsel Clean White Top Navigation Bar -->
+  <!-- Official Telkomsel Dark Navy Glass Top Navigation Bar -->
   <header class="tsel-navbar sticky top-0 z-30 w-full">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-      <!-- Left: Official Telkomsel Wordmark + Melayani Sepenuh Hati + SIMPATI Official Logo -->
+      <!-- Left: Official Telkomsel Wordmark (White) + Melayani Sepenuh Hati + SIMPATI Official Logo -->
       <div class="flex items-center gap-3 sm:gap-4 min-w-0">
         <div class="flex items-center gap-2 shrink-0">
-          <!-- Official Telkomsel Portal Icon -->
-          <svg viewBox="0 0 546.38213 749.99997" class="w-6 h-8 shrink-0" aria-label="Telkomsel">
+          <svg viewBox="0 0 546.38213 749.99997" class="w-6 h-8 shrink-0 drop-shadow" aria-label="Telkomsel">
             <defs>
               <linearGradient id="tselPortalBase">
                 <stop offset="0" stop-color="#ffcc00"/>
@@ -206,8 +217,7 @@
             <path fill="#ffffff" d="m 148.446,274.50713 v 32.98937 h 93.19812 v 215.18002 c 0,30.21052 21.52656,43.99121 42.6123,43.99121 21.08574,-3e-5 34.46011,-7.02226 34.46011,-7.02226 0,0 -12.85901,-10.41042 -12.91457,-56.67914 -0.0541,-44.8745 -0.005,-186.37462 0,-206.33283 0.005,-19.95819 -23.26089,-55.89411 -61.54365,-55.89401 l -59.1671,1.8e-4 c -19.39177,8e-5 -36.64521,15.79437 -36.64521,33.76746 z m 136.87333,-33.76764 c -1.22227,0 -2.20563,0.98337 -2.20563,2.20562 0,1.22228 1.2261,2.12897 2.20563,2.85999 4.05896,3.02919 16.70962,11.99788 22.75067,24.26826 6.04104,12.27036 6.18525,23.40585 10.11027,29.83819 3.92504,6.4323 10.33071,7.58495 17.10558,7.58495 h 48.70888 c 10.76298,0 14.99251,-7.2338 14.99251,-15.81376 v -50.94325 z"/>
           </svg>
           <div class="flex flex-col leading-none">
-            <!-- Official Telkomsel Wordmark SVG in Telkomsel Red -->
-            <svg viewBox="0 0 1000 171" class="h-4 sm:h-5 w-auto text-[#ED0226]" aria-label="Telkomsel">
+            <svg viewBox="0 0 1000 171" class="h-4 sm:h-5 w-auto text-white" aria-label="Telkomsel">
               <g fill="currentColor" transform="matrix(1.333335,0,0,1.333335,-5.9322019e-4,0)">
                 <path d="m 362.40515,81.875715 c 0,14.957227 -9.34509,25.045565 -22.22342,25.045565 -12.87834,0 -22.5969,-9.621107 -22.5969,-25.045565 0,-15.424427 9.40702,-25.04619 22.5969,-25.04619 13.18987,0 22.22342,10.088961 22.22342,25.04619 z M 340.1824,35.71385 c -27.63466,-0.04256 -46.99191,19.7128 -46.95428,46.162513 0.0376,26.449707 19.00584,46.357997 46.95428,46.346987 27.94844,-0.011 46.51481,-20.19568 46.5165,-46.346987 0.002,-26.151305 -18.88185,-46.119989 -46.5165,-46.162513 z"/>
                 <path d="m 120.07423,35.713785 c -13.31035,-0.02485 -23.313527,4.101573 -31.897361,12.359104 -8.583835,8.257531 -13.436767,19.56751 -13.417317,35.175343 0.01912,15.607822 6.602847,27.422018 15.146286,34.320038 8.543437,6.89802 18.753752,10.65696 33.129522,10.65509 14.37576,-0.002 25.48909,-5.21702 31.17122,-8.7637 V 98.306576 c -3.94285,3.345204 -15.98562,9.892664 -28.05549,9.892664 -12.06986,0 -24.53205,-4.03127 -27.596918,-18.975655 h 61.093748 c 0.29524,-2.346314 0.8336,-5.879948 0.82113,-9.590847 -0.0407,-12.068011 -2.65392,-20.079235 -8.83851,-28.658671 -6.18459,-8.579437 -18.24597,-15.235455 -31.55631,-15.260282 z m -1.15453,18.373423 c 5.6266,0 9.52948,1.778574 12.54023,4.940174 3.01076,3.161608 5.06181,7.875497 5.39055,12.94444 H 98.992544 c 1.035006,-4.438614 2.230346,-7.624468 5.564686,-11.515225 3.33434,-3.890757 8.73577,-6.369389 14.36247,-6.369389 z"/>
@@ -220,35 +230,36 @@
                 <path d="M 720.60053,1.010467e-4 V 111.44304 c 0,11.52388 8.21137,16.78055 16.2546,16.78055 8.04314,-1e-5 13.14485,-2.67866 13.14485,-2.67866 0,0 -4.90513,-3.97108 -4.92633,-21.6204 -0.0208,-17.117487 0,-81.474493 0,-89.087598 0,-7.6131067 -4.85526,-14.8368309533 -13.8133,-14.8368309533 z"/>
               </g>
             </svg>
-            <span class="text-[9px] sm:text-[10px] italic text-[#5E6674] tracking-wide mt-0.5 text-right">
-              Melayani Sepenuh H<span class="text-[#ED0226]">♥</span>ti
+            <span class="text-[9px] sm:text-[10px] italic text-white/80 tracking-wide mt-0.5 text-right">
+              Melayani Sepenuh H<span class="text-[#FF0025]">♥</span>ti
             </span>
           </div>
         </div>
 
-        <span class="h-6 w-px bg-[#DAE0E9]"></span>
+        <span class="h-6 w-px bg-white/20"></span>
 
-        <!-- Official SIMPATI Logo SVG -->
         <div class="flex items-center gap-2 shrink-0">
-          <svg viewBox="0 0 237.06666 91.016666" class="h-6 sm:h-7 w-auto rounded-[4px] shadow-sm" aria-label="SIMPATI">
-            <g transform="translate(7.76969,-129.68706)">
-              <rect fill="#ff0025" width="237.06668" height="91.016678" x="-7.76969" y="129.68706"/>
-              <path fill="#ffffff" d="m 207.28766,138.33149 v 73.71747 h 12.95321 v -73.71747 z"/>
-              <path fill="#ffffff" d="m 168.46732,138.33149 v 12.03855 h 11.71815 v 61.67892 h 12.95373 v -61.67892 h 11.72021 v -12.03855 z"/>
-              <path fill="#ffffff" d="m 144.36804,138.33149 -11.69334,73.71747 h 12.06696 l 1.93684,-13.0545 h 12.25506 l 1.93477,13.0545 h 13.08602 l -11.69334,-73.71747 z m 8.3876,19.56728 4.38888,29.57133 h -8.78034 z"/>
-              <path fill="#ffffff" d="m 105.68229,138.33149 v 73.71747 h 12.95302 v -23.77632 c 17.9989,0 22.312,-16.09218 22.312,-24.97058 0,-8.8784 -4.31265,-24.97057 -22.312,-24.97057 z m 12.95302,13.15557 c 6.00185,0 9.3,5.16479 9.3,11.815 0,6.65021 -3.30001,11.815 -9.3,11.815 z"/>
-              <path fill="#ffffff" d="m 53.130281,138.33149 v 73.71747 h 11.525912 v -41.08018 l 6.746358,41.08018 h 12.087634 l 6.124174,-40.80526 v 40.80526 H 101.95521 V 138.33149 H 84.740755 l -6.926709,46.2964 -7.47913,-46.2964 z"/>
-              <path fill="#ffffff" d="m 36.687116,138.33149 v 73.71747 h 12.953215 v -73.71747 z"/>
-              <path fill="#ffffff" d="m 19.11239,137.50932 c -5.602211,0 -10.0077177,1.65947 -12.9806029,5.02398 -2.9651272,3.28731 -4.3992147,7.98682 -4.3992147,13.94902 0,10.98522 5.6102096,16.81498 12.8646496,23.34691 6.751063,6.07868 9.044045,9.78738 9.044045,14.79168 0,2.20723 -0.464162,3.73286 -1.248503,4.67672 -0.78434,0.94387 -1.924168,1.43402 -3.687113,1.43402 -1.762943,0 -2.904323,-0.49015 -3.688664,-1.43402 -0.784341,-0.94386 -1.248503,-2.46949 -1.248503,-4.67672 v -6.02082 H 1.4256144 v 5.30045 c 0,5.96999 1.4755711,10.70698 4.5092854,14.05858 l 0.00207,0.004 0.00413,0.004 c 3.0418167,3.2875 7.4714232,4.90409 13.0700032,4.90409 5.59858,0 10.028187,-1.61659 13.070004,-4.90409 l 0.0041,-0.004 0.0021,-0.004 c 3.033715,-3.3516 4.507735,-8.08859 4.507735,-14.05858 0,-10.6037 -5.315611,-16.55107 -12.864184,-23.34784 -7.938995,-7.14831 -9.04657,-10.51201 -9.04657,-14.79046 0,-2.35315 0.473501,-3.91609 1.211295,-4.76663 l 0.0098,-0.01 0.0078,-0.0103 c 0.776334,-0.9509 1.853289,-1.42782 3.504696,-1.42782 1.651408,0 2.729914,0.47692 3.506246,1.42782 l 0.0078,0.0103 0.0098,0.01 c 0.737793,0.85054 1.209228,2.41348 1.209228,4.76663 v 3.86075 h 12.342916 v -3.14089 c 0,-5.9622 -1.433571,-10.6617 -4.398698,-13.94902 -2.972885,-3.36451 -7.380458,-5.02347 -12.98267,-5.02347 z"/>
-            </g>
-          </svg>
-          <span class="hidden sm:inline-block font-tsel text-xs font-bold text-[#001A41] tracking-wide">#TerbaikUntukmu</span>
+          <div class="bg-white p-0.5 rounded-[5px] shadow">
+            <svg viewBox="0 0 237.06666 91.016666" class="h-5 sm:h-6 w-auto block rounded-[3px]" aria-label="SIMPATI">
+              <g transform="translate(7.76969,-129.68706)">
+                <rect fill="#ff0025" width="237.06668" height="91.016678" x="-7.76969" y="129.68706"/>
+                <path fill="#ffffff" d="m 207.28766,138.33149 v 73.71747 h 12.95321 v -73.71747 z"/>
+                <path fill="#ffffff" d="m 168.46732,138.33149 v 12.03855 h 11.71815 v 61.67892 h 12.95373 v -61.67892 h 11.72021 v -12.03855 z"/>
+                <path fill="#ffffff" d="m 144.36804,138.33149 -11.69334,73.71747 h 12.06696 l 1.93684,-13.0545 h 12.25506 l 1.93477,13.0545 h 13.08602 l -11.69334,-73.71747 z m 8.3876,19.56728 4.38888,29.57133 h -8.78034 z"/>
+                <path fill="#ffffff" d="m 105.68229,138.33149 v 73.71747 h 12.95302 v -23.77632 c 17.9989,0 22.312,-16.09218 22.312,-24.97058 0,-8.8784 -4.31265,-24.97057 -22.312,-24.97057 z m 12.95302,13.15557 c 6.00185,0 9.3,5.16479 9.3,11.815 0,6.65021 -3.30001,11.815 -9.3,11.815 z"/>
+                <path fill="#ffffff" d="m 53.130281,138.33149 v 73.71747 h 11.525912 v -41.08018 l 6.746358,41.08018 h 12.087634 l 6.124174,-40.80526 v 40.80526 H 101.95521 V 138.33149 H 84.740755 l -6.926709,46.2964 -7.47913,-46.2964 z"/>
+                <path fill="#ffffff" d="m 36.687116,138.33149 v 73.71747 h 12.953215 v -73.71747 z"/>
+                <path fill="#ffffff" d="m 19.11239,137.50932 c -5.602211,0 -10.0077177,1.65947 -12.9806029,5.02398 -2.9651272,3.28731 -4.3992147,7.98682 -4.3992147,13.94902 0,10.98522 5.6102096,16.81498 12.8646496,23.34691 6.751063,6.07868 9.044045,9.78738 9.044045,14.79168 0,2.20723 -0.464162,3.73286 -1.248503,4.67672 -0.78434,0.94387 -1.924168,1.43402 -3.687113,1.43402 -1.762943,0 -2.904323,-0.49015 -3.688664,-1.43402 -0.784341,-0.94386 -1.248503,-2.46949 -1.248503,-4.67672 v -6.02082 H 1.4256144 v 5.30045 c 0,5.96999 1.4755711,10.70698 4.5092854,14.05858 l 0.00207,0.004 0.00413,0.004 c 3.0418167,3.2875 7.4714232,4.90409 13.0700032,4.90409 5.59858,0 10.028187,-1.61659 13.070004,-4.90409 l 0.0041,-0.004 0.0021,-0.004 c 3.033715,-3.3516 4.507735,-8.08859 4.507735,-14.05858 0,-10.6037 -5.315611,-16.55107 -12.864184,-23.34784 -7.938995,-7.14831 -9.04657,-10.51201 -9.04657,-14.79046 0,-2.35315 0.473501,-3.91609 1.211295,-4.76663 l 0.0098,-0.01 0.0078,-0.0103 c 0.776334,-0.9509 1.853289,-1.42782 3.504696,-1.42782 1.651408,0 2.729914,0.47692 3.506246,1.42782 l 0.0078,0.0103 0.0098,0.01 c 0.737793,0.85054 1.209228,2.41348 1.209228,4.76663 v 3.86075 h 12.342916 v -3.14089 c 0,-5.9622 -1.433571,-10.6617 -4.398698,-13.94902 -2.972885,-3.36451 -7.380458,-5.02347 -12.98267,-5.02347 z"/>
+              </g>
+            </svg>
+          </div>
+          <span class="hidden sm:inline-block font-tsel text-xs font-bold text-[#FFE29A] tracking-wide">#TerbaikUntukmu</span>
         </div>
       </div>
 
       <!-- Right: Clean Festive Official Campaign Badge (No audio/admin buttons!) -->
       <div class="flex items-center gap-2 shrink-0">
-        <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#FFF4F5] border border-[#ED0226]/20 text-xs font-bold text-[#ED0226] font-tsel">
+        <span class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/10 border border-[#FFE29A]/40 text-xs font-bold text-[#FFE29A] font-tsel">
           <span>🎄</span>
           <span class="hidden sm:inline">Telkomsel Siaga •</span>
           <span>Natal &amp; Tahun Baru</span>
@@ -259,17 +270,14 @@
 
   <!-- Main Content -->
   <main class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 pt-5 pb-12 space-y-6">
-    <!-- HERO SECTION: Official SIMPATI Red Banner Featuring Duta Modjo (BA SIMPATI) + Elegant Christmas Motif -->
+    <!-- HERO SECTION: Official SIMPATI Red Banner Featuring Duta Modjo -->
     <section class="simpati-hero-card">
-      <!-- Real Official SIMPATI Duta Modjo Photo Banner as Background Layer -->
       <img src="./assets/img/duta-simpati-banner.webp"
            alt="Duta Modjo — Brand Ambassador SIMPATI Telkomsel"
            class="hero-duta-photo absolute inset-0 w-full h-full object-cover select-none pointer-events-none" />
-      <!-- Smooth Left-to-Right Editorial Scrim keeping Duta Crisp on Left and Typography Ultra-Legible on Center/Right -->
       <div class="absolute inset-0 pointer-events-none"
            style="background: linear-gradient(90deg, rgba(145, 0, 18, 0.08) 0%, rgba(145, 0, 18, 0.25) 28%, rgba(110, 0, 22, 0.84) 52%, rgba(0, 26, 65, 0.92) 100%);"></div>
 
-      <!-- Delicate Luxury Christmas Pine & Champagne-Gold Twinkle Trim along Top Edge -->
       <svg viewBox="0 0 1200 28" preserveAspectRatio="none" class="absolute top-0 inset-x-0 w-full h-6 pointer-events-none opacity-90" aria-hidden="true">
         <path d="M0,0 Q200,22 400,4 Q600,22 800,4 Q1000,22 1200,0" fill="none" stroke="#FFE29A" stroke-width="1.6" opacity="0.65"/>
         <circle cx="140" cy="11" r="3.2" fill="#FFE29A" class="twinkle-a"/>
@@ -280,16 +288,14 @@
         <circle cx="1040" cy="11" r="3.2" fill="#FFFFFF" class="twinkle-b"/>
       </svg>
 
-      <div class="relative z-10 grid grid-cols-1 md:grid-cols-12 items-center min-h-[195px] sm:min-h-[225px] px-5 py-5 sm:px-8 sm:py-6 gap-4">
-        <!-- Left Spacer showcasing Duta Modjo (with subtle BA caption on desktop) -->
-        <div class="md:col-span-5 flex flex-col justify-end h-full min-h-[115px] md:min-h-[175px]">
-          <div class="inline-flex items-center gap-2 self-start px-3 py-1 rounded-full bg-[#001A41]/75 backdrop-blur-md border border-white/25 text-[11px] text-white font-semibold mt-auto">
+      <div class="relative z-10 grid grid-cols-1 md:grid-cols-12 items-center min-h-[190px] sm:min-h-[220px] px-5 py-5 sm:px-8 sm:py-6 gap-4">
+        <div class="md:col-span-5 flex flex-col justify-end h-full min-h-[115px] md:min-h-[170px]">
+          <div class="inline-flex items-center gap-2 self-start px-3 py-1 rounded-full bg-[#001A41]/78 backdrop-blur-md border border-white/25 text-[11px] text-white font-semibold mt-auto">
             <span class="w-1.5 h-1.5 rounded-full bg-[#FFCC00]"></span>
             <span>Duta Modjo • Brand Ambassador SIMPATI</span>
           </div>
         </div>
 
-        <!-- Right: Eccentric yet Ultra-Elegant Campaign Title & Promo Eligibility -->
         <div class="md:col-span-7 text-white space-y-2.5 md:pl-4">
           <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur-md border border-white/25 text-[11px] sm:text-xs font-bold tracking-wider uppercase text-[#FFE29A] font-tsel">
             ✨ Edisi Spesial Natal &amp; Tahun Baru
@@ -315,26 +321,26 @@
 
     <!-- MAIN 2-COLUMN STAGE -->
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-      <!-- LEFT / CENTER: Elegant Spin Wheel Showcase -->
-      <section class="lg:col-span-7 tsel-card p-5 sm:p-7 flex flex-col items-center relative overflow-hidden">
+      <!-- LEFT / CENTER: Luxury Navy-Crimson Glass Spin Wheel Showcase -->
+      <section class="lg:col-span-7 tsel-wheel-card p-5 sm:p-7 flex flex-col items-center relative overflow-hidden">
         <!-- Subtle Official Telkomsel Portal Watermark inside Card -->
-        <svg viewBox="0 0 546.38213 749.99997" class="absolute -left-16 -bottom-20 h-72 w-auto opacity-[0.035] pointer-events-none select-none" aria-hidden="true">
-          <path fill="#ED0226" d="M 239.18524,8.122638e-4 C 237.00921,0.03699893 234.21299,1.0099311 234.18531,4.7381027 c -0.0261,3.7281715 3.83341,11.6683073 3.61981,29.8897263 -0.22201,18.932079 -4.55988,31.807717 -30.99303,64.197093 L 102.03332,227.21363 C 41.402212,301.5068 0.19031833,335.38515 6.4806583e-4,416.42779 -0.1890222,497.47042 41.434291,537.07248 102.07697,585.88555 c 60.64265,48.81307 139.20175,112.18605 200.31649,161.82617 1.38715,1.12671 3.11518,2.3237 5.29123,2.28745 2.17603,-0.0362 4.973,-1.00912 4.99993,-4.73729 0.0261,-3.7282 -4.1438,-7.38948 -3.9302,-25.6109 0.22201,-18.93208 2.06124,-30.31757 28.65762,-62.57306 L 447.42999,523.65075 C 508.43548,449.66474 546.19206,416.58 546.38147,336.50664 546.57088,256.43329 504.5964,212.70914 450.86143,171.03009 380.17574,116.20339 298.01497,47.074182 244.47648,2.2882657 243.10578,1.1416375 241.36129,-0.035407 239.18524,8.122638e-4 Z"/>
+        <svg viewBox="0 0 546.38213 749.99997" class="absolute -left-16 -bottom-20 h-72 w-auto pointer-events-none select-none" style="opacity:0.06;" aria-hidden="true">
+          <path fill="#FFCC00" d="M 239.18524,8.122638e-4 C 237.00921,0.03699893 234.21299,1.0099311 234.18531,4.7381027 c -0.0261,3.7281715 3.83341,11.6683073 3.61981,29.8897263 -0.22201,18.932079 -4.55988,31.807717 -30.99303,64.197093 L 102.03332,227.21363 C 41.402212,301.5068 0.19031833,335.38515 6.4806583e-4,416.42779 -0.1890222,497.47042 41.434291,537.07248 102.07697,585.88555 c 60.64265,48.81307 139.20175,112.18605 200.31649,161.82617 1.38715,1.12671 3.11518,2.3237 5.29123,2.28745 2.17603,-0.0362 4.973,-1.00912 4.99993,-4.73729 0.0261,-3.7282 -4.1438,-7.38948 -3.9302,-25.6109 0.22201,-18.93208 2.06124,-30.31757 28.65762,-62.57306 L 447.42999,523.65075 C 508.43548,449.66474 546.19206,416.58 546.38147,336.50664 546.57088,256.43329 504.5964,212.70914 450.86143,171.03009 380.17574,116.20339 298.01497,47.074182 244.47648,2.2882657 243.10578,1.1416375 241.36129,-0.035407 239.18524,8.122638e-4 Z"/>
         </svg>
 
-        <!-- Active Customer Bar -->
-        <div class="relative z-10 w-full rounded-2xl bg-[#F6F8FB] border border-[#E2E7EF] px-4 py-3 mb-5 flex flex-wrap items-center justify-between gap-2.5">
+        <!-- Active Customer Bar (Dark Glass) -->
+        <div class="relative z-10 w-full rounded-2xl bg-white/10 border border-white/18 px-4 py-3 mb-5 flex flex-wrap items-center justify-between gap-2.5">
           <div class="flex items-center gap-3 min-w-0">
-            <div id="playerStatusDot" class="w-2.5 h-2.5 rounded-full bg-[#FDA22B] shrink-0"></div>
+            <div id="playerStatusDot" class="w-2.5 h-2.5 rounded-full bg-[#FFCC00] shrink-0"></div>
             <div class="min-w-0">
-              <div class="text-[11px] font-bold uppercase tracking-wider text-[#757F90]">Nomor Pelanggan Aktif</div>
-              <div id="playerStatusText" class="font-tsel text-sm sm:text-base font-bold text-[#001A41] truncate">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-white/70">Nomor Pelanggan Aktif</div>
+              <div id="playerStatusText" class="font-tsel text-sm sm:text-base font-bold text-white truncate">
                 Silakan masukkan Nomor HP untuk memutar roda
               </div>
             </div>
           </div>
           <button id="btnOpenPhoneModal" type="button"
-            class="px-4 py-2 rounded-full bg-white hover:bg-[#FFF5F6] border border-[#ED0226] text-xs font-bold text-[#ED0226] font-tsel cursor-pointer transition">
+            class="px-4 py-2 rounded-full bg-white hover:bg-[#FFF5F6] text-xs font-bold text-[#ED0226] font-tsel shadow cursor-pointer transition">
             Input Nomor HP
           </button>
         </div>
@@ -343,10 +349,9 @@
         <div id="wheelStage" class="wheel-stage w-full max-w-[400px] sm:max-w-[445px] aspect-square my-1">
           <canvas id="wheelCanvas" class="relative z-10 w-full h-full block cursor-pointer" aria-label="Roda Undian SIMPATI Wish & Spin"></canvas>
 
-          <!-- Elegant Official Telkomsel Center SPIN Medallion -->
           <button id="wheelHubBtn" type="button" aria-label="Putar Roda Undian"
             class="absolute z-20 w-[24.5%] h-[24.5%] rounded-full flex flex-col items-center justify-center cursor-pointer transition-transform duration-200 hover:scale-105 active:scale-95"
-            style="background: radial-gradient(circle at 35% 28%, #FFFFFF 0%, #FFFBF5 72%, #F3E8D8 100%); border: 3.5px solid #FDA22B; box-shadow: 0 0 0 4px #FFFFFF, 0 0 0 6px #ED0226, 0 12px 26px rgba(0, 26, 65, 0.34);">
+            style="background: radial-gradient(circle at 35% 28%, #FFFFFF 0%, #FFFBF5 72%, #F3E8D8 100%); border: 3.5px solid #FDA22B; box-shadow: 0 0 0 4px #FFFFFF, 0 0 0 6px #ED0226, 0 12px 26px rgba(0, 12, 34, 0.55);">
             <svg viewBox="0 0 546.38213 749.99997" class="w-[34%] h-auto block mb-0.5">
               <defs>
                 <radialGradient id="tselHubPortal" href="#tselPortalBase" cx="118.5562" cy="320.02252" fx="118.5562" fy="320.02252" r="83.7994" gradientTransform="matrix(5.1899738,-2.7817921,2.3691345,4.4200801,-1293.2326,-514.82443)" gradientUnits="userSpaceOnUse"/>
@@ -360,23 +365,21 @@
           </button>
         </div>
 
-        <!-- Elegant Primary Spin Button -->
         <div class="relative z-10 w-full max-w-sm mt-5 flex flex-col items-center gap-2.5">
           <button id="btnSpin" type="button"
             class="tsel-pill-primary w-full py-3.5 px-7 text-base sm:text-lg font-bold tracking-wide cursor-pointer flex items-center justify-center gap-2 whitespace-nowrap">
             <span id="btnSpinText">Putar Roda Keberuntungan</span>
             <svg viewBox="0 0 16 16" class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 3l5 5-5 5" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </button>
-          <p class="text-xs text-[#757F90] text-center">
-            Berlaku untuk pembelian Paket SIMPATI atau Pulsa Telkomsel minimal <strong class="text-[#001A41]">Rp 100.000</strong>
+          <p class="text-xs text-white/80 text-center">
+            Berlaku untuk pembelian Paket SIMPATI atau Pulsa Telkomsel minimal <strong class="text-[#FFE29A]">Rp 100.000</strong>
           </p>
         </div>
       </section>
 
-      <!-- RIGHT: Clean Customer-Facing Katalog Hadiah & Pemenang Terbaru -->
+      <!-- RIGHT: Crisp Official Katalog Hadiah & Pemenang Terbaru -->
       <aside class="lg:col-span-5 space-y-5">
         <div class="tsel-card overflow-hidden">
-          <!-- Official Telkomsel Navy Header -->
           <div class="tsel-card-navy-top px-5 py-4 text-white">
             <svg viewBox="0 0 546.38213 749.99997" class="absolute -right-5 -top-6 h-28 w-auto pointer-events-none" style="opacity:0.14;" aria-hidden="true">
               <path fill="#FFCC00" d="M 239.18524,8.122638e-4 C 237.00921,0.03699893 234.21299,1.0099311 234.18531,4.7381027 c -0.0261,3.7281715 3.83341,11.6683073 3.61981,29.8897263 -0.22201,18.932079 -4.55988,31.807717 -30.99303,64.197093 L 102.03332,227.21363 C 41.402212,301.5068 0.19031833,335.38515 6.4806583e-4,416.42779 -0.1890222,497.47042 41.434291,537.07248 102.07697,585.88555 c 60.64265,48.81307 139.20175,112.18605 200.31649,161.82617 1.38715,1.12671 3.11518,2.3237 5.29123,2.28745 2.17603,-0.0362 4.973,-1.00912 4.99993,-4.73729 0.0261,-3.7282 -4.1438,-7.38948 -3.9302,-25.6109 0.22201,-18.93208 2.06124,-30.31757 28.65762,-62.57306 L 447.42999,523.65075 C 508.43548,449.66474 546.19206,416.58 546.38147,336.50664 546.57088,256.43329 504.5964,212.70914 450.86143,171.03009 380.17574,116.20339 298.01497,47.074182 244.47648,2.2882657 243.10578,1.1416375 241.36129,-0.035407 239.18524,8.122638e-4 Z"/>
@@ -394,7 +397,6 @@
           </div>
           <div class="tsel-red-amber-stripe h-1 w-full"></div>
 
-          <!-- Clean Customer Tabs -->
           <div class="flex border-b border-[#E7EBF0] bg-[#FAFBFD]">
             <button id="tabStock" type="button"
               class="flex-1 py-3 px-4 font-tsel text-xs sm:text-sm font-bold text-[#ED0226] border-b-[3px] border-[#ED0226] bg-white cursor-pointer transition">
@@ -406,7 +408,6 @@
             </button>
           </div>
 
-          <!-- TAB 1: Sisa Hadiah & QTY (Clean Customer View — NO music level labels) -->
           <div id="panelStock" class="p-4 sm:p-5 bg-white">
             <div class="flex items-center justify-between gap-2 mb-3.5 pb-3 border-b border-[#EEF1F4]">
               <div>
@@ -428,7 +429,6 @@
             </div>
           </div>
 
-          <!-- TAB 2: Pemenang Terbaru (Masked Last 5 Digits: XXXXX) -->
           <div id="panelHistory" class="p-4 sm:p-5 bg-white hidden">
             <div id="historyList" class="space-y-2.5 max-h-[430px] overflow-y-auto pr-1">
               <div class="text-center py-8 text-xs text-[#757F90]">
@@ -438,16 +438,16 @@
           </div>
         </div>
 
-        <!-- Elegant Official Promo Note -->
-        <div class="tsel-card p-4 sm:p-5 bg-gradient-to-br from-[#FFFFFF] to-[#FAFBFD]">
+        <!-- Promo Note Card (Frosted Navy Glass) -->
+        <div class="tsel-wheel-card p-4 sm:p-5">
           <div class="flex items-start gap-3.5">
-            <div class="w-10 h-10 rounded-2xl bg-[#FFF3F4] border border-[#ED0226]/15 flex items-center justify-center shrink-0 text-lg">
+            <div class="w-10 h-10 rounded-2xl bg-white/12 border border-[#FFE29A]/35 flex items-center justify-center shrink-0 text-lg">
               🎄
             </div>
-            <div class="text-xs text-[#5E6674] space-y-1 leading-relaxed">
-              <div class="font-tsel text-sm font-bold text-[#001A41]">Cara Ikut SIMPATI Wish &amp; Spin</div>
+            <div class="text-xs text-white/85 space-y-1 leading-relaxed">
+              <div class="font-tsel text-sm font-bold text-[#FFE29A]">Cara Ikut SIMPATI Wish &amp; Spin</div>
               <p>
-                Lakukan pembelian <strong class="text-[#001A41]">Paket Data SIMPATI atau Pulsa Telkomsel minimal Rp 100.000</strong>, masukkan nomor HP Anda saat klik tombol putar, dan langsung raih hadiah spesial akhir tahun!
+                Lakukan pembelian <strong class="text-white">Paket Data SIMPATI atau Pulsa Telkomsel minimal Rp 100.000</strong>, masukkan nomor HP Anda saat klik tombol putar, dan langsung raih hadiah spesial akhir tahun!
               </p>
             </div>
           </div>
@@ -456,8 +456,8 @@
     </div>
   </main>
 
-  <!-- MODAL 1: Notifikasi Input Nomor HP Pelanggan (Official SIMPATI Style) -->
-  <div id="phoneModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#001A41]/65 backdrop-blur-sm">
+  <!-- MODAL 1: Notifikasi Input Nomor HP Pelanggan -->
+  <div id="phoneModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#001A41]/75 backdrop-blur-sm">
     <div class="modal-reveal w-full max-w-md rounded-3xl overflow-hidden bg-white text-[#001A41] border border-[#E2E7EF] shadow-2xl">
       <div class="px-6 py-4 text-white flex items-center justify-between"
            style="background: linear-gradient(76.81deg, #B90024 15%, #ED0226 70%, #FD195E 100%);">
@@ -525,9 +525,8 @@
   </div>
 
   <!-- MODAL 2: Elegant Winner Celebration Modal Featuring Duta Modjo Cutout -->
-  <div id="winModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#001A41]/70 backdrop-blur-sm">
-    <div class="modal-reveal w-full max-w-md rounded-3xl overflow-hidden bg-white text-[#001A41] border border-[#E2E7EF] shadow-2xl text-center">
-      <!-- Elegant Gradient Header with Duta Modjo Cutout -->
+  <div id="winModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#001A41]/78 backdrop-blur-sm">
+    <div class="modal-reveal w-full max-w-md rounded-3xl overflow-hidden bg-white text-[#001A41] border border-[#FFE29A]/60 shadow-2xl text-center">
       <div class="relative pt-5 px-5 pb-0 text-white overflow-hidden"
            style="background: linear-gradient(125deg, #B90024 0%, #ED0226 55%, #001A41 100%);">
         <div id="winBanner" class="font-tsel text-xs sm:text-sm font-bold uppercase tracking-widest text-[#FFE29A] mb-2">
@@ -543,9 +542,7 @@
       <div class="p-6 space-y-4">
         <div>
           <div class="text-xs font-bold uppercase tracking-wider text-[#757F90] mb-1">Hadiah Anda</div>
-          <h2 id="winPrizeName" class="font-tsel text-2xl sm:text-3xl font-bold text-[#ED0226] leading-tight">
-            —
-          </h2>
+          <h2 id="winPrizeName" class="font-tsel text-2xl sm:text-3xl font-bold text-[#ED0226] leading-tight">—</h2>
         </div>
 
         <div class="rounded-2xl bg-[#F6F8FB] border border-[#E2E7EF] p-3.5 space-y-1">
@@ -568,8 +565,10 @@
 
   <script>
     // =========================================================================
-    // 1. LIVE STATE SYNCED WITH GOOGLE SHEET VIA /api/state & /api/spin
+    // 1. LIVE GOOGLE APPS SCRIPT 2-WAY SYNC CONFIG
     // =========================================================================
+    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyf20AAXyIXOLb1ci7bXF6_IaSG_sBB5kmlryK38cZvOgVnxCAmQBbBRuNbNV9O6aQSmg/exec";
+
     let livePrizes = [];
     let liveWinners = [];
     let totalWinnersCount = 0;
@@ -579,20 +578,18 @@
     let pointerKick = 0;
     let lastPinIndex = null;
     let bulbMode = "idle"; // idle | spin | win-high | win-mid | win-low
-    let lastWonPrizeName = null;
 
-    // Refined Telkomsel SIMPATI Palette cycling cleanly for ANY dynamic number of prizes
     const SLICE_PALETTE = [
-      { a: "#FFE28A", b: "#FDA22B", text: "#001A41" }, // Grand Champagne Gold (Row 1)
-      { a: "#ED0226", b: "#B90024", text: "#FFFFFF" }, // Official Telkomsel Red
-      { a: "#0E336C", b: "#001A41", text: "#FFFFFF" }, // Official Telkomsel Deep Navy
-      { a: "#FFFFFF", b: "#EEF2F7", text: "#001A41" }, // Crisp Pearl White
-      { a: "#D9163B", b: "#96001D", text: "#FFFFFF" }, // Festive Ruby Crimson
-      { a: "#0B6E3E", b: "#064727", text: "#FFFFFF" }, // Elegant Christmas Pine
-      { a: "#FF0025", b: "#B90024", text: "#FFFFFF" }, // Vibrant SIMPATI Red
-      { a: "#FFF8EC", b: "#F6E2B8", text: "#001A41" }, // Warm Champagne Ivory
-      { a: "#1B4A8F", b: "#001A41", text: "#FFFFFF" }, // Royal Navy
-      { a: "#C8102E", b: "#8A0018", text: "#FFFFFF" }  // Deep Festive Red
+      { a: "#FFE28A", b: "#FDA22B", text: "#001A41" },
+      { a: "#ED0226", b: "#B90024", text: "#FFFFFF" },
+      { a: "#0E336C", b: "#001A41", text: "#FFFFFF" },
+      { a: "#FFFFFF", b: "#EEF2F7", text: "#001A41" },
+      { a: "#D9163B", b: "#96001D", text: "#FFFFFF" },
+      { a: "#0B6E3E", b: "#064727", text: "#FFFFFF" },
+      { a: "#FF0025", b: "#B90024", text: "#FFFFFF" },
+      { a: "#FFF8EC", b: "#F6E2B8", text: "#001A41" },
+      { a: "#1B4A8F", b: "#001A41", text: "#FFFFFF" },
+      { a: "#C8102E", b: "#8A0018", text: "#FFFFFF" }
     ];
 
     function getPrizeEmoji(name, idx) {
@@ -606,7 +603,6 @@
       return "🎄";
     }
 
-    // Smart dynamic label splitter so ANY newly added prize in Google Sheet fits crisply on the wheel
     function formatWheelLines(name) {
       const raw = String(name || "").trim();
       const lower = raw.toLowerCase();
@@ -618,14 +614,10 @@
       const words = raw.split(/\s+/).filter(Boolean);
       if (words.length <= 1) return [raw.slice(0, 14).toUpperCase(), ""];
 
-      let line1 = "";
-      let line2 = "";
+      let line1 = "", line2 = "";
       for (const w of words) {
-        if ((line1 + " " + w).trim().length <= 12 && !line2) {
-          line1 = (line1 + " " + w).trim();
-        } else {
-          line2 = (line2 + " " + w).trim();
-        }
+        if ((line1 + " " + w).trim().length <= 12 && !line2) line1 = (line1 + " " + w).trim();
+        else line2 = (line2 + " " + w).trim();
       }
       if (line1.length > 13) line1 = line1.slice(0, 12) + "…";
       if (line2.length > 13) line2 = line2.slice(0, 12) + "…";
@@ -643,9 +635,7 @@
       return /^(0811|0812|0813|0821|0822|0823|0851|0852|0853)/.test(normalized);
     }
 
-    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyf20AAXyIXOLb1ci7bXF6_IaSG_sBB5kmlryK38cZvOgVnxCAmQBbBRuNbNV9O6aQSmg/exec";
-
-    async function fetchLiveState(force = false) {
+    async function fetchLiveState() {
       try {
         const res = await fetch(`${APPS_SCRIPT_URL}?action=state&t=${Date.now()}`, {
           method: "GET",
@@ -661,65 +651,47 @@
     }
 
     function applyStateData(data, highlightName = null) {
-      if (Array.isArray(data.prizes)) {
-        livePrizes = data.prizes;
-      }
-      if (Array.isArray(data.winners)) {
-        liveWinners = data.winners;
-      }
-      if (typeof data.totalWinners === "number") {
-        totalWinnersCount = data.totalWinners;
-      }
+      if (Array.isArray(data.prizes)) livePrizes = data.prizes;
+      if (Array.isArray(data.winners)) liveWinners = data.winners;
+      if (typeof data.totalWinners === "number") totalWinnersCount = data.totalWinners;
       renderPrizeList(highlightName);
       renderHistory();
     }
 
     // =========================================================================
-    // 2. TELKOMSEL OFFICIAL SONIC LOUNGE BGM + SPIN SFX + GRADUATED WIN MUSIC
-    //    (No visible ON/OFF buttons — starts smoothly on first user interaction)
+    // 2. AUDIO ENGINE: OST HARVEST MOON BTN — TOWN (EXACT 993-NOTE MIDI SCORE)
+    //    + SPIN SFX + GRADUATED WINNING MUSIC (No ON/OFF buttons!)
     // =========================================================================
-    class TelkomselAudioEngine {
+    class HarvestMoonAudioEngine {
       constructor() {
         this.ctx = null;
         this.bgmGain = null;
         this.sfxGain = null;
         this.isStarted = false;
-        this.bgmTimer = null;
-        this.bgmStep = 0;
         this.isDucked = false;
         this.isMutedForWin = false;
 
+        this.score = null; // { loopSec, events: [[startSec, durSec, midi, vel, role], ...] }
+        this.loopStartCtxTime = 0;
+        this.nextEventIdx = 0;
+        this.schedulerTimer = null;
+
         this.m2f = (midi) => 440 * Math.pow(2, (midi - 69) / 12);
+        this.loadTownScore();
+      }
 
-        // Elegant Modern Telkomsel Sonic Identity Lounge Loop
-        // Anchored by Telkomsel's iconic 5-note signature motif (G4-C5-D5-E5-G5 / C5-D5-E5-G5-C6)
-        // blended with warm Indonesian marimba/gamelan shimmer & glossy acoustic-electric chords
-        // [leadMidi, chordMidis|null, bassMidi|0, shimmer(bool)]
-        this.telkomselScore = [
-          // Bar 1: Telkomsel Signature 5-Note Motif (Warm & Optimistic)
-          [67, [60,64,67,71], 48, true],  [0, null, 0, false],
-          [72, null, 0, false],           [74, null, 0, true],
-          [76, [60,64,67,74], 55, false], [0, null, 0, false],
-          [79, null, 0, true],            [0, null, 0, false],
-
-          // Bar 2: Warm Lush Maj7 Response (Modern Telkomsel Lounge Feel)
-          [76, [65,69,72,76], 53, true],  [0, null, 0, false],
-          [74, null, 0, false],           [72, null, 0, true],
-          [69, [62,65,69,72], 50, false], [0, null, 0, false],
-          [72, null, 0, true],            [0, null, 0, false],
-
-          // Bar 3: Rising Festive Portal Sparkle Arpeggio
-          [67, [64,67,71,74], 52, true],  [71, null, 0, false],
-          [74, null, 0, true],            [76, null, 0, false],
-          [79, [60,64,69,72], 57, true],  [0, null, 0, false],
-          [76, null, 0, false],           [74, null, 0, true],
-
-          // Bar 4: Signature Telkomsel 5-Note Cadence Resolution
-          [72, [65,69,72,74], 53, true],  [74, null, 0, false],
-          [76, null, 0, true],            [79, null, 0, false],
-          [84, [60,64,67,74], 48, true],  [0, null, 0, false],
-          [79, [62,67,71,74], 55, false], [0, null, 0, true]
-        ];
+      async loadTownScore() {
+        try {
+          const res = await fetch("./assets/audio/hm_town.json");
+          if (res.ok) {
+            this.score = await res.json();
+            if (this.isStarted && !this.schedulerTimer) {
+              this.startTownLoop();
+            }
+          }
+        } catch (e) {
+          console.error("Failed to load HM Town score:", e);
+        }
       }
 
       ensureContext() {
@@ -729,11 +701,11 @@
           this.ctx = new AudioCtx();
 
           this.bgmGain = this.ctx.createGain();
-          this.bgmGain.gain.value = 0.2;
+          this.bgmGain.gain.value = 0.28;
           this.bgmGain.connect(this.ctx.destination);
 
           this.sfxGain = this.ctx.createGain();
-          this.sfxGain.gain.value = 0.52;
+          this.sfxGain.gain.value = 0.54;
           this.sfxGain.connect(this.ctx.destination);
         }
         if (this.ctx.state === "suspended") {
@@ -741,39 +713,187 @@
         }
         if (!this.isStarted) {
           this.isStarted = true;
-          this.playTelkomselSonicLogo(0.18);
-          setTimeout(() => this.startBgmLoop(), 950);
+          if (this.score) this.startTownLoop();
         }
         return true;
       }
 
-      startBgmLoop() {
-        if (this.bgmTimer) return;
-        const stepMs = 285; // Classy modern executive lounge tempo (~105 BPM)
-        this.bgmTimer = setInterval(() => {
-          if (this.isMutedForWin || !this.ctx || this.ctx.state !== "running") return;
-          const step = this.telkomselScore[this.bgmStep % this.telkomselScore.length];
-          this.bgmStep++;
-          const now = this.ctx.currentTime;
-          const [lead, chord, bass, shimmer] = step;
+      startTownLoop() {
+        if (this.schedulerTimer || !this.score || !this.ctx) return;
+        this.loopStartCtxTime = this.ctx.currentTime + 0.08;
+        this.nextEventIdx = 0;
 
-          if (lead) this.playMarimbaNote(this.m2f(lead), now, 0.48, 0.21, this.bgmGain);
-          if (chord) chord.forEach(n => this.playRhodesPad(this.m2f(n), now, 0.95, 0.052, this.bgmGain));
-          if (bass) this.playWarmBass(this.m2f(bass), now, 0.52, 0.14, this.bgmGain);
-          if (shimmer) this.playGamelanShimmer(now, 0.032, this.bgmGain);
-        }, stepMs);
+        const lookahead = 0.22; // schedule 220ms ahead for rock-solid timing
+        this.schedulerTimer = setInterval(() => {
+          if (!this.ctx || this.ctx.state !== "running" || !this.score) return;
+          const now = this.ctx.currentTime;
+          const loopSec = this.score.loopSec || 52.0;
+          const events = this.score.events;
+
+          // If tab was backgrounded, re-sync loop cursor smoothly
+          if (now - this.loopStartCtxTime > loopSec + 1.0) {
+            this.loopStartCtxTime = now;
+            this.nextEventIdx = 0;
+          }
+
+          while (this.nextEventIdx < events.length) {
+            const ev = events[this.nextEventIdx];
+            const evTime = this.loopStartCtxTime + ev[0];
+            if (evTime > now + lookahead) break;
+
+            if (!this.isMutedForWin && evTime >= now - 0.04) {
+              this.scheduleTownVoice(ev, Math.max(now, evTime));
+            }
+            this.nextEventIdx++;
+            if (this.nextEventIdx >= events.length) {
+              this.loopStartCtxTime += loopSec;
+              this.nextEventIdx = 0;
+            }
+          }
+        }, 55);
+      }
+
+      // Cozy Mineral Town Instrument Voices (Piano/MusicBox, Acoustic Guitar, Rhodes, Upright Bass, Light Shaker)
+      scheduleTownVoice(ev, startTime) {
+        const [, dur, midi, vel, role] = ev;
+        const d = Math.min(dur, 1.4);
+
+        if (role === 4) {
+          // Gentle Mineral Town shaker / woodblock percussion
+          this.playLightShaker(startTime, vel * 0.045, midi, this.bgmGain);
+          return;
+        }
+
+        const freq = this.m2f(midi);
+        if (role === 0) {
+          // Main Town Theme Melody (Warm Cozy Piano / Celeste)
+          this.playCozyPiano(freq, startTime, Math.max(0.14, d), vel * 0.2, this.bgmGain);
+        } else if (role === 1) {
+          // Nylon / Steel Acoustic Guitar Pluck
+          this.playAcousticGuitar(freq, startTime, Math.max(0.18, d), vel * 0.13, this.bgmGain);
+        } else if (role === 2) {
+          // Warm Electric Piano Harmony
+          this.playRhodesPad(freq, startTime, Math.max(0.22, d), vel * 0.1, this.bgmGain);
+        } else {
+          // Warm Acoustic Walking Bass
+          this.playWarmBass(freq, startTime, Math.max(0.18, d), vel * 0.22, this.bgmGain);
+        }
+      }
+
+      playCozyPiano(freq, startTime, duration, vol, dest) {
+        const osc1 = this.ctx.createOscillator();
+        const osc2 = this.ctx.createOscillator();
+        const g = this.ctx.createGain();
+        const g2 = this.ctx.createGain();
+
+        osc1.type = "triangle";
+        osc2.type = "sine";
+        osc1.frequency.setValueAtTime(freq, startTime);
+        osc2.frequency.setValueAtTime(freq * 2, startTime);
+
+        g.gain.setValueAtTime(0.0001, startTime);
+        g.gain.linearRampToValueAtTime(vol, startTime + 0.01);
+        g.gain.exponentialRampToValueAtTime(Math.max(0.0001, vol * 0.32), startTime + Math.min(0.25, duration * 0.6));
+        g.gain.exponentialRampToValueAtTime(0.0001, startTime + duration + 0.06);
+
+        g2.gain.value = 0.22;
+        osc1.connect(g);
+        osc2.connect(g2);
+        g2.connect(g);
+        g.connect(dest);
+
+        osc1.start(startTime); osc2.start(startTime);
+        osc1.stop(startTime + duration + 0.08); osc2.stop(startTime + duration + 0.08);
+      }
+
+      playAcousticGuitar(freq, startTime, duration, vol, dest) {
+        const osc = this.ctx.createOscillator();
+        const filter = this.ctx.createBiquadFilter();
+        const g = this.ctx.createGain();
+
+        osc.type = "sawtooth";
+        osc.frequency.setValueAtTime(freq, startTime);
+
+        filter.type = "lowpass";
+        filter.frequency.setValueAtTime(Math.min(2800, freq * 5.2), startTime);
+        filter.frequency.exponentialRampToValueAtTime(Math.max(480, freq * 1.4), startTime + Math.min(0.32, duration));
+
+        g.gain.setValueAtTime(0.0001, startTime);
+        g.gain.linearRampToValueAtTime(vol, startTime + 0.008);
+        g.gain.exponentialRampToValueAtTime(0.0001, startTime + duration + 0.05);
+
+        osc.connect(filter);
+        filter.connect(g);
+        g.connect(dest);
+
+        osc.start(startTime);
+        osc.stop(startTime + duration + 0.07);
+      }
+
+      playRhodesPad(freq, startTime, duration, vol, dest) {
+        const osc = this.ctx.createOscillator();
+        const g = this.ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(freq, startTime);
+        g.gain.setValueAtTime(0.0001, startTime);
+        g.gain.linearRampToValueAtTime(vol, startTime + 0.025);
+        g.gain.exponentialRampToValueAtTime(0.0001, startTime + duration + 0.06);
+        osc.connect(g);
+        g.connect(dest);
+        osc.start(startTime);
+        osc.stop(startTime + duration + 0.08);
+      }
+
+      playWarmBass(freq, startTime, duration, vol, dest) {
+        const osc = this.ctx.createOscillator();
+        const g = this.ctx.createGain();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(freq, startTime);
+        g.gain.setValueAtTime(0.0001, startTime);
+        g.gain.linearRampToValueAtTime(vol, startTime + 0.015);
+        g.gain.exponentialRampToValueAtTime(0.0001, startTime + duration + 0.04);
+        osc.connect(g);
+        g.connect(dest);
+        osc.start(startTime);
+        osc.stop(startTime + duration + 0.06);
+      }
+
+      playLightShaker(startTime, vol, midi, dest) {
+        if (midi <= 68) {
+          // Subtle woodblock tap
+          const osc = this.ctx.createOscillator();
+          const g = this.ctx.createGain();
+          osc.type = "sine";
+          osc.frequency.setValueAtTime(780, startTime);
+          osc.frequency.exponentialRampToValueAtTime(420, startTime + 0.028);
+          g.gain.setValueAtTime(vol * 0.7, startTime);
+          g.gain.exponentialRampToValueAtTime(0.0001, startTime + 0.032);
+          osc.connect(g); g.connect(dest);
+          osc.start(startTime); osc.stop(startTime + 0.036);
+          return;
+        }
+        const bufferSize = Math.floor(this.ctx.sampleRate * 0.038);
+        const buffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
+        const data = buffer.getChannelData(0);
+        for (let i = 0; i < bufferSize; i++) data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.35));
+        const noise = this.ctx.createBufferSource();
+        noise.buffer = buffer;
+        const filter = this.ctx.createBiquadFilter();
+        filter.type = "bandpass"; filter.frequency.value = 6400; filter.Q.value = 3.0;
+        const g = this.ctx.createGain();
+        g.gain.setValueAtTime(vol, startTime);
+        g.gain.exponentialRampToValueAtTime(0.0001, startTime + 0.038);
+        noise.connect(filter); filter.connect(g); g.connect(dest);
+        noise.start(startTime);
       }
 
       updateBgmVolume() {
         if (!this.bgmGain || !this.ctx) return;
-        const target = this.isMutedForWin ? 0.0001 : (this.isDucked ? 0.045 : 0.2);
-        this.bgmGain.gain.setTargetAtTime(target, this.ctx.currentTime, 0.14);
+        const target = this.isMutedForWin ? 0.0001 : (this.isDucked ? 0.06 : 0.28);
+        this.bgmGain.gain.setTargetAtTime(target, this.ctx.currentTime, 0.12);
       }
 
-      duckBgm(duck) {
-        this.isDucked = duck;
-        this.updateBgmVolume();
-      }
+      duckBgm(duck) { this.isDucked = duck; this.updateBgmVolume(); }
 
       muteBgmTemporarily(ms) {
         this.isMutedForWin = true;
@@ -785,270 +905,105 @@
         }, ms);
       }
 
-      // ---- Telkomsel Warm Indonesian Marimba + Modern Synth Instruments ----
-      playMarimbaNote(freq, startTime, duration, vol, dest) {
-        const osc1 = this.ctx.createOscillator();
-        const osc2 = this.ctx.createOscillator();
-        const g = this.ctx.createGain();
-        const g2 = this.ctx.createGain();
-
-        osc1.type = "sine";
-        osc2.type = "triangle";
-        osc1.frequency.setValueAtTime(freq, startTime);
-        osc2.frequency.setValueAtTime(freq * 2, startTime);
-
-        g.gain.setValueAtTime(0.0001, startTime);
-        g.gain.linearRampToValueAtTime(vol, startTime + 0.012);
-        g.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
-
-        g2.gain.value = 0.22;
-
-        osc1.connect(g);
-        osc2.connect(g2);
-        g2.connect(g);
-        g.connect(dest);
-
-        osc1.start(startTime);
-        osc2.start(startTime);
-        osc1.stop(startTime + duration + 0.04);
-        osc2.stop(startTime + duration + 0.04);
-      }
-
-      playRhodesPad(freq, startTime, duration, vol, dest) {
-        const osc = this.ctx.createOscillator();
-        const filter = this.ctx.createBiquadFilter();
-        const g = this.ctx.createGain();
-
-        osc.type = "triangle";
-        osc.frequency.setValueAtTime(freq, startTime);
-
-        filter.type = "lowpass";
-        filter.frequency.value = 1400;
-
-        g.gain.setValueAtTime(0.0001, startTime);
-        g.gain.linearRampToValueAtTime(vol, startTime + 0.06);
-        g.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
-
-        osc.connect(filter);
-        filter.connect(g);
-        g.connect(dest);
-
-        osc.start(startTime);
-        osc.stop(startTime + duration + 0.04);
-      }
-
-      playWarmBass(freq, startTime, duration, vol, dest) {
-        const osc = this.ctx.createOscillator();
-        const g = this.ctx.createGain();
-        osc.type = "sine";
-        osc.frequency.setValueAtTime(freq, startTime);
-        g.gain.setValueAtTime(0.0001, startTime);
-        g.gain.linearRampToValueAtTime(vol, startTime + 0.02);
-        g.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
-        osc.connect(g);
-        g.connect(dest);
-        osc.start(startTime);
-        osc.stop(startTime + duration + 0.03);
-      }
-
+      // ---- Spin & Graduated Winning Fanfare Voices ----
       playBrassNote(freq, startTime, duration, vol, dest) {
         const osc = this.ctx.createOscillator();
         const filter = this.ctx.createBiquadFilter();
         const g = this.ctx.createGain();
-        osc.type = "sawtooth";
-        osc.frequency.setValueAtTime(freq, startTime);
-
+        osc.type = "sawtooth"; osc.frequency.setValueAtTime(freq, startTime);
         filter.type = "lowpass";
         filter.frequency.setValueAtTime(freq * 1.5, startTime);
-        filter.frequency.exponentialRampToValueAtTime(Math.min(4400, freq * 4.5), startTime + 0.06);
+        filter.frequency.exponentialRampToValueAtTime(Math.min(4400, freq * 4.6), startTime + 0.06);
         filter.frequency.exponentialRampToValueAtTime(freq * 2.0, startTime + duration);
-
         g.gain.setValueAtTime(0.0001, startTime);
         g.gain.linearRampToValueAtTime(vol, startTime + 0.025);
         g.gain.setValueAtTime(vol * 0.85, startTime + Math.max(0.04, duration - 0.08));
         g.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
-
-        osc.connect(filter);
-        filter.connect(g);
-        g.connect(dest);
-        osc.start(startTime);
-        osc.stop(startTime + duration + 0.04);
+        osc.connect(filter); filter.connect(g); g.connect(dest);
+        osc.start(startTime); osc.stop(startTime + duration + 0.04);
       }
 
-      playGamelanShimmer(startTime, vol, dest) {
-        const bufferSize = Math.floor(this.ctx.sampleRate * 0.05);
-        const buffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
-        const data = buffer.getChannelData(0);
-        for (let i = 0; i < bufferSize; i++) {
-          data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (bufferSize * 0.3));
-        }
-        const noise = this.ctx.createBufferSource();
-        noise.buffer = buffer;
-
-        const filter = this.ctx.createBiquadFilter();
-        filter.type = "bandpass";
-        filter.frequency.value = 6800;
-        filter.Q.value = 4.0;
-
-        const g = this.ctx.createGain();
-        g.gain.setValueAtTime(vol, startTime);
-        g.gain.exponentialRampToValueAtTime(0.0001, startTime + 0.05);
-
-        noise.connect(filter);
-        filter.connect(g);
-        g.connect(dest);
-        noise.start(startTime);
-      }
-
-      playDrumHit(startTime, vol, pitch = 110) {
-        const osc = this.ctx.createOscillator();
-        const g = this.ctx.createGain();
-        osc.type = "sine";
-        osc.frequency.setValueAtTime(pitch, startTime);
-        osc.frequency.exponentialRampToValueAtTime(42, startTime + 0.16);
-        g.gain.setValueAtTime(vol, startTime);
-        g.gain.exponentialRampToValueAtTime(0.0001, startTime + 0.19);
-        osc.connect(g);
-        g.connect(this.sfxGain);
-        osc.start(startTime);
-        osc.stop(startTime + 0.21);
-      }
-
-      // Iconic 5-Note Telkomsel Sonic Logo
-      playTelkomselSonicLogo(vol = 0.24) {
-        if (!this.ctx) return;
-        const now = this.ctx.currentTime;
-        const motif = [[67, 0], [72, 0.12], [74, 0.24], [76, 0.36], [79, 0.50]];
-        motif.forEach(([m, off], idx) => {
-          this.playMarimbaNote(this.m2f(m), now + off, idx === 4 ? 0.8 : 0.28, vol, this.sfxGain);
-        });
+      playDrumHit(startTime, vol, pitch = 115) {
+        const osc = this.ctx.createOscillator(), g = this.ctx.createGain();
+        osc.type = "sine"; osc.frequency.setValueAtTime(pitch, startTime); osc.frequency.exponentialRampToValueAtTime(42, startTime + 0.16);
+        g.gain.setValueAtTime(vol, startTime); g.gain.exponentialRampToValueAtTime(0.0001, startTime + 0.19);
+        osc.connect(g); g.connect(this.sfxGain); osc.start(startTime); osc.stop(startTime + 0.21);
       }
 
       playSpinStart() {
         if (!this.ensureContext()) return;
         const now = this.ctx.currentTime;
-        [67, 72, 74, 76, 79, 84].forEach((m, i) => {
-          this.playMarimbaNote(this.m2f(m), now + i * 0.05, 0.24, 0.22, this.sfxGain);
-        });
+        [67, 72, 74, 76, 79, 84].forEach((m, i) => this.playCozyPiano(this.m2f(m), now + i * 0.045, 0.22, 0.22, this.sfxGain));
       }
 
       playSpinTick(angularSpeed) {
         if (!this.ctx || this.ctx.state !== "running") return;
         const now = this.ctx.currentTime;
-        const osc = this.ctx.createOscillator();
-        const g = this.ctx.createGain();
+        const osc = this.ctx.createOscillator(), g = this.ctx.createGain();
         const speedNorm = Math.min(1, angularSpeed / 16);
         osc.type = "triangle";
         osc.frequency.setValueAtTime(720 + speedNorm * 560, now);
         osc.frequency.exponentialRampToValueAtTime(210, now + 0.03);
         g.gain.setValueAtTime(0.24 + speedNorm * 0.12, now);
         g.gain.exponentialRampToValueAtTime(0.0001, now + 0.036);
-        osc.connect(g);
-        g.connect(this.sfxGain);
-        osc.start(now);
-        osc.stop(now + 0.04);
+        osc.connect(g); g.connect(this.sfxGain); osc.start(now); osc.stop(now + 0.04);
       }
 
       playConfirmChime() {
         if (!this.ensureContext()) return;
-        this.playTelkomselSonicLogo(0.2);
+        const now = this.ctx.currentTime;
+        [67, 72, 76, 79].forEach((m, i) => this.playCozyPiano(this.m2f(m), now + i * 0.075, 0.3, 0.22, this.sfxGain));
       }
 
-      // Dynamic Graduated Winning Music:
-      // Scales smoothly from Rank 1 (Grandest Festive Telkomsel Jackpot!)
-      // down to the Last Prize in the Google Sheet (Simple, Calm Ting-Tong!)
       playWinMusic(rank, totalPrizes) {
         if (!this.ensureContext()) return;
         const now = this.ctx.currentTime;
         const total = Math.max(2, totalPrizes || 8);
-        const ratio = (rank - 1) / (total - 1); // 0.0 = #1 Grand Prize, 1.0 = Last Prize
+        const ratio = (rank - 1) / (total - 1);
 
         if (rank === 1) {
-          // TOP PRIZE (#1): GRAND TELKOMSEL CELEBRATION JACKPOT SYMPHONY (~5.8s)
           this.muteBgmTemporarily(6200);
-          [67,72,74,76,79,84,88,91,96,91,88,84,88,91,96].forEach((m, i) => {
-            this.playMarimbaNote(this.m2f(m), now + i * 0.07, 0.34, 0.22, this.sfxGain);
-          });
-          const fanfare = [
-            [72, 0.45, 0.18], [72, 0.65, 0.18], [72, 0.85, 0.18],
-            [76, 1.05, 0.42], [79, 1.52, 0.42], [84, 1.98, 0.88],
-            [79, 2.90, 0.22], [81, 3.14, 0.22], [83, 3.38, 0.22],
-            [84, 3.65, 1.55]
-          ];
-          fanfare.forEach(([m, off, dur]) => {
-            this.playBrassNote(this.m2f(m), now + off, dur, 0.24, this.sfxGain);
-            this.playMarimbaNote(this.m2f(m + 12), now + off, dur * 0.9, 0.2, this.sfxGain);
-          });
+          [67,72,74,76,79,84,88,91,96,91,88,84,88,91,96].forEach((m, i) => this.playCozyPiano(this.m2f(m), now + i * 0.07, 0.34, 0.22, this.sfxGain));
           [
-            [[48,60,64,67], 0.45, 0.55],
-            [[53,65,69,72], 1.05, 0.45],
-            [[55,67,71,74], 1.52, 0.45],
-            [[48,60,64,67,72], 1.98, 0.88],
-            [[48,60,64,67,74,76], 3.65, 1.8]
-          ].forEach(([notes, off, dur]) => {
-            notes.forEach(n => this.playBrassNote(this.m2f(n), now + off, dur, 0.08, this.sfxGain));
+            [72, 0.45, 0.18], [72, 0.65, 0.18], [72, 0.85, 0.18], [76, 1.05, 0.42], [79, 1.52, 0.42], [84, 1.98, 0.88],
+            [79, 2.90, 0.22], [81, 3.14, 0.22], [83, 3.38, 0.22], [84, 3.65, 1.55]
+          ].forEach(([m, off, dur]) => {
+            this.playBrassNote(this.m2f(m), now + off, dur, 0.24, this.sfxGain);
+            this.playCozyPiano(this.m2f(m + 12), now + off, dur * 0.9, 0.2, this.sfxGain);
           });
           for (let b = 0; b < 14; b++) {
             const bt = now + 0.45 + b * 0.28;
             this.playDrumHit(bt, b % 2 === 0 ? 0.3 : 0.18, b % 2 === 0 ? 120 : 155);
-            this.playGamelanShimmer(bt + 0.14, 0.12, this.sfxGain);
           }
-          [72, 76, 79, 84, 88, 91, 96].forEach((n, i) => {
-            this.playMarimbaNote(this.m2f(n), now + 4.15 + i * 0.09, 1.2, 0.22, this.sfxGain);
-          });
-
+          [72, 76, 79, 84, 88, 91, 96].forEach((n, i) => this.playCozyPiano(this.m2f(n), now + 4.15 + i * 0.09, 1.2, 0.22, this.sfxGain));
         } else if (ratio <= 0.22) {
-          // HIGH TIER (#2): SUPER FANFARE (~4.2s)
           this.muteBgmTemporarily(4500);
-          [
-            [72, 0.0, 0.16], [76, 0.16, 0.16], [79, 0.32, 0.16], [84, 0.50, 0.44],
-            [79, 1.0, 0.18], [84, 1.22, 0.22], [88, 1.48, 0.65], [84, 2.25, 1.2]
-          ].forEach(([m, off, dur]) => {
+          [[72,0,0.16],[76,0.16,0.16],[79,0.32,0.16],[84,0.5,0.44],[79,1.0,0.18],[84,1.22,0.22],[88,1.48,0.65],[84,2.25,1.2]].forEach(([m,off,dur]) => {
             this.playBrassNote(this.m2f(m), now + off, dur, 0.2, this.sfxGain);
-            this.playMarimbaNote(this.m2f(m + 12), now + off, dur, 0.18, this.sfxGain);
+            this.playCozyPiano(this.m2f(m + 12), now + off, dur, 0.18, this.sfxGain);
           });
-          for (let b = 0; b < 8; b++) {
-            this.playDrumHit(now + b * 0.32, 0.22, 118);
-            this.playGamelanShimmer(now + b * 0.32 + 0.16, 0.09, this.sfxGain);
-          }
-
+          for (let b = 0; b < 8; b++) this.playDrumHit(now + b * 0.32, 0.22, 118);
         } else if (ratio <= 0.42) {
-          // UPPER-MID TIER (#3): BRIGHT CELEBRATION (~3.2s)
           this.muteBgmTemporarily(3500);
-          [
-            [67, 0.0, 0.16], [72, 0.16, 0.16], [76, 0.32, 0.16],
-            [79, 0.50, 0.35], [76, 0.90, 0.18], [79, 1.12, 0.22], [84, 1.38, 1.1]
-          ].forEach(([m, off, dur]) => {
+          [[67,0,0.16],[72,0.16,0.16],[76,0.32,0.16],[79,0.5,0.35],[76,0.9,0.18],[79,1.12,0.22],[84,1.38,1.1]].forEach(([m,off,dur]) => {
             this.playBrassNote(this.m2f(m), now + off, dur, 0.16, this.sfxGain);
-            this.playMarimbaNote(this.m2f(m), now + off, dur + 0.2, 0.22, this.sfxGain);
+            this.playCozyPiano(this.m2f(m), now + off, dur + 0.2, 0.22, this.sfxGain);
           });
-          [0, 0.5, 1.38].forEach(t => this.playDrumHit(now + t, 0.18, 115));
-
         } else if (ratio <= 0.62) {
-          // MID TIER (#4–#5): UPBEAT TELKOMSEL CHIME (~2.4s)
           this.muteBgmTemporarily(2600);
-          [67, 72, 74, 76, 79, 84].forEach((m, i) => {
-            this.playMarimbaNote(this.m2f(m), now + i * 0.13, i === 5 ? 0.9 : 0.25, 0.24, this.sfxGain);
-          });
-          [60, 64, 67].forEach(m => this.playRhodesPad(this.m2f(m), now + 0.65, 1.0, 0.08, this.sfxGain));
-
+          [67,72,74,76,79,84].forEach((m, i) => this.playCozyPiano(this.m2f(m), now + i * 0.13, i === 5 ? 0.9 : 0.25, 0.24, this.sfxGain));
         } else if (ratio <= 0.86) {
-          // LOWER-MID TIER (#6–#7): LIGHT CHEERFUL CHIME (~1.4s)
           this.muteBgmTemporarily(1600);
-          [72, 76, 79, 84].forEach((m, i) => {
-            this.playMarimbaNote(this.m2f(m), now + i * 0.14, i === 3 ? 0.55 : 0.22, 0.2, this.sfxGain);
-          });
-
+          [72,76,79,84].forEach((m, i) => this.playCozyPiano(this.m2f(m), now + i * 0.14, i === 3 ? 0.55 : 0.22, 0.2, this.sfxGain));
         } else {
-          // LAST PRIZE (#8 / End of sheet): SIMPLE CALM TING-TONG (~0.85s)
           this.muteBgmTemporarily(1100);
-          this.playMarimbaNote(this.m2f(79), now, 0.22, 0.18, this.sfxGain);
-          this.playMarimbaNote(this.m2f(84), now + 0.19, 0.42, 0.19, this.sfxGain);
+          this.playCozyPiano(this.m2f(79), now, 0.22, 0.18, this.sfxGain);
+          this.playCozyPiano(this.m2f(84), now + 0.19, 0.42, 0.19, this.sfxGain);
         }
       }
     }
 
-    const audio = new TelkomselAudioEngine();
+    const audio = new HarvestMoonAudioEngine();
     function autoUnlockAudio() {
       audio.ensureContext();
       window.removeEventListener("pointerdown", autoUnlockAudio);
@@ -1058,7 +1013,7 @@
     window.addEventListener("keydown", autoUnlockAudio, { once: true });
 
     // =========================================================================
-    // 3. SUBTLE ELEGANT SNOWFLAKES & SCALED CONFETTI (NO SPINNING RAYS)
+    // 3. SUBTLE SNOWFLAKES + STATIONARY SIMPATI HALFTONE ACCENT + CONFETTI
     // =========================================================================
     const snowCanvas = document.getElementById("snowCanvas");
     const sCtx = snowCanvas.getContext("2d");
@@ -1066,32 +1021,24 @@
     const fxCtx = fxCanvas.getContext("2d");
 
     let viewW = 0, viewH = 0;
-    const snowflakes = [];
-    const fxParticles = [];
+    const snowflakes = [], fxParticles = [];
 
     function resizeCanvases() {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      viewW = window.innerWidth;
-      viewH = window.innerHeight;
-      snowCanvas.width = viewW * dpr;
-      snowCanvas.height = viewH * dpr;
+      viewW = window.innerWidth; viewH = window.innerHeight;
+      snowCanvas.width = viewW * dpr; snowCanvas.height = viewH * dpr;
       sCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-      fxCanvas.width = viewW * dpr;
-      fxCanvas.height = viewH * dpr;
+      fxCanvas.width = viewW * dpr; fxCanvas.height = viewH * dpr;
       fxCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
       snowflakes.length = 0;
-      const count = Math.min(42, Math.floor((viewW * viewH) / 28000));
+      const count = Math.min(54, Math.floor((viewW * viewH) / 22000));
       for (let i = 0; i < count; i++) {
         snowflakes.push({
-          x: Math.random() * viewW,
-          y: Math.random() * viewH,
-          r: 1.5 + Math.random() * 2.6,
-          vy: 0.28 + Math.random() * 0.55,
-          vx: -0.2 + Math.random() * 0.4,
-          phase: Math.random() * Math.PI * 2,
-          warm: Math.random() < 0.45
+          x: Math.random() * viewW, y: Math.random() * viewH,
+          r: 1.4 + Math.random() * 2.5, vy: 0.3 + Math.random() * 0.6,
+          vx: -0.22 + Math.random() * 0.44, phase: Math.random() * Math.PI * 2,
+          warm: Math.random() < 0.35
         });
       }
       resizeWheelCanvas();
@@ -1099,28 +1046,36 @@
 
     function drawSnow(time) {
       sCtx.clearRect(0, 0, viewW, viewH);
-      snowflakes.forEach(s => {
-        s.y += s.vy;
-        s.x += s.vx + Math.sin(time * 0.0009 + s.phase) * 0.3;
-        if (s.y > viewH + 8) { s.y = -8; s.x = Math.random() * viewW; }
-        if (s.x < -8) s.x = viewW + 8;
-        if (s.x > viewW + 8) s.x = -8;
 
-        sCtx.beginPath();
-        sCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+      // Subtle stationary SIMPATI halftone dot matrix corner accent (Bottom-Left)
+      for (let r = 0; r < 6; r++) {
+        for (let c = 0; c < 10; c++) {
+          const fade = (1 - c / 10) * (1 - r / 6);
+          sCtx.beginPath();
+          sCtx.arc(24 + c * 18, viewH - 24 - r * 18, 2.4 * fade + 0.6, 0, Math.PI * 2);
+          sCtx.fillStyle = `rgba(255, 226, 154, ${0.18 * fade})`;
+          sCtx.fill();
+        }
+      }
+
+      // Soft drifting snowflakes & champagne-gold sparkles
+      snowflakes.forEach(s => {
+        s.y += s.vy; s.x += s.vx + Math.sin(time * 0.0009 + s.phase) * 0.3;
+        if (s.y > viewH + 8) { s.y = -8; s.x = Math.random() * viewW; }
+        if (s.x < -8) s.x = viewW + 8; if (s.x > viewW + 8) s.x = -8;
+        sCtx.beginPath(); sCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
         sCtx.fillStyle = s.warm
-          ? "rgba(253, 162, 43, 0.22)"
-          : "rgba(237, 2, 38, 0.10)";
+          ? `rgba(255, 226, 154, ${0.32 + 0.22 * Math.sin(time * 0.003 + s.phase)})`
+          : "rgba(255, 255, 255, 0.42)";
         sCtx.fill();
       });
     }
 
     function triggerWinConfetti(rank, totalPrizes) {
-      const colors = ["#ED0226", "#FDA22B", "#FFCC00", "#001A41", "#FFFFFF", "#10B981"];
+      const colors = ["#ED0226", "#FDA22B", "#FFCC00", "#FFFFFF", "#34D399", "#38BDF8"];
       const ratio = (rank - 1) / Math.max(1, (totalPrizes || 8) - 1);
       const bursts = rank === 1 ? 5 : ratio <= 0.35 ? 3 : ratio <= 0.7 ? 2 : 1;
-      const perBurst = rank === 1 ? 65 : ratio <= 0.35 ? 42 : ratio <= 0.7 ? 24 : 12;
-
+      const perBurst = rank === 1 ? 68 : ratio <= 0.35 ? 44 : ratio <= 0.7 ? 26 : 12;
       for (let b = 0; b < bursts; b++) {
         setTimeout(() => {
           const ox = b === 0 ? viewW * 0.5 : viewW * (0.22 + Math.random() * 0.56);
@@ -1129,16 +1084,9 @@
             const angle = Math.random() * Math.PI * 2;
             const speed = (rank === 1 ? 3.5 : 2.2) + Math.random() * (rank === 1 ? 8.5 : 5);
             fxParticles.push({
-              x: ox,
-              y: oy,
-              vx: Math.cos(angle) * speed,
-              vy: Math.sin(angle) * speed - 2.4,
-              size: 4 + Math.random() * 6,
-              color: colors[Math.floor(Math.random() * colors.length)],
-              life: 1,
-              decay: 0.008 + Math.random() * 0.01,
-              rot: Math.random() * Math.PI * 2,
-              vrot: (Math.random() - 0.5) * 0.22
+              x: ox, y: oy, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed - 2.4,
+              size: 4 + Math.random() * 6, color: colors[Math.floor(Math.random() * colors.length)],
+              life: 1, decay: 0.008 + Math.random() * 0.01, rot: Math.random() * Math.PI * 2, vrot: (Math.random() - 0.5) * 0.22
             });
           }
         }, b * 360);
@@ -1149,25 +1097,17 @@
       fxCtx.clearRect(0, 0, viewW, viewH);
       for (let i = fxParticles.length - 1; i >= 0; i--) {
         const p = fxParticles[i];
-        p.x += p.vx;
-        p.y += p.vy;
-        p.vy += 0.13;
-        p.vx *= 0.99;
-        p.rot += p.vrot;
-        p.life -= p.decay;
+        p.x += p.vx; p.y += p.vy; p.vy += 0.13; p.vx *= 0.99; p.rot += p.vrot; p.life -= p.decay;
         if (p.life <= 0) { fxParticles.splice(i, 1); continue; }
-        fxCtx.save();
-        fxCtx.globalAlpha = Math.max(0, p.life);
-        fxCtx.translate(p.x, p.y);
-        fxCtx.rotate(p.rot);
-        fxCtx.fillStyle = p.color;
-        fxCtx.fillRect(-p.size / 2, -p.size / 3, p.size, p.size * 0.6);
+        fxCtx.save(); fxCtx.globalAlpha = Math.max(0, p.life);
+        fxCtx.translate(p.x, p.y); fxCtx.rotate(p.rot);
+        fxCtx.fillStyle = p.color; fxCtx.fillRect(-p.size / 2, -p.size / 3, p.size, p.size * 0.6);
         fxCtx.restore();
       }
     }
 
     // =========================================================================
-    // 4. ELEGANT SPIN WHEEL CANVAS (NO NUMBERS ON WHEEL! OFFICIAL TELKOMSEL FONT!)
+    // 4. ELEGANT SPIN WHEEL CANVAS (NO NUMBERS! OFFICIAL TELKOMSEL FONT!)
     // =========================================================================
     const wheelCanvas = document.getElementById("wheelCanvas");
     const wCtx = wheelCanvas.getContext("2d");
@@ -1177,99 +1117,53 @@
       const rect = wheelCanvas.parentElement.getBoundingClientRect();
       wheelSize = Math.max(280, Math.min(460, Math.floor(rect.width)));
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      wheelCanvas.width = wheelSize * dpr;
-      wheelCanvas.height = wheelSize * dpr;
+      wheelCanvas.width = wheelSize * dpr; wheelCanvas.height = wheelSize * dpr;
       wCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
 
     function drawSpinWheel(time) {
-      const s = wheelSize;
-      const cx = s / 2;
-      const cy = s / 2;
-      const outerR = s * 0.468;
-      const rimThickness = s * 0.066;
-      const wheelR = outerR - rimThickness;
-      const hubR = s * 0.125;
-
+      const s = wheelSize, cx = s / 2, cy = s / 2;
+      const outerR = s * 0.468, rimThickness = s * 0.066, wheelR = outerR - rimThickness, hubR = s * 0.125;
       wCtx.clearRect(0, 0, s, s);
 
-      // A) Luxury Champagne-Gold & Deep-Crimson Bezel
       wCtx.save();
-      wCtx.beginPath();
-      wCtx.arc(cx, cy, outerR + 3, 0, Math.PI * 2);
+      wCtx.beginPath(); wCtx.arc(cx, cy, outerR + 3, 0, Math.PI * 2);
       const outerGrad = wCtx.createLinearGradient(cx - outerR, cy - outerR, cx + outerR, cy + outerR);
-      outerGrad.addColorStop(0, "#FFF4C2");
-      outerGrad.addColorStop(0.32, "#FDA22B");
-      outerGrad.addColorStop(0.65, "#FFD76A");
-      outerGrad.addColorStop(1, "#C97A12");
-      wCtx.fillStyle = outerGrad;
-      wCtx.shadowColor = "rgba(0, 26, 65, 0.22)";
-      wCtx.shadowBlur = 22;
-      wCtx.fill();
+      outerGrad.addColorStop(0, "#FFF4C2"); outerGrad.addColorStop(0.32, "#FDA22B");
+      outerGrad.addColorStop(0.65, "#FFD76A"); outerGrad.addColorStop(1, "#C97A12");
+      wCtx.fillStyle = outerGrad; wCtx.shadowColor = "rgba(0, 8, 24, 0.55)"; wCtx.shadowBlur = 24; wCtx.fill();
 
-      // Deep Navy-Crimson Bulb Rim
       wCtx.shadowBlur = 0;
-      wCtx.beginPath();
-      wCtx.arc(cx, cy, outerR - 3, 0, Math.PI * 2);
+      wCtx.beginPath(); wCtx.arc(cx, cy, outerR - 3, 0, Math.PI * 2);
       const rimGrad = wCtx.createRadialGradient(cx, cy, wheelR, cx, cy, outerR);
-      rimGrad.addColorStop(0, "#001A41");
-      rimGrad.addColorStop(0.5, "#9A001E");
-      rimGrad.addColorStop(1, "#001A41");
-      wCtx.fillStyle = rimGrad;
-      wCtx.fill();
+      rimGrad.addColorStop(0, "#001A41"); rimGrad.addColorStop(0.5, "#9A001E"); rimGrad.addColorStop(1, "#001A41");
+      wCtx.fillStyle = rimGrad; wCtx.fill();
 
-      // Inner Gold Ring
-      wCtx.beginPath();
-      wCtx.arc(cx, cy, wheelR + 3.5, 0, Math.PI * 2);
-      wCtx.strokeStyle = "#FFE08A";
-      wCtx.lineWidth = 3;
-      wCtx.stroke();
+      wCtx.beginPath(); wCtx.arc(cx, cy, wheelR + 3.5, 0, Math.PI * 2);
+      wCtx.strokeStyle = "#FFE08A"; wCtx.lineWidth = 3; wCtx.stroke();
       wCtx.restore();
 
-      // B) Dynamic Prize Slices (NO NUMBERS on slices!)
-      const prizes = livePrizes.length > 0
-        ? livePrizes
-        : [{ name: "Memuat Hadiah...", qty: 1, rank: 1 }];
-      const n = prizes.length;
-      const sliceAngle = (Math.PI * 2) / n;
+      const prizes = livePrizes.length > 0 ? livePrizes : [{ name: "Memuat Hadiah...", qty: 1, rank: 1 }];
+      const n = prizes.length, sliceAngle = (Math.PI * 2) / n;
 
       wCtx.save();
       wCtx.translate(cx, cy);
       wCtx.rotate(wheelRotation);
 
       for (let i = 0; i < n; i++) {
-        const prize = prizes[i];
-        const startA = i * sliceAngle;
-        const endA = startA + sliceAngle;
-        const midA = startA + sliceAngle / 2;
-        const isOut = prize.qty <= 0;
-        const pal = SLICE_PALETTE[i % SLICE_PALETTE.length];
+        const prize = prizes[i], startA = i * sliceAngle, endA = startA + sliceAngle, midA = startA + sliceAngle / 2;
+        const isOut = prize.qty <= 0, pal = SLICE_PALETTE[i % SLICE_PALETTE.length];
 
-        wCtx.beginPath();
-        wCtx.moveTo(0, 0);
-        wCtx.arc(0, 0, wheelR, startA, endA);
-        wCtx.closePath();
-
+        wCtx.beginPath(); wCtx.moveTo(0, 0); wCtx.arc(0, 0, wheelR, startA, endA); wCtx.closePath();
         const grad = wCtx.createRadialGradient(0, 0, hubR * 0.7, 0, 0, wheelR);
-        if (isOut) {
-          grad.addColorStop(0, "#D6DCE5");
-          grad.addColorStop(1, "#B8C2D1");
-        } else {
-          grad.addColorStop(0, pal.a);
-          grad.addColorStop(1, pal.b);
-        }
-        wCtx.fillStyle = grad;
-        wCtx.fill();
+        if (isOut) { grad.addColorStop(0, "#D6DCE5"); grad.addColorStop(1, "#B8C2D1"); }
+        else { grad.addColorStop(0, pal.a); grad.addColorStop(1, pal.b); }
+        wCtx.fillStyle = grad; wCtx.fill();
+        wCtx.strokeStyle = "rgba(255, 232, 160, 0.88)"; wCtx.lineWidth = 1.8; wCtx.stroke();
 
-        wCtx.strokeStyle = "rgba(255, 232, 160, 0.88)";
-        wCtx.lineWidth = 1.8;
-        wCtx.stroke();
-
-        // Crisp Radial Label in Official TelkomselBatikSans (NO numbers!)
         wCtx.save();
         wCtx.rotate(midA);
-        wCtx.textAlign = "right";
-        wCtx.textBaseline = "middle";
+        wCtx.textAlign = "right"; wCtx.textBaseline = "middle";
         wCtx.fillStyle = isOut ? "#64748B" : pal.text;
 
         const baseScale = n > 10 ? 0.0205 : n > 8 ? 0.0225 : 0.0245;
@@ -1277,7 +1171,6 @@
         const lines = formatWheelLines(prize.name);
         const emoji = getPrizeEmoji(prize.name, i);
 
-        // Subtle icon near rim
         wCtx.font = `${Math.round(s * (n > 10 ? 0.032 : 0.038))}px sans-serif`;
         wCtx.fillText(isOut ? "—" : emoji, wheelR - s * 0.024, 0);
 
@@ -1293,52 +1186,31 @@
         } else {
           wCtx.fillText(lines[0], textR, 0);
         }
-
         wCtx.restore();
 
-        // Brass Divider Peg
-        const pegX = Math.cos(startA) * (wheelR - 5);
-        const pegY = Math.sin(startA) * (wheelR - 5);
-        wCtx.beginPath();
-        wCtx.arc(pegX, pegY, Math.max(3, s * 0.0088), 0, Math.PI * 2);
-        wCtx.fillStyle = "#FFF8DC";
-        wCtx.fill();
-        wCtx.strokeStyle = "#8C5200";
-        wCtx.lineWidth = 1.2;
-        wCtx.stroke();
+        const pegX = Math.cos(startA) * (wheelR - 5), pegY = Math.sin(startA) * (wheelR - 5);
+        wCtx.beginPath(); wCtx.arc(pegX, pegY, Math.max(3, s * 0.0088), 0, Math.PI * 2);
+        wCtx.fillStyle = "#FFF8DC"; wCtx.fill(); wCtx.strokeStyle = "#8C5200"; wCtx.lineWidth = 1.2; wCtx.stroke();
       }
       wCtx.restore();
 
-      // C) 24 Elegant Circular Alternating Warm-Gold & Festive Bulbs (Menyala Ganti-Gantian!)
-      const bulbCount = 24;
-      const bulbRingR = wheelR + rimThickness * 0.51;
-      const bulbR = Math.max(5.2, s * 0.0165);
-
+      // 24 Circular Alternating Glowing Light Bulbs
+      const bulbCount = 24, bulbRingR = wheelR + rimThickness * 0.51, bulbR = Math.max(5.2, s * 0.0165);
       let stepInterval = 340;
-      if (bulbMode === "spin") stepInterval = 75;
-      else if (bulbMode === "win-high") stepInterval = 68;
-      else if (bulbMode === "win-mid") stepInterval = 140;
-      else if (bulbMode === "win-low") stepInterval = 260;
-
+      if (bulbMode === "spin") stepInterval = 72;
+      else if (bulbMode === "win-high") stepInterval = 66;
+      else if (bulbMode === "win-mid") stepInterval = 135;
+      else if (bulbMode === "win-low") stepInterval = 250;
       const phaseIdx = Math.floor(time / stepInterval);
 
       for (let b = 0; b < bulbCount; b++) {
         const angle = (b * Math.PI * 2) / bulbCount - Math.PI / 2;
-        const bx = cx + Math.cos(angle) * bulbRingR;
-        const by = cy + Math.sin(angle) * bulbRingR;
-
-        let isLit = false;
-        let litColor = "#FFE89A";
-        let glowColor = "rgba(255, 215, 100, 0.95)";
-
+        const bx = cx + Math.cos(angle) * bulbRingR, by = cy + Math.sin(angle) * bulbRingR;
+        let isLit = false, litColor = "#FFE89A", glowColor = "rgba(255, 215, 100, 0.95)";
         if (bulbMode === "idle") {
-          // Classy alternating warm-champagne & ruby-gold bulbs (ganti-gantian!)
           isLit = (b + phaseIdx) % 2 === 0;
-          if (b % 2 === 0) {
-            litColor = "#FFF2BA"; glowColor = "rgba(255, 224, 120, 0.95)";
-          } else {
-            litColor = "#FF6B81"; glowColor = "rgba(237, 2, 38, 0.9)";
-          }
+          if (b % 2 === 0) { litColor = "#FFF2BA"; glowColor = "rgba(255, 224, 120, 0.98)"; }
+          else { litColor = "#FF6B81"; glowColor = "rgba(237, 2, 38, 0.95)"; }
         } else if (bulbMode === "spin") {
           const wave = (b - phaseIdx + bulbCount * 100) % 3;
           isLit = wave !== 0;
@@ -1347,104 +1219,55 @@
         } else if (bulbMode === "win-high") {
           isLit = (b + phaseIdx) % 2 === 0 || phaseIdx % 3 === 0;
           const pal = ["#FFF3B0", "#FDA22B", "#FFFFFF", "#FF4D6D"];
-          litColor = pal[(b + phaseIdx) % pal.length];
-          glowColor = litColor;
+          litColor = pal[(b + phaseIdx) % pal.length]; glowColor = litColor;
         } else {
-          isLit = (b + phaseIdx) % 2 === 0;
-          litColor = "#FFEBA0";
-          glowColor = "rgba(255, 224, 120, 0.9)";
+          isLit = (b + phaseIdx) % 2 === 0; litColor = "#FFEBA0"; glowColor = "rgba(255, 224, 120, 0.9)";
         }
 
-        // Socket
-        wCtx.beginPath();
-        wCtx.arc(bx, by, bulbR + 1.5, 0, Math.PI * 2);
-        wCtx.fillStyle = "#290A14";
-        wCtx.fill();
-
+        wCtx.beginPath(); wCtx.arc(bx, by, bulbR + 1.5, 0, Math.PI * 2); wCtx.fillStyle = "#290A14"; wCtx.fill();
         wCtx.save();
         if (isLit) {
-          wCtx.shadowColor = glowColor;
-          wCtx.shadowBlur = bulbMode === "win-high" ? 18 : 12;
+          wCtx.shadowColor = glowColor; wCtx.shadowBlur = bulbMode === "win-high" ? 20 : 14;
           const g = wCtx.createRadialGradient(bx - bulbR * 0.3, by - bulbR * 0.3, 0.5, bx, by, bulbR);
-          g.addColorStop(0, "#FFFFFF");
-          g.addColorStop(0.6, litColor);
-          g.addColorStop(1, glowColor);
+          g.addColorStop(0, "#FFFFFF"); g.addColorStop(0.6, litColor); g.addColorStop(1, glowColor);
           wCtx.fillStyle = g;
         } else {
           const g = wCtx.createRadialGradient(bx - bulbR * 0.25, by - bulbR * 0.25, 0.5, bx, by, bulbR);
-          g.addColorStop(0, "#6E3A3A");
-          g.addColorStop(1, "#2A0D16");
-          wCtx.fillStyle = g;
+          g.addColorStop(0, "#6E3A3A"); g.addColorStop(1, "#2A0D16"); wCtx.fillStyle = g;
         }
-        wCtx.beginPath();
-        wCtx.arc(bx, by, bulbR, 0, Math.PI * 2);
-        wCtx.fill();
-
+        wCtx.beginPath(); wCtx.arc(bx, by, bulbR, 0, Math.PI * 2); wCtx.fill();
         wCtx.shadowBlur = 0;
-        wCtx.beginPath();
-        wCtx.arc(bx - bulbR * 0.3, by - bulbR * 0.3, bulbR * 0.24, 0, Math.PI * 2);
-        wCtx.fillStyle = isLit ? "rgba(255,255,255,0.95)" : "rgba(255,255,255,0.2)";
-        wCtx.fill();
+        wCtx.beginPath(); wCtx.arc(bx - bulbR * 0.3, by - bulbR * 0.3, bulbR * 0.24, 0, Math.PI * 2);
+        wCtx.fillStyle = isLit ? "rgba(255,255,255,0.95)" : "rgba(255,255,255,0.2)"; wCtx.fill();
         wCtx.restore();
       }
 
-      // D) Sleek Gold-and-Red Top Pointer with Peg-Kick Spring Physics
       pointerKick *= 0.82;
       wCtx.save();
       wCtx.translate(cx, cy - outerR + rimThickness * 0.15);
       wCtx.rotate(-pointerKick);
-
-      wCtx.shadowColor = "rgba(0, 26, 65, 0.38)";
-      wCtx.shadowBlur = 10;
-      wCtx.shadowOffsetY = 3;
-
-      const pW = s * 0.042;
-      const pH = s * 0.1;
-      wCtx.beginPath();
-      wCtx.moveTo(0, pH);
-      wCtx.lineTo(-pW, -pH * 0.15);
-      wCtx.quadraticCurveTo(0, -pH * 0.4, pW, -pH * 0.15);
-      wCtx.closePath();
-
+      wCtx.shadowColor = "rgba(0, 12, 34, 0.55)"; wCtx.shadowBlur = 10; wCtx.shadowOffsetY = 3;
+      const pW = s * 0.042, pH = s * 0.1;
+      wCtx.beginPath(); wCtx.moveTo(0, pH); wCtx.lineTo(-pW, -pH * 0.15);
+      wCtx.quadraticCurveTo(0, -pH * 0.4, pW, -pH * 0.15); wCtx.closePath();
       const pGrad = wCtx.createLinearGradient(-pW, 0, pW, pH);
-      pGrad.addColorStop(0, "#FFF6C4");
-      pGrad.addColorStop(0.5, "#FFD05B");
-      pGrad.addColorStop(1, "#FDA22B");
-      wCtx.fillStyle = pGrad;
-      wCtx.fill();
-      wCtx.strokeStyle = "#001A41";
-      wCtx.lineWidth = 2;
-      wCtx.stroke();
-
+      pGrad.addColorStop(0, "#FFF6C4"); pGrad.addColorStop(0.5, "#FFD05B"); pGrad.addColorStop(1, "#FDA22B");
+      wCtx.fillStyle = pGrad; wCtx.fill(); wCtx.strokeStyle = "#001A41"; wCtx.lineWidth = 2; wCtx.stroke();
       wCtx.shadowBlur = 0;
-      wCtx.beginPath();
-      wCtx.arc(0, -pH * 0.06, pW * 0.36, 0, Math.PI * 2);
-      wCtx.fillStyle = "#ED0226";
-      wCtx.fill();
-      wCtx.strokeStyle = "#FFFFFF";
-      wCtx.lineWidth = 1.8;
-      wCtx.stroke();
+      wCtx.beginPath(); wCtx.arc(0, -pH * 0.06, pW * 0.36, 0, Math.PI * 2);
+      wCtx.fillStyle = "#ED0226"; wCtx.fill(); wCtx.strokeStyle = "#FFFFFF"; wCtx.lineWidth = 1.8; wCtx.stroke();
       wCtx.restore();
     }
 
-    function animate(time) {
-      drawSnow(time);
-      drawSpinWheel(time);
-      drawFx();
-      requestAnimationFrame(animate);
-    }
+    function animate(time) { drawSnow(time); drawSpinWheel(time); drawFx(); requestAnimationFrame(animate); }
 
     // =========================================================================
-    // 5. LIVE SERVER-SYNCED SPIN EXECUTION (AUTO DECREMENTS & DUMPS TO SHEET!)
+    // 5. ZERO-LATENCY INSTANT SPIN + C1 VELOCITY-CONTINUOUS TARGET LOCK!
+    //    Wheel launches AT 0ms while Google Apps Script runs in parallel!
     // =========================================================================
-    async function startSpin() {
+    function startSpin() {
       if (isSpinning) return;
-
-      if (!activeCustomerPhone) {
-        openPhoneModal();
-        return;
-      }
-
+      if (!activeCustomerPhone) { openPhoneModal(); return; }
       if (livePrizes.length === 0 || livePrizes.every(p => p.qty <= 0)) {
         showToast("Mohon maaf, stok semua hadiah sedang habis.", true);
         return;
@@ -1461,89 +1284,139 @@
       audio.duckBgm(true);
       audio.playSpinStart();
 
-      // Call Google Apps Script Web App to atomically draw from Sheet1, decrement QTY, and dump full customer record to Data_Pemenang
-      let spinResult;
-      try {
-        const res = await fetch(APPS_SCRIPT_URL, {
-          method: "POST",
-          redirect: "follow",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify({ action: "spin", phone: activeCustomerPhone })
-        });
-        spinResult = await res.json();
-        if (!res.ok || !spinResult.ok) {
-          throw new Error(spinResult.error || "Gagal memproses undian.");
-        }
-      } catch (err) {
-        isSpinning = false;
-        bulbMode = "idle";
-        audio.duckBgm(false);
-        document.getElementById("hubLabel").textContent = "SPIN";
-        updatePlayerStatusUI();
-        showToast(err.message || "Gagal terhubung ke Google Sheet.", true);
-        fetchLiveState(true);
-        return;
-      }
-
-      // Keep wheel slice count matched to latest sheet list if new prizes were added
-      if (spinResult.state && Array.isArray(spinResult.state.prizes) && spinResult.state.prizes.length !== livePrizes.length) {
-        livePrizes = spinResult.state.prizes.map((p, idx) =>
-          idx === spinResult.winIndex ? { ...p, qty: p.qty + 1 } : p
-        );
-      }
-
-      const targetIdx = spinResult.winIndex;
-      const n = livePrizes.length;
-      const sliceAngle = (Math.PI * 2) / n;
+      // Phase 1: Immediate 0ms launch into smooth high-speed cruise while server responds!
       const TWO_PI = Math.PI * 2;
+      const CRUISE_SPEED = 14.5; // rad/s
+      const RAMP_SEC = 0.42;
+      const MIN_CRUISE_SEC = 0.75; // ensure smooth ramp even if server is ultra-fast
+      const spinLaunchTime = performance.now();
+      let prevTime = spinLaunchTime;
+      let currentSpeed = 0;
 
-      const safeOffset = 0.24 + Math.random() * 0.52;
-      const targetMod = ((-Math.PI / 2 - (targetIdx + safeOffset) * sliceAngle) % TWO_PI + TWO_PI) % TWO_PI;
-      const currentMod = ((wheelRotation % TWO_PI) + TWO_PI) % TWO_PI;
-      const deltaToTarget = (targetMod - currentMod + TWO_PI) % TWO_PI;
-      const extraSpins = (7 + Math.floor(Math.random() * 3)) * TWO_PI;
+      let spinResult = null;
+      let spinError = null;
+      let phase = "cruise"; // "cruise" -> "decel"
+      let decelStartTime = 0;
+      let decelStartRot = 0;
+      let decelTotalDelta = 0;
+      let decelDuration = 3.8;
+      const DECEL_POWER = 3.35;
 
-      const startRot = wheelRotation;
-      const totalDelta = extraSpins + deltaToTarget;
-      const duration = 5600 + Math.random() * 700;
-      const startTime = performance.now();
-      let prevRot = startRot;
-      let prevTime = startTime;
-      lastPinIndex = Math.floor((startRot + Math.PI / 2) / sliceAngle);
+      const sliceAngleInitial = TWO_PI / Math.max(1, livePrizes.length);
+      lastPinIndex = Math.floor((wheelRotation + Math.PI / 2) / sliceAngleInitial);
 
-      function stepSpin(now) {
-        const elapsed = now - startTime;
-        const t = Math.min(1, elapsed / duration);
-        const eased = 1 - Math.pow(1 - t, 4.15);
-        wheelRotation = startRot + totalDelta * eased;
+      // Fire Google Apps Script POST immediately in parallel (zero UI stall!)
+      fetch(APPS_SCRIPT_URL, {
+        method: "POST",
+        redirect: "follow",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({ action: "spin", phone: activeCustomerPhone })
+      })
+        .then(res => res.json())
+        .then(data => {
+          if (!data || !data.ok) throw new Error((data && data.error) || "Gagal memproses undian.");
+          spinResult = data;
+        })
+        .catch(err => {
+          spinError = err;
+        });
 
-        const dt = Math.max(0.008, (now - prevTime) / 1000);
-        const angularVel = Math.abs(wheelRotation - prevRot) / dt;
-        prevRot = wheelRotation;
+      function tickSpin(now) {
+        const dt = Math.min(0.05, Math.max(0.004, (now - prevTime) / 1000));
         prevTime = now;
+        const elapsedSec = (now - spinLaunchTime) / 1000;
 
-        const currentPin = Math.floor((wheelRotation + Math.PI / 2) / sliceAngle);
-        if (currentPin !== lastPinIndex) {
-          lastPinIndex = currentPin;
-          pointerKick = Math.min(0.42, 0.15 + angularVel * 0.022);
-          audio.playSpinTick(angularVel);
+        if (spinError) {
+          isSpinning = false;
+          bulbMode = "idle";
+          audio.duckBgm(false);
+          document.getElementById("hubLabel").textContent = "SPIN";
+          updatePlayerStatusUI();
+          showToast(spinError.message || "Gagal terhubung ke Google Sheet.", true);
+          fetchLiveState();
+          return;
         }
 
-        if (t < 1) {
-          requestAnimationFrame(stepSpin);
+        const n = Math.max(1, livePrizes.length);
+        const sliceAngle = TWO_PI / n;
+
+        if (phase === "cruise") {
+          // Smooth ramp up to cruise velocity
+          const rampT = Math.min(1, elapsedSec / RAMP_SEC);
+          currentSpeed = CRUISE_SPEED * (1 - Math.pow(1 - rampT, 2));
+          wheelRotation += currentSpeed * dt;
+
+          // Peg click audio & pointer deflection while cruising
+          const currentPin = Math.floor((wheelRotation + Math.PI / 2) / sliceAngle);
+          if (currentPin !== lastPinIndex) {
+            lastPinIndex = currentPin;
+            pointerKick = Math.min(0.42, 0.16 + currentSpeed * 0.02);
+            audio.playSpinTick(currentSpeed);
+          }
+
+          // Transition seamlessly to C1 velocity-continuous deceleration as soon as server responds!
+          if (spinResult && elapsedSec >= MIN_CRUISE_SEC) {
+            // Sync slice count if new prizes were added to sheet just before this spin
+            if (spinResult.state && Array.isArray(spinResult.state.prizes) && spinResult.state.prizes.length !== livePrizes.length) {
+              livePrizes = spinResult.state.prizes.map((p, idx) =>
+                idx === spinResult.winIndex ? { ...p, qty: p.qty + 1 } : p
+              );
+            }
+            const targetN = livePrizes.length;
+            const targetSliceAngle = TWO_PI / targetN;
+            const targetIdx = spinResult.winIndex;
+            const safeOffset = 0.24 + Math.random() * 0.52;
+
+            const targetMod = ((-Math.PI / 2 - (targetIdx + safeOffset) * targetSliceAngle) % TWO_PI + TWO_PI) % TWO_PI;
+            const currentMod = ((wheelRotation % TWO_PI) + TWO_PI) % TWO_PI;
+            const deltaToTarget = (targetMod - currentMod + TWO_PI) % TWO_PI;
+
+            // Choose extraSpins so C1 deceleration duration lands cleanly around 3.6–4.2s with ZERO velocity jump!
+            const desiredDur = 3.75;
+            const approxDelta = (currentSpeed * desiredDur) / DECEL_POWER;
+            const extraSpins = Math.max(2, Math.round((approxDelta - deltaToTarget) / TWO_PI));
+
+            decelStartRot = wheelRotation;
+            decelTotalDelta = extraSpins * TWO_PI + deltaToTarget;
+            // Exact C1 match: theta'(0) = DECEL_POWER * decelTotalDelta / decelDuration === currentSpeed!
+            decelDuration = (DECEL_POWER * decelTotalDelta) / Math.max(4, currentSpeed);
+            decelStartTime = now;
+            lastPinIndex = Math.floor((wheelRotation + Math.PI / 2) / targetSliceAngle);
+            phase = "decel";
+          }
+
+          requestAnimationFrame(tickSpin);
         } else {
-          wheelRotation = startRot + totalDelta;
-          finishSpin(spinResult);
+          // Phase 2: Buttery C1-continuous deceleration to exact winning slice
+          const decelElapsed = (now - decelStartTime) / 1000;
+          const u = Math.min(1, decelElapsed / decelDuration);
+          const eased = 1 - Math.pow(1 - u, DECEL_POWER);
+          const prevRot = wheelRotation;
+          wheelRotation = decelStartRot + decelTotalDelta * eased;
+
+          const instSpeed = Math.abs(wheelRotation - prevRot) / dt;
+          const currentPin = Math.floor((wheelRotation + Math.PI / 2) / sliceAngle);
+          if (currentPin !== lastPinIndex) {
+            lastPinIndex = currentPin;
+            pointerKick = Math.min(0.42, 0.14 + instSpeed * 0.022);
+            audio.playSpinTick(instSpeed);
+          }
+
+          if (u < 1) {
+            requestAnimationFrame(tickSpin);
+          } else {
+            wheelRotation = decelStartRot + decelTotalDelta;
+            finishSpin(spinResult);
+          }
         }
       }
 
-      requestAnimationFrame(stepSpin);
+      requestAnimationFrame(tickSpin);
     }
 
     function finishSpin(spinResult) {
       isSpinning = false;
       document.getElementById("hubLabel").textContent = "SPIN";
-
       const { wonPrize, maskedPhone, totalPrizes, state: updatedState } = spinResult;
       const ratio = (wonPrize.rank - 1) / Math.max(1, (totalPrizes || 8) - 1);
 
@@ -1555,7 +1428,6 @@
       audio.playWinMusic(wonPrize.rank, totalPrizes);
       triggerWinConfetti(wonPrize.rank, totalPrizes);
 
-      // Update displayed catalog & masked history right when wheel lands
       applyStateData(updatedState, wonPrize.name);
       showWinModal(wonPrize, maskedPhone);
     }
@@ -1577,31 +1449,24 @@
 
       container.innerHTML = livePrizes.map((p, idx) => {
         totalRem += p.qty;
-        const isOut = p.qty <= 0;
-        const isGrand = idx === 0;
+        const isOut = p.qty <= 0, isGrand = idx === 0;
         const isFlash = highlightName && highlightName === p.name;
         const pct = isOut ? 0 : Math.max(8, Math.min(100, Math.round((p.qty / maxQty) * 100)));
         const emoji = getPrizeEmoji(p.name, idx);
 
         return `
           <div class="rounded-2xl px-3.5 py-2.5 border transition-all ${isFlash ? 'prize-highlight' : ''} ${
-            isOut
-              ? 'bg-[#F8FAFC] border-[#E7EBF0] opacity-55'
-              : isGrand
-                ? 'bg-gradient-to-r from-[#FFF9EB] via-[#FFFFFF] to-[#FFF4DB] border-[#FDA22B]/75'
-                : 'bg-[#FFFFFF] border-[#E7EBF0] hover:border-[#ED0226]/35'
+            isOut ? 'bg-[#F8FAFC] border-[#E7EBF0] opacity-55'
+              : isGrand ? 'bg-gradient-to-r from-[#FFF9EB] via-[#FFFFFF] to-[#FFF4DB] border-[#FDA22B]/80'
+              : 'bg-[#FFFFFF] border-[#E7EBF0] hover:border-[#ED0226]/35'
           }">
             <div class="flex items-center justify-between gap-3">
               <div class="flex items-center gap-3 min-w-0">
                 <div class="w-9 h-9 rounded-xl flex items-center justify-center text-base shrink-0 ${
                   isGrand ? 'bg-[#FFF0CC] border border-[#FDA22B]/40' : 'bg-[#F6F8FB]'
-                }">
-                  ${emoji}
-                </div>
+                }">${emoji}</div>
                 <div class="min-w-0">
-                  <div class="font-tsel text-xs sm:text-sm font-bold text-[#001A41] truncate">
-                    ${p.name}
-                  </div>
+                  <div class="font-tsel text-xs sm:text-sm font-bold text-[#001A41] truncate">${p.name}</div>
                   <div class="mt-1.5 w-28 sm:w-32 h-1.5 rounded-full bg-[#EEF1F4] overflow-hidden">
                     <div class="h-full rounded-full ${isGrand ? 'bg-[#FDA22B]' : isOut ? 'bg-[#CBD5E1]' : 'bg-[#ED0226]'}" style="width:${pct}%"></div>
                   </div>
@@ -1609,18 +1474,11 @@
               </div>
               <div class="text-right shrink-0">
                 <span class="inline-flex items-center px-2.5 py-1 rounded-full font-tsel text-xs font-bold tabular-nums ${
-                  isOut
-                    ? 'bg-[#EEF1F4] text-[#757F90]'
-                    : isGrand
-                      ? 'bg-[#FFF0CC] text-[#B90024]'
-                      : 'bg-[#FFF3F4] text-[#ED0226]'
-                }">
-                  ${isOut ? 'Habis' : `Sisa ${p.qty}`}
-                </span>
+                  isOut ? 'bg-[#EEF1F4] text-[#757F90]' : isGrand ? 'bg-[#FFF0CC] text-[#B90024]' : 'bg-[#FFF3F4] text-[#ED0226]'
+                }">${isOut ? 'Habis' : `Sisa ${p.qty}`}</span>
               </div>
             </div>
-          </div>
-        `;
+          </div>`;
       }).join("");
 
       document.getElementById("totalRemainingQty").textContent = totalRem.toLocaleString("id-ID");
@@ -1634,19 +1492,14 @@
       document.getElementById("totalWonCount").textContent = totalWinnersCount.toLocaleString("id-ID");
 
       if (liveWinners.length === 0) {
-        container.innerHTML = `
-          <div class="text-center py-8 text-xs text-[#757F90]">
-            Belum ada pemenang. Jadilah pelanggan pertama yang beruntung!
-          </div>`;
+        container.innerHTML = `<div class="text-center py-8 text-xs text-[#757F90]">Belum ada pemenang. Jadilah pelanggan pertama yang beruntung!</div>`;
         return;
       }
 
-      container.innerHTML = liveWinners.map((item) => `
+      container.innerHTML = liveWinners.map(item => `
         <div class="rounded-2xl px-3.5 py-2.5 bg-[#FAFBFD] border border-[#E7EBF0] flex items-center justify-between gap-2.5">
           <div class="min-w-0">
-            <div class="font-tsel text-xs sm:text-sm font-bold text-[#001A41] tracking-wide">
-              ${item.maskedPhone}
-            </div>
+            <div class="font-tsel text-xs sm:text-sm font-bold text-[#001A41] tracking-wide">${item.maskedPhone}</div>
             <div class="text-xs font-bold text-[#ED0226] truncate">${item.prizeName}</div>
           </div>
           <div class="text-[11px] text-[#757F90] text-right shrink-0">${item.time}</div>
@@ -1661,27 +1514,23 @@
       const btnSpinText = document.getElementById("btnSpinText");
 
       if (activeCustomerPhone) {
-        dot.className = "w-2.5 h-2.5 rounded-full bg-emerald-500 shadow-[0_0_8px_#10b981] shrink-0";
-        text.innerHTML = `<span class="text-emerald-700">Siap Putar:</span> ${maskPhoneLast5(activeCustomerPhone)}`;
-        btnSpin.disabled = false;
-        btnSpin.classList.add("btn-ready-glow");
+        dot.className = "w-2.5 h-2.5 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399] shrink-0";
+        text.innerHTML = `<span class="text-[#FFE29A]">Siap Putar:</span> ${maskPhoneLast5(activeCustomerPhone)}`;
+        btnSpin.disabled = false; btnSpin.classList.add("btn-ready-glow");
         btnSpinText.textContent = "Putar Roda Sekarang";
       } else {
-        dot.className = "w-2.5 h-2.5 rounded-full bg-[#FDA22B] shrink-0";
+        dot.className = "w-2.5 h-2.5 rounded-full bg-[#FFCC00] shrink-0";
         text.textContent = "Silakan masukkan Nomor HP untuk memutar roda";
-        btnSpin.disabled = false;
-        btnSpin.classList.remove("btn-ready-glow");
+        btnSpin.disabled = false; btnSpin.classList.remove("btn-ready-glow");
         btnSpinText.textContent = "Putar Roda Keberuntungan";
       }
     }
 
-    // ---- Phone Notification Modal ----
     function openPhoneModal() {
       audio.ensureContext();
       const modal = document.getElementById("phoneModal");
       const input = document.getElementById("inputPhone");
-      modal.classList.remove("hidden");
-      modal.classList.add("flex");
+      modal.classList.remove("hidden"); modal.classList.add("flex");
       input.value = activeCustomerPhone || "";
       validatePhoneLive();
       setTimeout(() => input.focus(), 80);
@@ -1689,14 +1538,12 @@
 
     function closePhoneModal() {
       const modal = document.getElementById("phoneModal");
-      modal.classList.add("hidden");
-      modal.classList.remove("flex");
+      modal.classList.add("hidden"); modal.classList.remove("flex");
     }
 
     function validatePhoneLive() {
       const clean = document.getElementById("inputPhone").value.trim().replace(/\D/g, "");
       const fb = document.getElementById("phoneFeedback");
-
       if (!clean) {
         fb.className = "mt-1.5 text-xs font-medium min-h-[18px] text-[#5E6674]";
         fb.textContent = "Masukkan 10–14 digit nomor aktif (diawali 08 atau 628)";
@@ -1717,30 +1564,21 @@
       return true;
     }
 
-    // ---- Winner Modal ----
     function showWinModal(wonPrize, maskedPhone) {
       const modal = document.getElementById("winModal");
-      const banner = document.getElementById("winBanner");
       document.getElementById("winPrizeName").textContent = wonPrize.name;
       document.getElementById("winCustomerPhone").textContent = maskedPhone;
       document.getElementById("winRemainingInfo").textContent = `Sisa hadiah ini sekarang: ${wonPrize.remainingQty}`;
-
-      if (wonPrize.rank === 1) {
-        banner.textContent = "🏆 SELAMAT! GRAND PRIZE SIMPATI WISH & SPIN 🏆";
-      } else {
-        banner.textContent = "✨ SELAMAT PEMENANG SIMPATI WISH & SPIN ✨";
-      }
-
-      modal.classList.remove("hidden");
-      modal.classList.add("flex");
+      document.getElementById("winBanner").textContent = wonPrize.rank === 1
+        ? "🏆 SELAMAT! GRAND PRIZE SIMPATI WISH & SPIN 🏆"
+        : "✨ SELAMAT PEMENANG SIMPATI WISH & SPIN ✨";
+      modal.classList.remove("hidden"); modal.classList.add("flex");
     }
 
     function closeWinModal() {
       const modal = document.getElementById("winModal");
-      modal.classList.add("hidden");
-      modal.classList.remove("flex");
-      bulbMode = "idle";
-      activeCustomerPhone = null;
+      modal.classList.add("hidden"); modal.classList.remove("flex");
+      bulbMode = "idle"; activeCustomerPhone = null;
       updatePlayerStatusUI();
     }
 
@@ -1752,18 +1590,12 @@
         isWarn ? 'bg-[#ED0226] border-white/40' : 'bg-[#001A41] border-[#FFE29A]/60'
       }`;
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => {
-        toast.classList.add("opacity-0", "translate-y-3", "pointer-events-none");
-      }, 3200);
+      toastTimer = setTimeout(() => toast.classList.add("opacity-0", "translate-y-3", "pointer-events-none"), 3200);
     }
 
-    // =========================================================================
-    // 7. EVENT LISTENERS, AUTO-SYNC POLLING & BOOT
-    // =========================================================================
     document.getElementById("btnSpin").addEventListener("click", startSpin);
     document.getElementById("wheelHubBtn").addEventListener("click", startSpin);
     wheelCanvas.addEventListener("click", startSpin);
-
     document.getElementById("btnOpenPhoneModal").addEventListener("click", openPhoneModal);
     document.getElementById("btnClosePhoneModal").addEventListener("click", closePhoneModal);
     document.getElementById("btnCancelPhone").addEventListener("click", closePhoneModal);
@@ -1773,24 +1605,15 @@
       e.preventDefault();
       const clean = document.getElementById("inputPhone").value.trim().replace(/\D/g, "");
       const eligible = document.getElementById("checkEligible").checked;
-      if (!validatePhoneLive()) {
-        showToast("Masukkan Nomor HP yang valid (10–14 digit, diawali 08 / 628).", true);
-        return;
-      }
-      if (!eligible) {
-        showToast("Mohon centang konfirmasi pembelian Paket SIMPATI / Pulsa min. Rp 100.000.", true);
-        return;
-      }
+      if (!validatePhoneLive()) { showToast("Masukkan Nomor HP yang valid (10–14 digit, diawali 08 / 628).", true); return; }
+      if (!eligible) { showToast("Mohon centang konfirmasi pembelian Paket SIMPATI / Pulsa min. Rp 100.000.", true); return; }
       activeCustomerPhone = clean;
-      closePhoneModal();
-      updatePlayerStatusUI();
-      audio.playConfirmChime();
+      closePhoneModal(); updatePlayerStatusUI(); audio.playConfirmChime();
       showToast("Nomor terverifikasi! Silakan klik Putar Roda Sekarang.");
     });
 
     document.getElementById("btnCloseWinModal").addEventListener("click", closeWinModal);
 
-    // Tabs
     document.getElementById("tabStock").addEventListener("click", () => {
       document.getElementById("panelStock").classList.remove("hidden");
       document.getElementById("panelHistory").classList.add("hidden");
@@ -1804,19 +1627,14 @@
       document.getElementById("tabStock").className = "flex-1 py-3 px-4 font-tsel text-xs sm:text-sm font-bold text-[#5E6674] hover:text-[#001A41] border-b-[3px] border-transparent cursor-pointer transition";
     });
 
-    // Periodically auto-sync Google Sheet every 12 seconds when idle so new prizes or stock edits appear automatically!
-    setInterval(() => {
-      if (!isSpinning) fetchLiveState(false);
-    }, 12000);
+    // Periodic live sync from Google Sheet every 12 seconds when idle
+    setInterval(() => { if (!isSpinning) fetchLiveState(); }, 12000);
 
-    // Boot
     window.addEventListener("resize", resizeCanvases);
     resizeCanvases();
     updatePlayerStatusUI();
-    fetchLiveState(true);
-    if (document.fonts && document.fonts.ready) {
-      document.fonts.ready.then(() => resizeWheelCanvas());
-    }
+    fetchLiveState();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => resizeWheelCanvas());
     requestAnimationFrame(animate);
   </script>
 </body>
