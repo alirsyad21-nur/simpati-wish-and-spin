@@ -387,7 +387,7 @@
           <canvas id="wheelCanvas" class="relative z-10 w-full h-full block cursor-pointer" aria-label="Roda Undian SIMPATI Wish & Spin"></canvas>
 
           <button id="wheelHubBtn" type="button" aria-label="Putar Roda Undian"
-            class="absolute z-20 w-[25%] h-[25%] sm:w-[24.5%] sm:h-[24.5%] rounded-full flex flex-col items-center justify-center cursor-pointer transition-transform duration-200 hover:scale-105 active:scale-95"
+            class="absolute z-20 w-[23.5%] h-[23.5%] sm:w-[24.5%] sm:h-[24.5%] rounded-full flex flex-col items-center justify-center cursor-pointer transition-transform duration-200 hover:scale-105 active:scale-95"
             style="background: radial-gradient(circle at 35% 28%, #FFFFFF 0%, #FFFBF5 72%, #F3E8D8 100%); border: 3.5px solid #FDA22B; box-shadow: 0 0 0 4px #FFFFFF, 0 0 0 6px #ED0226, 0 12px 26px rgba(0, 12, 34, 0.55);">
             <svg viewBox="0 0 546.38213 749.99997" class="w-[34%] h-auto block mb-0.5">
               <defs>
@@ -1234,25 +1234,27 @@
         wCtx.textAlign = "right"; wCtx.textBaseline = "middle";
         wCtx.fillStyle = isOut ? "#64748B" : pal.text;
 
-        const baseScale = n > 10 ? 0.0205 : n > 8 ? 0.0225 : 0.0245;
-        const fontSize = Math.max(9.5, Math.round(s * baseScale));
+        const isCompact = s < 370;
+        const baseScale = n > 10 ? 0.0205 : n > 8 ? 0.0225 : (isCompact ? 0.0225 : 0.0245);
+        const fontSize = Math.max(isCompact ? 8.2 : 9.5, Math.round(s * baseScale * 10) / 10);
         const lines = formatWheelLines(prize.name);
         const emoji = getPrizeEmoji(prize.name, i);
 
-        wCtx.font = `${Math.round(s * (n > 10 ? 0.032 : 0.038))}px sans-serif`;
-        wCtx.fillText(isOut ? "—" : emoji, wheelR - s * 0.024, 0);
+        wCtx.font = `${Math.round(s * (n > 10 || isCompact ? 0.032 : 0.038))}px sans-serif`;
+        wCtx.fillText(isOut ? "—" : emoji, wheelR - s * (isCompact ? 0.02 : 0.024), 0);
 
-        const textR = wheelR - s * (n > 10 ? 0.068 : 0.078);
+        const textR = wheelR - s * (n > 10 || isCompact ? 0.068 : 0.078);
+        const maxTextW = Math.max(40, textR - hubR * 1.16);
         wCtx.font = `700 ${fontSize}px 'TelkomselBatikSans', 'Poppins', sans-serif`;
         if (isOut) {
-          wCtx.fillText("HABIS", textR, -fontSize * 0.54);
-          wCtx.font = `400 ${Math.max(8.5, fontSize - 2)}px 'TelkomselBatikSans', 'Poppins', sans-serif`;
-          wCtx.fillText(lines[0], textR, fontSize * 0.56);
+          wCtx.fillText("HABIS", textR, -fontSize * 0.54, maxTextW);
+          wCtx.font = `400 ${Math.max(7.5, fontSize - 2)}px 'TelkomselBatikSans', 'Poppins', sans-serif`;
+          wCtx.fillText(lines[0], textR, fontSize * 0.56, maxTextW);
         } else if (lines[1]) {
-          wCtx.fillText(lines[0], textR, -fontSize * 0.58);
-          wCtx.fillText(lines[1], textR, fontSize * 0.58);
+          wCtx.fillText(lines[0], textR, -fontSize * 0.58, maxTextW);
+          wCtx.fillText(lines[1], textR, fontSize * 0.58, maxTextW);
         } else {
-          wCtx.fillText(lines[0], textR, 0);
+          wCtx.fillText(lines[0], textR, 0, maxTextW);
         }
         wCtx.restore();
 
