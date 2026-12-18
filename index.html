@@ -372,6 +372,21 @@
           <path fill="#FFCC00" d="M 239.18524,8.122638e-4 C 237.00921,0.03699893 234.21299,1.0099311 234.18531,4.7381027 c -0.0261,3.7281715 3.83341,11.6683073 3.61981,29.8897263 -0.22201,18.932079 -4.55988,31.807717 -30.99303,64.197093 L 102.03332,227.21363 C 41.402212,301.5068 0.19031833,335.38515 6.4806583e-4,416.42779 -0.1890222,497.47042 41.434291,537.07248 102.07697,585.88555 c 60.64265,48.81307 139.20175,112.18605 200.31649,161.82617 1.38715,1.12671 3.11518,2.3237 5.29123,2.28745 2.17603,-0.0362 4.973,-1.00912 4.99993,-4.73729 0.0261,-3.7282 -4.1438,-7.38948 -3.9302,-25.6109 0.22201,-18.93208 2.06124,-30.31757 28.65762,-62.57306 L 447.42999,523.65075 C 508.43548,449.66474 546.19206,416.58 546.38147,336.50664 546.57088,256.43329 504.5964,212.70914 450.86143,171.03009 380.17574,116.20339 298.01497,47.074182 244.47648,2.2882657 243.10578,1.1416375 241.36129,-0.035407 239.18524,8.122638e-4 Z"/>
         </svg>
 
+        <!-- Active Posko Strip (Compact + 1-Tap Switcher) -->
+        <div class="relative z-10 w-full rounded-2xl bg-[#001A41]/60 border border-[#FFE29A]/35 px-3.5 sm:px-4 py-2.5 mb-2.5 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="w-7 h-7 rounded-xl bg-[#ED0226]/90 border border-[#FFE29A]/50 flex items-center justify-center text-xs shrink-0 shadow">📍</span>
+            <div class="min-w-0">
+              <div class="text-[9.5px] sm:text-[10px] font-bold uppercase tracking-wider text-[#FFE29A]/90 leading-none">Lokasi Posko Aktif</div>
+              <div id="activePoskoLabel" class="font-tsel text-xs sm:text-sm font-bold text-white truncate mt-0.5">Belum Dipilih</div>
+            </div>
+          </div>
+          <button id="btnChangePosko" type="button"
+            class="px-3 py-1.5 rounded-full bg-white/12 hover:bg-white/22 border border-[#FFE29A]/45 text-[11px] sm:text-xs font-bold text-[#FFE29A] font-tsel cursor-pointer transition whitespace-nowrap shrink-0">
+            Ganti Posko
+          </button>
+        </div>
+
         <!-- Active Customer Bar (Dark Glass) -->
         <div class="relative z-10 w-full rounded-2xl bg-white/10 border border-white/18 px-3.5 sm:px-4 py-3 mb-4 sm:mb-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
           <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
@@ -431,7 +446,7 @@
             <div class="relative z-10 flex items-center justify-between gap-2">
               <div class="min-w-0">
                 <h2 class="font-tsel text-base sm:text-lg font-bold tracking-wide">Katalog Hadiah Spesial</h2>
-                <p class="text-[11px] sm:text-xs text-white/75 mt-0.5">Ketersediaan hadiah diperbarui secara real-time</p>
+                <p id="catalogPoskoSub" class="text-[11px] sm:text-xs text-white/80 mt-0.5 truncate">Pilih Posko untuk melihat stok real-time</p>
               </div>
               <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#001A41]/85 border border-white/25 text-[11px] font-bold text-[#FFE29A] shrink-0">
                 <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
@@ -499,6 +514,47 @@
       </aside>
     </div>
   </main>
+
+  <!-- MODAL 0: Pilih Lokasi Posko (Muncul saat pertama masuk link / saat Ganti Posko) -->
+  <div id="poskoModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4 bg-[#001A41]/88 backdrop-blur-md">
+    <div class="modal-reveal w-full max-w-xl max-h-[92vh] overflow-y-auto rounded-3xl bg-white text-[#001A41] border border-[#FFE29A]/60 shadow-2xl">
+      <div class="relative px-5 sm:px-6 py-4 sm:py-5 text-white overflow-hidden"
+           style="background: linear-gradient(115deg, #B90024 0%, #ED0226 48%, #001A41 100%);">
+        <div class="relative z-10 flex items-start justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-10 h-10 rounded-2xl bg-white/15 border border-[#FFE29A]/50 flex items-center justify-center text-lg shrink-0 shadow">
+              📍
+            </div>
+            <div class="min-w-0">
+              <div class="font-tsel text-[10px] sm:text-xs font-bold uppercase tracking-wider text-[#FFE29A]">
+                TELKOMSEL PESTA G.A.R.U.T.
+              </div>
+              <h2 class="font-tsel text-lg sm:text-xl font-bold leading-tight mt-0.5">
+                Pilih Lokasi Posko
+              </h2>
+              <p class="text-[11px] sm:text-xs text-white/85 mt-0.5">
+                Pilih posko untuk menampilkan stok hadiah &amp; riwayat pemenang khusus posko tersebut
+              </p>
+            </div>
+          </div>
+          <button id="btnClosePoskoModal" type="button"
+            class="hidden w-8 h-8 rounded-full bg-black/25 hover:bg-black/40 text-white font-bold cursor-pointer shrink-0">
+            ✕
+          </button>
+        </div>
+      </div>
+      <div class="tsel-red-amber-stripe h-1 w-full"></div>
+
+      <div class="p-4 sm:p-6 space-y-4">
+        <div id="poskoGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3">
+          <div class="col-span-full text-center py-6 text-xs text-[#757F90]">Memuat daftar Posko...</div>
+        </div>
+        <div class="text-[11px] text-center text-[#757F90]">
+          Stok hadiah &amp; daftar pemenang disinkronkan secara real-time sesuai Posko yang dipilih.
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- MODAL 1: Notifikasi Input Nomor HP Pelanggan -->
   <div id="phoneModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4 bg-[#001A41]/75 backdrop-blur-sm">
@@ -590,7 +646,10 @@
         </div>
 
         <div class="rounded-2xl bg-[#F6F8FB] border border-[#E2E7EF] p-3.5 space-y-1">
-          <div class="text-[11px] font-bold uppercase tracking-wider text-[#757F90]">Nomor Pelanggan</div>
+          <div class="flex items-center justify-center gap-1.5">
+            <span id="winPoskoBadge" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-[#001A41] text-[#FFE29A] font-tsel text-[10px] font-bold tracking-wider uppercase">📍 POSKO</span>
+          </div>
+          <div class="text-[11px] font-bold uppercase tracking-wider text-[#757F90] pt-1">Nomor Pelanggan</div>
           <div id="winCustomerPhone" class="font-tsel text-lg font-bold text-[#001A41] tracking-wider">—</div>
           <div id="winRemainingInfo" class="text-xs font-semibold text-emerald-700 pt-0.5">Data telah tercatat otomatis</div>
         </div>
@@ -609,10 +668,82 @@
 
   <script>
     // =========================================================================
-    // 1. LIVE GOOGLE APPS SCRIPT 2-WAY SYNC CONFIG
+    // 1. MULTI-POSKO LIVE GOOGLE APPS SCRIPT 2-WAY SYNC CONFIG
     // =========================================================================
     const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyf20AAXyIXOLb1ci7bXF6_IaSG_sBB5kmlryK38cZvOgVnxCAmQBbBRuNbNV9O6aQSmg/exec";
 
+    // Katalog default sesuai matriks Stok_Posko (dipakai instan sebelum/sambil sinkronisasi live)
+    const DEFAULT_POSKO_PRIZES = {
+      "PAMEUNGPEUK": [
+        { rank: 1, name: "Kaos", qty: 3 },
+        { rank: 2, name: "Polo", qty: 5 },
+        { rank: 3, name: "Tumbler Mini", qty: 7 },
+        { rank: 4, name: "Pouch Navy", qty: 10 },
+        { rank: 5, name: "VF by.U Unl 6 Jam", qty: 100 },
+        { rank: 6, name: "Pop Mie", qty: 120 },
+        { rank: 7, name: "Teh Kotak", qty: 120 },
+        { rank: 8, name: "Permen Cupachup", qty: 150 }
+      ],
+      "MOKO ADHIYASA": [
+        { rank: 1, name: "Pouch Navy", qty: 10 },
+        { rank: 2, name: "VF SIMPATI Plus", qty: 40 },
+        { rank: 3, name: "Pop Mie", qty: 72 },
+        { rank: 4, name: "Teh Kotak", qty: 120 },
+        { rank: 5, name: "Permen Cupachup", qty: 150 }
+      ],
+      "CIPLAZ": [
+        { rank: 1, name: "Payung", qty: 3 },
+        { rank: 2, name: "Kaos", qty: 3 },
+        { rank: 3, name: "Polo", qty: 5 },
+        { rank: 4, name: "Tumbler Mini", qty: 8 },
+        { rank: 5, name: "Pouch Navy", qty: 10 },
+        { rank: 6, name: "VF SIMPATI Plus", qty: 50 },
+        { rank: 7, name: "VF by.U Unl 6 Jam", qty: 100 },
+        { rank: 8, name: "Pop Mie", qty: 72 },
+        { rank: 9, name: "Teh Kotak", qty: 216 },
+        { rank: 10, name: "Permen Cupachup", qty: 120 }
+      ],
+      "MEDIA CELL": [
+        { rank: 1, name: "Kaos", qty: 3 },
+        { rank: 2, name: "Polo", qty: 5 },
+        { rank: 3, name: "Tumbler Mini", qty: 5 },
+        { rank: 4, name: "Pouch Navy", qty: 10 },
+        { rank: 5, name: "VF by.U Unl 6 Jam", qty: 100 },
+        { rank: 6, name: "Pop Mie", qty: 72 },
+        { rank: 7, name: "Teh Kotak", qty: 120 },
+        { rank: 8, name: "Permen Cupachup", qty: 150 }
+      ],
+      "GEULIS": [
+        { rank: 1, name: "Kaos", qty: 1 },
+        { rank: 2, name: "Polo", qty: 3 },
+        { rank: 3, name: "Pouch Navy", qty: 5 },
+        { rank: 4, name: "VF SIMPATI Plus", qty: 5 },
+        { rank: 5, name: "Pop Mie", qty: 12 },
+        { rank: 6, name: "Teh Kotak", qty: 12 },
+        { rank: 7, name: "Permen Cupachup", qty: 15 }
+      ],
+      "TAP": [
+        { rank: 1, name: "Kaos", qty: 1 },
+        { rank: 2, name: "Polo", qty: 2 },
+        { rank: 3, name: "Pouch Navy", qty: 5 },
+        { rank: 4, name: "VF SIMPATI Plus", qty: 5 },
+        { rank: 5, name: "Pop Mie", qty: 12 },
+        { rank: 6, name: "Teh Kotak", qty: 12 },
+        { rank: 7, name: "Permen Cupachup", qty: 15 }
+      ]
+    };
+
+    const DEFAULT_POSKO_LIST = Object.keys(DEFAULT_POSKO_PRIZES).map(name => ({
+      name,
+      prizeCount: DEFAULT_POSKO_PRIZES[name].length,
+      activePrizeTypes: DEFAULT_POSKO_PRIZES[name].filter(p => p.qty > 0).length,
+      totalQty: DEFAULT_POSKO_PRIZES[name].reduce((s, p) => s + p.qty, 0),
+      winnerCount: 0
+    }));
+
+    let activePosko = null;
+    let livePoskos = DEFAULT_POSKO_LIST.slice();
+    let serverSupportsPosko = null; // null = checking, true = new Code.gs live, false = old Code.gs
     let livePrizes = [];
     let liveWinners = [];
     let totalWinnersCount = 0;
@@ -638,22 +769,32 @@
 
     function getPrizeEmoji(name, idx) {
       const lower = String(name || "").toLowerCase();
-      if (idx === 0 || lower.includes("alfamart") || lower.includes("emas") || lower.includes("iphone")) return "👑";
-      if (lower.includes("28d") || lower.includes("30d")) return "🎁";
-      if (lower.includes("7d") || lower.includes("gb")) return "✨";
-      if (lower.includes("pulsa") || lower.includes("potongan")) return "🎟️";
-      if (lower.includes("coklat") || lower.includes("cokelat")) return "🍫";
-      if (lower.includes("permen")) return "🍬";
-      return "🎄";
+      if (lower.includes("payung")) return "☂️";
+      if (lower.includes("kaos")) return "👕";
+      if (lower.includes("polo")) return "👔";
+      if (lower.includes("tumbler")) return "🥤";
+      if (lower.includes("pouch")) return "👝";
+      if (lower.includes("simpati")) return "📶";
+      if (lower.includes("byu") || lower.includes("by.u")) return "⚡";
+      if (lower.includes("pop mie") || lower.includes("popmie")) return "🍜";
+      if (lower.includes("teh") || lower.includes("the kotak")) return "🧃";
+      if (lower.includes("permen") || lower.includes("cupachup")) return "🍭";
+      if (idx === 0 || lower.includes("alfamart") || lower.includes("emas")) return "👑";
+      if (lower.includes("pulsa") || lower.includes("voucher") || lower.includes("vf")) return "🎟️";
+      return "🎁";
     }
 
     function formatWheelLines(name) {
       const raw = String(name || "").trim();
       const lower = raw.toLowerCase();
-      if (lower.includes("alfamart") && lower.includes("50k")) return ["ALFAMART", "DISC. 50K"];
-      if (lower.includes("potongan") && lower.includes("5.000")) return ["POT. PULSA", "Rp 5.000"];
-      if (lower.includes("potongan") && lower.includes("2.000")) return ["POT. PULSA", "Rp 2.000"];
-      if (lower.includes("ayam jago")) return ["COKLAT", "AYAM JAGO"];
+      if (lower.includes("teh kotak") || lower.includes("the kotak")) return ["TEH KOTAK", ""];
+      if (lower.includes("pop mie")) return ["POP MIE", ""];
+      if (lower.includes("cupachup")) return ["PERMEN", "CUPACHUP"];
+      if (lower.includes("tumbler")) return ["TUMBLER", "MINI"];
+      if (lower.includes("pouch")) return ["POUCH", "NAVY"];
+      if (lower.includes("by.u") || lower.includes("byu")) return ["VF BY.U", "UNL 6 JAM"];
+      if (lower.includes("simpati")) return ["VF SIMPATI", "PLUS"];
+      if (lower === "payung" || lower === "kaos" || lower === "polo") return [raw.toUpperCase(), ""];
 
       const words = raw.split(/\s+/).filter(Boolean);
       if (words.length <= 1) return [raw.slice(0, 14).toUpperCase(), ""];
@@ -679,41 +820,166 @@
       return /^(0811|0812|0813|0821|0822|0823|0851|0852|0853)/.test(normalized);
     }
 
+    function getCacheKeyForPosko(poskoName) {
+      return "pesta_garut_posko_v2_" + String(poskoName || "").trim().toUpperCase();
+    }
+
+    function renderPoskoModalGrid() {
+      const grid = document.getElementById("poskoGrid");
+      if (!grid) return;
+      if (!livePoskos || livePoskos.length === 0) {
+        grid.innerHTML = `<div class="col-span-full text-center py-6 text-xs text-[#757F90]">Belum ada Posko terdaftar di Google Sheet.</div>`;
+        return;
+      }
+
+      grid.innerHTML = livePoskos.map(item => {
+        const isCurrent = activePosko && item.name.toUpperCase() === activePosko.toUpperCase();
+        const isEmpty = item.totalQty <= 0;
+        return `
+          <button type="button" data-posko="${item.name.replace(/"/g, "&quot;")}"
+            class="posko-choice-btn group text-left rounded-2xl p-3.5 sm:p-4 border-2 transition-all cursor-pointer flex items-center justify-between gap-3 ${
+              isCurrent
+                ? 'bg-[#FFF5F6] border-[#ED0226] shadow-md'
+                : 'bg-[#FAFBFD] hover:bg-white border-[#E4E9F1] hover:border-[#ED0226]/70 hover:shadow-md'
+            }">
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <span class="font-tsel text-sm sm:text-base font-bold text-[#001A41] group-hover:text-[#ED0226] transition truncate">
+                  ${item.name}
+                </span>
+                ${isCurrent ? '<span class="px-2 py-0.5 rounded-full bg-[#ED0226] text-white text-[9px] font-bold uppercase tracking-wider">Aktif</span>' : ''}
+              </div>
+              <div class="mt-1.5 flex items-center gap-1.5 flex-wrap text-[11px] font-semibold">
+                <span class="px-2 py-0.5 rounded-full ${isEmpty ? 'bg-[#EEF1F4] text-[#757F90]' : 'bg-[#FFF3F4] text-[#ED0226]'}">
+                  ${isEmpty ? 'Stok Habis' : `Sisa ${item.totalQty.toLocaleString("id-ID")} Hadiah`}
+                </span>
+                <span class="text-[#5E6674]">• ${item.prizeCount} Jenis</span>
+              </div>
+            </div>
+            <div class="w-8 h-8 rounded-full flex items-center justify-center shrink-0 transition ${
+              isCurrent ? 'bg-[#ED0226] text-white' : 'bg-white border border-[#E2E7EF] text-[#001A41] group-hover:bg-[#ED0226] group-hover:text-white group-hover:border-[#ED0226]'
+            }">
+              <svg viewBox="0 0 16 16" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M6 3l5 5-5 5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </div>
+          </button>`;
+      }).join("");
+
+      grid.querySelectorAll(".posko-choice-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const chosen = btn.getAttribute("data-posko");
+          if (chosen) selectPosko(chosen);
+        });
+      });
+    }
+
+    function openPoskoModal(allowClose = false) {
+      renderPoskoModalGrid();
+      const modal = document.getElementById("poskoModal");
+      const closeBtn = document.getElementById("btnClosePoskoModal");
+      if (allowClose && activePosko) closeBtn.classList.remove("hidden");
+      else closeBtn.classList.add("hidden");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      // Segarkan ringkasan jumlah stok seluruh posko dari sheet
+      fetchLiveState();
+    }
+
+    function closePoskoModal() {
+      const modal = document.getElementById("poskoModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    function updatePoskoHeaderUI() {
+      const label = document.getElementById("activePoskoLabel");
+      const sub = document.getElementById("catalogPoskoSub");
+      if (activePosko) {
+        label.textContent = "Posko " + activePosko;
+        sub.textContent = "Stok & pemenang real-time • Posko " + activePosko;
+      } else {
+        label.textContent = "Belum Dipilih";
+        sub.textContent = "Pilih Posko untuk melihat stok real-time";
+      }
+    }
+
+    function selectPosko(poskoName, silent = false) {
+      if (isSpinning) return;
+      audio.ensureContext();
+      const switched = activePosko && activePosko.toUpperCase() !== String(poskoName).toUpperCase();
+      activePosko = String(poskoName).trim();
+      if (switched) {
+        activeCustomerPhone = null;
+        updatePlayerStatusUI();
+      }
+      updatePoskoHeaderUI();
+      closePoskoModal();
+
+      // 1) Hidrasi instan dari cache Posko ini atau default matriks agar roda langsung muncul 0ms!
+      const cached = hydrateCachedState(activePosko);
+      if (!cached) {
+        const key = activePosko.toUpperCase();
+        const fallbackPrizes = DEFAULT_POSKO_PRIZES[key] ? DEFAULT_POSKO_PRIZES[key].map(p => ({ ...p })) : [];
+        applyStateData({ prizes: fallbackPrizes, winners: [], totalWinners: 0 }, null, false);
+      }
+
+      // 2) Tarik data live paling baru khusus Posko ini dari Google Sheet
+      fetchLiveState();
+      if (!silent) {
+        showToast("Posko " + activePosko + " aktif!");
+      }
+    }
+
     async function fetchLiveState() {
       try {
-        const res = await fetch(`${APPS_SCRIPT_URL}?action=state&t=${Date.now()}`, {
+        const qPosko = activePosko ? `&posko=${encodeURIComponent(activePosko)}` : "";
+        const res = await fetch(`${APPS_SCRIPT_URL}?action=state${qPosko}&t=${Date.now()}`, {
           method: "GET",
           redirect: "follow",
           cache: "no-store"
         });
         if (!res.ok) throw new Error("Gagal sinkronisasi data.");
         const data = await res.json();
-        applyStateData(data);
+
+        // Deteksi apakah Google Apps Script sudah di-deploy versi Multi-Posko terbaru
+        if (Array.isArray(data.poskos)) {
+          serverSupportsPosko = true;
+          livePoskos = data.poskos;
+          const poskoModalOpen = !document.getElementById("poskoModal").classList.contains("hidden");
+          if (poskoModalOpen) renderPoskoModalGrid();
+          if (activePosko && data.ok && data.posko && data.posko.toUpperCase() === activePosko.toUpperCase()) {
+            applyStateData(data);
+          }
+        } else {
+          // Server masih menjalankan Apps Script versi lama (belum di-update New version)
+          serverSupportsPosko = false;
+        }
       } catch (err) {
         console.error("Sync error:", err);
       }
     }
 
-    const STATE_CACHE_KEY = "simpati_wish_spin_cache_v1";
-
-    function hydrateCachedState() {
+    function hydrateCachedState(poskoName) {
+      if (!poskoName) return false;
       try {
-        const raw = localStorage.getItem(STATE_CACHE_KEY);
-        if (!raw) return;
+        const raw = localStorage.getItem(getCacheKeyForPosko(poskoName));
+        if (!raw) return false;
         const parsed = JSON.parse(raw);
         if (parsed && Array.isArray(parsed.prizes) && parsed.prizes.length > 0) {
           applyStateData(parsed, null, false);
+          return true;
         }
       } catch (_) {}
+      return false;
     }
 
     function applyStateData(data, highlightName = null, persist = true) {
+      if (Array.isArray(data.poskos)) livePoskos = data.poskos;
       if (Array.isArray(data.prizes)) livePrizes = data.prizes;
       if (Array.isArray(data.winners)) liveWinners = data.winners;
       if (typeof data.totalWinners === "number") totalWinnersCount = data.totalWinners;
-      if (persist && livePrizes.length > 0) {
+      if (persist && activePosko && livePrizes.length > 0) {
         try {
-          localStorage.setItem(STATE_CACHE_KEY, JSON.stringify({
+          localStorage.setItem(getCacheKeyForPosko(activePosko), JSON.stringify({
             prizes: livePrizes,
             winners: liveWinners,
             totalWinners: totalWinnersCount
@@ -1344,9 +1610,14 @@
     // =========================================================================
     function startSpin() {
       if (isSpinning) return;
+      if (!activePosko) { openPoskoModal(false); return; }
       if (!activeCustomerPhone) { openPhoneModal(); return; }
+      if (serverSupportsPosko === false) {
+        showToast("Silakan update Apps Script (Deploy New version) agar stok per Posko aktif.", true);
+        return;
+      }
       if (livePrizes.length === 0 || livePrizes.every(p => p.qty <= 0)) {
-        showToast("Mohon maaf, stok semua hadiah sedang habis.", true);
+        showToast("Mohon maaf, stok semua hadiah di Posko " + activePosko + " sedang habis.", true);
         return;
       }
 
@@ -1387,11 +1658,12 @@
         method: "POST",
         redirect: "follow",
         headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify({ action: "spin", phone: activeCustomerPhone })
+        body: JSON.stringify({ action: "spin", phone: activeCustomerPhone, posko: activePosko })
       })
         .then(res => res.json())
         .then(data => {
           if (!data || !data.ok) throw new Error((data && data.error) || "Gagal memproses undian.");
+          if (!data.posko) throw new Error("Apps Script belum di-update ke versi Multi-Posko (Deploy New version).");
           spinResult = data;
         })
         .catch(err => {
@@ -1643,9 +1915,11 @@
 
     function showWinModal(wonPrize, maskedPhone) {
       const modal = document.getElementById("winModal");
+      const badge = document.getElementById("winPoskoBadge");
+      if (badge) badge.textContent = activePosko ? `📍 POSKO ${activePosko}` : "📍 POSKO";
       document.getElementById("winPrizeName").textContent = wonPrize.name;
       document.getElementById("winCustomerPhone").textContent = maskedPhone;
-      document.getElementById("winRemainingInfo").textContent = `Sisa hadiah ini sekarang: ${wonPrize.remainingQty}`;
+      document.getElementById("winRemainingInfo").textContent = `Sisa hadiah ini di Posko ${activePosko || ""}: ${wonPrize.remainingQty}`;
       document.getElementById("winBanner").textContent = wonPrize.rank === 1
         ? "🏆 SELAMAT! GRAND PRIZE PESTA G.A.R.U.T. 🏆"
         : "✨ SELAMAT PEMENANG PESTA G.A.R.U.T. ✨";
@@ -1667,7 +1941,7 @@
         isWarn ? 'bg-[#ED0226] border-white/40' : 'bg-[#001A41] border-[#FFE29A]/60'
       }`;
       clearTimeout(toastTimer);
-      toastTimer = setTimeout(() => toast.classList.add("opacity-0", "translate-y-3", "pointer-events-none"), 3200);
+      toastTimer = setTimeout(() => toast.classList.add("opacity-0", "translate-y-3", "pointer-events-none"), 3400);
     }
 
     document.getElementById("btnSpin").addEventListener("click", startSpin);
@@ -1677,6 +1951,10 @@
     document.getElementById("btnClosePhoneModal").addEventListener("click", closePhoneModal);
     document.getElementById("btnCancelPhone").addEventListener("click", closePhoneModal);
     document.getElementById("inputPhone").addEventListener("input", validatePhoneLive);
+    document.getElementById("btnChangePosko").addEventListener("click", () => {
+      if (!isSpinning) openPoskoModal(true);
+    });
+    document.getElementById("btnClosePoskoModal").addEventListener("click", closePoskoModal);
 
     document.getElementById("phoneForm").addEventListener("submit", (e) => {
       e.preventDefault();
@@ -1710,8 +1988,16 @@
     window.addEventListener("resize", resizeCanvases);
     resizeCanvases();
     updatePlayerStatusUI();
-    hydrateCachedState();
-    fetchLiveState();
+    updatePoskoHeaderUI();
+
+    // Cek apakah link langsung menyertakan ?posko=... (opsional); jika tidak, munculkan pemilih Posko terlebih dahulu!
+    const urlPoskoParam = new URLSearchParams(window.location.search).get("posko");
+    if (urlPoskoParam && urlPoskoParam.trim()) {
+      selectPosko(urlPoskoParam.trim(), true);
+    } else {
+      openPoskoModal(false);
+    }
+
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => resizeWheelCanvas());
     requestAnimationFrame(animate);
   </script>
