@@ -28,13 +28,24 @@ const OTP_SHEET_NAME = "Log_OTP";
 const CHECKIN_SHEET_NAME = "Log_Cekin_Petugas";
 const DRIVE_ROOT_FOLDER_NAME = "Dokumentasi_PESTA_GARUT";
 
-function getBotToken() {
-  const prop = PropertiesService.getScriptProperties().getProperty("TELEGRAM_BOT_TOKEN");
-  const token = (prop && prop.trim()) ? prop.trim() : String(TELEGRAM_BOT_TOKEN || "").trim();
-  if (!token || token === "PASTE_BOT_TOKEN_DISINI") {
-    return "";
+function isValidBotToken(t) {
+  return /^\d{5,}:[A-Za-z0-9_-]{20,}$/.test(String(t || "").trim());
+}
+
+function getBotTokenWithSource() {
+  const inlineToken = String(TELEGRAM_BOT_TOKEN || "").trim();
+  if (inlineToken && inlineToken !== "PASTE_BOT_TOKEN_DISINI" && isValidBotToken(inlineToken)) {
+    return { token: inlineToken, source: "code" };
   }
-  return token;
+  const propToken = String(PropertiesService.getScriptProperties().getProperty("TELEGRAM_BOT_TOKEN") || "").trim();
+  if (propToken && isValidBotToken(propToken)) {
+    return { token: propToken, source: "properties" };
+  }
+  return { token: "", source: "none" };
+}
+
+function getBotToken() {
+  return getBotTokenWithSource().token;
 }
 
 /**
@@ -44,10 +55,20 @@ function getBotToken() {
 function setupTelegramWebhook() {
   const token = getBotToken();
   if (!token) {
-    throw new Error("TELEGRAM_BOT_TOKEN belum diisi! Tempel token dari @BotFather terlebih dahulu.");
+    throw new Error(
+      "TELEGRAM_BOT_TOKEN belum valid! Pastikan tempel LENGKAP dari angka pertama sampai huruf terakhir (contoh: 1234567890:AAHxxx...) di baris 19."
+    );
   }
-  // Simpan otomatis ke Script Properties agar tidak hilang saat update Code.gs nanti
+  // Simpan token valid ke Script Properties agar tetap aman saat update Code.gs nanti
   PropertiesService.getScriptProperties().setProperty("TELEGRAM_BOT_TOKEN", token);
+
+  // Cek koneksi ke Telegram getMe
+  const meRes = UrlFetchApp.fetch("https://api.telegram.org/bot" + token + "/getMe", { muteHttpExceptions: true });
+  const meJson = JSON.parse(meRes.getContentText() || "{}");
+  if (!meJson.ok) {
+    throw new Error("Token Bot ditolak Telegram: " + (meJson.description || meRes.getContentText()));
+  }
+  Logger.log("Bot terverifikasi: @" + (meJson.result && meJson.result.username));
 
   // Sekaligus memicu izin Google Drive agar simpan foto dokumentasi langsung lancar
   getOrCreateDriveFolder(DRIVE_ROOT_FOLDER_NAME);
@@ -69,10 +90,52 @@ function setupTelegramWebhook() {
 
 function checkTelegramWebhook() {
   const token = getBotToken();
-  if (!token) throw new Error("TELEGRAM_BOT_TOKEN belum diisi.");
+  if (!token) throw new Error("TELEGRAM_BOT_TOKEN belum valid.");
   const res = UrlFetchApp.fetch("https://api.telegram.org/bot" + token + "/getWebhookInfo", { muteHttpExceptions: true });
   Logger.log("getWebhookInfo: " + res.getContentText());
   return res.getContentText();
+}
+
+function getBotHealth() {
+  const info = getBotTokenWithSource();
+  let botConnected = false;
+  let botUsername = "";
+  let botError = "";
+  if (info.token) {
+    try {
+      const meRes = UrlFetchApp.fetch("https://api.telegram.org/bot" + info.token + "/getMe", { muteHttpExceptions: true });
+      const meJson = JSON.parse(meRes.getContentText() || "{}");
+      if (meJson.ok && meJson.result) {
+        botConnected = true;
+        botUsername = meJson.result.username || "";
+      } else {
+        botError = meJson.description || "getMe failed";
+      }
+    } catch (e) {
+      botError = String(e.message || e);
+    }
+  }
+  let lastDebug = null;
+  try {
+    const raw = PropertiesService.getScriptProperties().getProperty("LAST_TG_DEBUG");
+    if (raw) lastDebug = JSON.parse(raw);
+  } catch (_) {}
+  return {
+    ok: true,
+    hasValidToken: Boolean(info.token),
+    tokenSource: info.source,
+    botConnected: botConnected,
+    botUsername: botUsername,
+    botError: botError,
+    lastWebhookDebug: lastDebug
+  };
+}
+
+function recordTelegramDebug(entry) {
+  try {
+    entry.time = nowWibString();
+    PropertiesService.getScriptProperties().setProperty("LAST_TG_DEBUG", JSON.stringify(entry));
+  } catch (_) {}
 }
 
 // ============================================================================
@@ -88,6 +151,9 @@ function doGet(e) {
   if (action === "state") {
     return jsonResponse(getLiveState(poskoParam, false));
   }
+  if (action === "bot_health") {
+    return jsonResponse(getBotHealth());
+  }
   return jsonResponse({ ok: false, error: "Unknown action" });
 }
 
@@ -101,10 +167,14 @@ function doPost(e) {
 
   // 1. Jika kiriman berasal dari Telegram Webhook (punya update_id)
   if (payload && typeof payload.update_id !== "undefined") {
+    const updateType = payload.callback_query
+      ? "callback_query"
+      : (payload.message ? (payload.message.contact ? "contact" : (payload.message.photo ? "photo" : "message")) : "other");
     try {
       handleTelegramWebhook(payload);
     } catch (tgErr) {
       Logger.log("Telegram webhook error: " + (tgErr.stack || tgErr));
+      recordTelegramDebug({ step: "doPost_error", updateType: updateType, error: String(tgErr.message || tgErr) });
       try {
         const errChatId = (payload.message && payload.message.chat && payload.message.chat.id)
           || (payload.callback_query && payload.callback_query.message && payload.callback_query.message.chat && payload.callback_query.message.chat.id);
@@ -1097,7 +1167,10 @@ function buildOfficerInlineMenu(poskoName) {
 
 function sendTelegramMessage(chatId, text, replyMarkup) {
   const token = getBotToken();
-  if (!token || !chatId) return;
+  if (!token || !chatId) {
+    recordTelegramDebug({ step: "send_skipped", hasToken: Boolean(token), hasChatId: Boolean(chatId) });
+    return;
+  }
   const body = {
     chat_id: String(chatId),
     text: text,
@@ -1116,21 +1189,31 @@ function sendTelegramMessage(chatId, text, replyMarkup) {
   // Fallback otomatis ke plain text jika Telegram menolak format Markdown (misal nama akun mengandung simbol khusus)
   try {
     const parsed = JSON.parse(res.getContentText() || "{}");
-    if (!parsed.ok) {
+    if (parsed.ok) {
+      recordTelegramDebug({ step: "send_ok", code: res.getResponseCode() });
+    } else {
       Logger.log("sendMessage Markdown failed, retrying plain text: " + res.getContentText());
       const fallbackBody = {
         chat_id: String(chatId),
         text: String(text || "").replace(/[*`]/g, "")
       };
       if (replyMarkup) fallbackBody.reply_markup = replyMarkup;
-      UrlFetchApp.fetch(url, {
+      const fbRes = UrlFetchApp.fetch(url, {
         method: "post",
         contentType: "application/json",
         payload: JSON.stringify(fallbackBody),
         muteHttpExceptions: true
       });
+      const fbParsed = JSON.parse(fbRes.getContentText() || "{}");
+      recordTelegramDebug({
+        step: fbParsed.ok ? "send_fallback_ok" : "send_failed",
+        code: fbRes.getResponseCode(),
+        error: fbParsed.ok ? "" : (fbParsed.description || parsed.description || "unknown")
+      });
     }
-  } catch (_) {}
+  } catch (parseErr) {
+    recordTelegramDebug({ step: "send_parse_error", error: String(parseErr.message || parseErr) });
+  }
 }
 
 function answerCallbackQuery(callbackQueryId) {
