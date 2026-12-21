@@ -46,6 +46,9 @@ function setupTelegramWebhook() {
   if (!token) {
     throw new Error("TELEGRAM_BOT_TOKEN belum diisi! Tempel token dari @BotFather terlebih dahulu.");
   }
+  // Simpan otomatis ke Script Properties agar tidak hilang saat update Code.gs nanti
+  PropertiesService.getScriptProperties().setProperty("TELEGRAM_BOT_TOKEN", token);
+
   // Sekaligus memicu izin Google Drive agar simpan foto dokumentasi langsung lancar
   getOrCreateDriveFolder(DRIVE_ROOT_FOLDER_NAME);
 
@@ -55,6 +58,7 @@ function setupTelegramWebhook() {
     contentType: "application/json",
     payload: JSON.stringify({
       url: WEB_APP_URL,
+      drop_pending_updates: true,
       allowed_updates: ["message", "callback_query"]
     }),
     muteHttpExceptions: true
@@ -109,8 +113,8 @@ function doPost(e) {
         }
       } catch (_) {}
     }
-    // Telegram mengharapkan HTTP 200 OK cepat agar tidak retry berulang
-    return ContentService.createTextOutput("OK");
+    // WAJIB pakai HtmlService (bukan ContentService!) agar Apps Script balas HTTP 200 OK langsung tanpa 302 Redirect!
+    return HtmlService.createHtmlOutput("OK");
   }
 
   // 2. Permintaan dari Web Spin Wheel
