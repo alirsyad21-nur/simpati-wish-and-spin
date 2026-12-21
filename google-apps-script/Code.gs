@@ -101,6 +101,13 @@ function doPost(e) {
       handleTelegramWebhook(payload);
     } catch (tgErr) {
       Logger.log("Telegram webhook error: " + (tgErr.stack || tgErr));
+      try {
+        const errChatId = (payload.message && payload.message.chat && payload.message.chat.id)
+          || (payload.callback_query && payload.callback_query.message && payload.callback_query.message.chat && payload.callback_query.message.chat.id);
+        if (errChatId) {
+          sendTelegramMessage(String(errChatId), "⚠️ Terjadi kendala sistem: " + String(tgErr.message || tgErr));
+        }
+      } catch (_) {}
     }
     // Telegram mengharapkan HTTP 200 OK cepat agar tidak retry berulang
     return ContentService.createTextOutput("OK");
@@ -134,7 +141,8 @@ function normalizePosko(name) {
 function normalizePhoneID(raw) {
   let digits = String(raw || "").replace(/\D/g, "");
   if (!digits) return "";
-  if (digits.indexOf("62") === 0) digits = "0" + digits.slice(2);
+  if (digits.indexOf("0062") === 0) digits = "0" + digits.slice(4);
+  else if (digits.indexOf("62") === 0) digits = "0" + digits.slice(2);
   else if (digits.indexOf("8") === 0) digits = "0" + digits;
   return digits;
 }
@@ -691,7 +699,18 @@ function handleTelegramWebhook(update) {
   // B1. Petugas membagikan Kontak Telegram (Verifikasi Nomor HP saat Cek-In)
   if (msg.contact) {
     if (msg.contact.user_id && from.id && String(msg.contact.user_id) !== String(from.id)) {
-      sendTelegramMessage(chatId, "⛔ Mohon bagikan nomor HP akun Telegram Anda sendiri menggunakan tombol *Cek-In Petugas* di bawah.");
+      sendTelegramMessage(
+        chatId,
+        "⛔ *Kontak yang dibagikan bukan akun Telegram Anda sendiri.*\n\n" +
+        "Pastikan Anda login dengan akun Telegram milik nomor petugas, lalu tekan tombol *📱 Cek-In Petugas (Verifikasi Nomor HP)* di bagian bawah layar (bukan lewat lampiran kontak).\n\n" +
+        "ℹ️ Jika akun Telegram Anda memakai nomor berbeda, kirim Chat ID ini ke koordinator untuk dimasukkan ke tab `Petugas_Posko` kolom D:\n" +
+        "Chat ID Anda: `" + chatId + "`",
+        {
+          keyboard: [[{ text: "📱 Cek-In Petugas (Verifikasi Nomor HP)", request_contact: true }]],
+          resize_keyboard: true,
+          one_time_keyboard: true
+        }
+      );
       return;
     }
     const sharedPhone = normalizePhoneID(msg.contact.phone_number);
@@ -699,8 +718,15 @@ function handleTelegramWebhook(update) {
     if (!officer) {
       sendTelegramMessage(
         chatId,
-        "⛔ *Akses Ditolak*\n\nNomor `" + sharedPhone + "` belum terdaftar sebagai petugas Posko aktif *TELKOMSEL PESTA G.A.R.U.T.*\n\nHubungi koordinator untuk mendaftarkan nomor Anda di tab `Petugas_Posko`.",
-        { remove_keyboard: true }
+        "⛔ *Akses Ditolak*\n\n" +
+        "Nomor Telegram Anda (`" + (sharedPhone || msg.contact.phone_number || "-") + "`) belum terdaftar sebagai petugas Posko aktif di tab `Petugas_Posko`.\n\n" +
+        "ℹ️ Jika nomor Telegram Anda berbeda dengan nomor tugas, kirim Chat ID ini ke koordinator untuk dimasukkan ke tab `Petugas_Posko` kolom D:\n" +
+        "Chat ID Anda: `" + chatId + "`",
+        {
+          keyboard: [[{ text: "📱 Cek-In Petugas (Verifikasi Nomor HP)", request_contact: true }]],
+          resize_keyboard: true,
+          one_time_keyboard: true
+        }
       );
       return;
     }
@@ -708,8 +734,9 @@ function handleTelegramWebhook(update) {
     // Bind Chat ID + catat Cek-In di Petugas_Posko & Log_Cekin_Petugas
     officer.chatId = chatId;
     const officerSheet = ensureOfficerSheet(ss);
-    officerSheet.getRange(officer.sheetRow, 4).setValue(chatId);
+    officerSheet.getRange(officer.sheetRow, 4).setValue("'" + chatId);
     recordOfficerCheckin(ss, officer, tgName);
+    SpreadsheetApp.flush();
 
     sendTelegramMessage(
       chatId,
@@ -747,6 +774,21 @@ function handleTelegramWebhook(update) {
   const officer = findOfficerByChatId(ss, chatId);
 
   if (!officer) {
+    if (/^(08|\+?628)\d{7,}$/.test(text.replace(/[\s-]/g, ""))) {
+      sendTelegramMessage(
+        chatId,
+        "⚠️ *Jangan ketik nomor HP secara manual.*\n\n" +
+        "Untuk keamanan verifikasi Telegram, silakan tekan tombol *📱 Cek-In Petugas (Verifikasi Nomor HP)* di bagian bawah layar lalu pilih *Bagikan Kontak*.\n\n" +
+        "ℹ️ Jika akun Telegram Anda memakai nomor berbeda, kirim Chat ID ini ke koordinator untuk dimasukkan ke tab `Petugas_Posko` kolom D:\n" +
+        "Chat ID Anda: `" + chatId + "`",
+        {
+          keyboard: [[{ text: "📱 Cek-In Petugas (Verifikasi Nomor HP)", request_contact: true }]],
+          resize_keyboard: true,
+          one_time_keyboard: true
+        }
+      );
+      return;
+    }
     promptOfficerContactCheckin(chatId);
     return;
   }
@@ -1059,12 +1101,32 @@ function sendTelegramMessage(chatId, text, replyMarkup) {
   };
   if (replyMarkup) body.reply_markup = replyMarkup;
 
-  UrlFetchApp.fetch("https://api.telegram.org/bot" + token + "/sendMessage", {
+  const url = "https://api.telegram.org/bot" + token + "/sendMessage";
+  const res = UrlFetchApp.fetch(url, {
     method: "post",
     contentType: "application/json",
     payload: JSON.stringify(body),
     muteHttpExceptions: true
   });
+
+  // Fallback otomatis ke plain text jika Telegram menolak format Markdown (misal nama akun mengandung simbol khusus)
+  try {
+    const parsed = JSON.parse(res.getContentText() || "{}");
+    if (!parsed.ok) {
+      Logger.log("sendMessage Markdown failed, retrying plain text: " + res.getContentText());
+      const fallbackBody = {
+        chat_id: String(chatId),
+        text: String(text || "").replace(/[*`]/g, "")
+      };
+      if (replyMarkup) fallbackBody.reply_markup = replyMarkup;
+      UrlFetchApp.fetch(url, {
+        method: "post",
+        contentType: "application/json",
+        payload: JSON.stringify(fallbackBody),
+        muteHttpExceptions: true
+      });
+    }
+  } catch (_) {}
 }
 
 function answerCallbackQuery(callbackQueryId) {
