@@ -1,18 +1,79 @@
 /**
- * Google Apps Script — TELKOMSEL PESTA G.A.R.U.T. (Multi-Posko Live 2-Way Sync)
- * Membaca matriks stok & peluang per Posko dari tab "Stok_Posko",
- * mengurangi stok persis di sel Posko yang dipilih, dan mencatat pemenang per Posko ke tab "Data_Pemenang".
+ * Google Apps Script — TELKOMSEL PESTA G.A.R.U.T.
+ * Multi-Posko Spin Wheel + Anti-Abuse Telegram Bot OTP (6 Digit, 1x Pakai) + Foto Dokumentasi Google Drive
  *
- * Cara Update Deployment (URL Web App TETAP SAMA, tidak berubah!):
- * 1. Buka Google Sheet "Hadiah retention MAX WIN" -> Extensions -> Apps Script
- * 2. Ganti seluruh kode dengan kode baru ini, lalu klik Save (Ctrl+S)
- * 3. Klik Deploy -> Manage deployments -> ikon Pensil (Edit)
- *    -> Version: New version -> klik Deploy!
+ * ============================================================================
+ * CARA PASANG & AKTIFKAN BOT TELEGRAM (HANYA 2 MENIT, GRATIS 24/7):
+ * ============================================================================
+ * 1. Buka Telegram -> cari @BotFather -> ketik /newbot -> ikuti instruksi sampai dapat HTTP API Token.
+ * 2. Tempel Token Bot Anda pada baris TELEGRAM_BOT_TOKEN di bawah ini.
+ * 3. Klik Save (Ctrl+S).
+ * 4. Klik Deploy -> Manage deployments -> ikon Pensil (Edit)
+ *    -> Version: New version -> klik Deploy! (URL Web App TETAP SAMA).
+ * 5. Di toolbar atas Apps Script, pilih fungsi "setupTelegramWebhook" -> klik ▶ Run
+ *    (Jika muncul pop-up izin Google Drive & External Request, klik Review Permissions -> Allow).
+ * 6. Selesai! Petugas Posko tinggal buka Bot Telegram -> klik Start -> Cek-In Nomor HP!
  */
+
+// >>> TEMPEL TOKEN BOT DARI @BotFather DI SINI <<<
+const TELEGRAM_BOT_TOKEN = "PASTE_BOT_TOKEN_DISINI";
+
+// URL Web App Deployment Anda (sudah terisi otomatis)
+const WEB_APP_URL = "https://script.google.com/macros/s/AKfycbyf20AAXyIXOLb1ci7bXF6_IaSG_sBB5kmlryK38cZvOgVnxCAmQBbBRuNbNV9O6aQSmg/exec";
 
 const POSKO_SHEET_NAME = "Stok_Posko";
 const WINNER_SHEET_NAME = "Data_Pemenang";
+const OFFICER_SHEET_NAME = "Petugas_Posko";
+const OTP_SHEET_NAME = "Log_OTP";
+const CHECKIN_SHEET_NAME = "Log_Cekin_Petugas";
+const DRIVE_ROOT_FOLDER_NAME = "Dokumentasi_PESTA_GARUT";
 
+function getBotToken() {
+  const prop = PropertiesService.getScriptProperties().getProperty("TELEGRAM_BOT_TOKEN");
+  const token = (prop && prop.trim()) ? prop.trim() : String(TELEGRAM_BOT_TOKEN || "").trim();
+  if (!token || token === "PASTE_BOT_TOKEN_DISINI") {
+    return "";
+  }
+  return token;
+}
+
+/**
+ * Jalankan fungsi ini SEKALI dari editor Apps Script (pilih setupTelegramWebhook -> klik Run)
+ * setelah memasukkan TELEGRAM_BOT_TOKEN dan melakukan Deploy -> New version!
+ */
+function setupTelegramWebhook() {
+  const token = getBotToken();
+  if (!token) {
+    throw new Error("TELEGRAM_BOT_TOKEN belum diisi! Tempel token dari @BotFather terlebih dahulu.");
+  }
+  // Sekaligus memicu izin Google Drive agar simpan foto dokumentasi langsung lancar
+  getOrCreateDriveFolder(DRIVE_ROOT_FOLDER_NAME);
+
+  const url = "https://api.telegram.org/bot" + token + "/setWebhook";
+  const res = UrlFetchApp.fetch(url, {
+    method: "post",
+    contentType: "application/json",
+    payload: JSON.stringify({
+      url: WEB_APP_URL,
+      allowed_updates: ["message", "callback_query"]
+    }),
+    muteHttpExceptions: true
+  });
+  Logger.log("setWebhook response: " + res.getContentText());
+  return res.getContentText();
+}
+
+function checkTelegramWebhook() {
+  const token = getBotToken();
+  if (!token) throw new Error("TELEGRAM_BOT_TOKEN belum diisi.");
+  const res = UrlFetchApp.fetch("https://api.telegram.org/bot" + token + "/getWebhookInfo", { muteHttpExceptions: true });
+  Logger.log("getWebhookInfo: " + res.getContentText());
+  return res.getContentText();
+}
+
+// ============================================================================
+// HTTP ENTRYPOINTS (Web App Spin Wheel + Telegram Bot Webhook)
+// ============================================================================
 function doGet(e) {
   const action = (e && e.parameter && e.parameter.action) || "state";
   const poskoParam = (e && e.parameter && e.parameter.posko) || "";
@@ -27,12 +88,33 @@ function doGet(e) {
 }
 
 function doPost(e) {
+  let payload = {};
+  try {
+    payload = JSON.parse((e && e.postData && e.postData.contents) || "{}");
+  } catch (parseErr) {
+    return jsonResponse({ ok: false, error: "Invalid JSON payload" });
+  }
+
+  // 1. Jika kiriman berasal dari Telegram Webhook (punya update_id)
+  if (payload && typeof payload.update_id !== "undefined") {
+    try {
+      handleTelegramWebhook(payload);
+    } catch (tgErr) {
+      Logger.log("Telegram webhook error: " + (tgErr.stack || tgErr));
+    }
+    // Telegram mengharapkan HTTP 200 OK cepat agar tidak retry berulang
+    return ContentService.createTextOutput("OK");
+  }
+
+  // 2. Permintaan dari Web Spin Wheel
   const lock = LockService.getScriptLock();
   try {
     lock.waitLock(15000);
-    const payload = JSON.parse((e && e.postData && e.postData.contents) || "{}");
+    if (payload.action === "verify_otp") {
+      return jsonResponse(handleVerifyOtp(payload.posko, payload.otp));
+    }
     if (payload.action === "spin") {
-      return jsonResponse(handleSpin(payload.phone, payload.posko));
+      return jsonResponse(handleSpin(payload.phone, payload.posko, payload.otp));
     }
     return jsonResponse({ ok: false, error: "Unknown action" });
   } catch (err) {
@@ -42,8 +124,23 @@ function doPost(e) {
   }
 }
 
+// ============================================================================
+// HELPERS: NORMALISASI & SHEET ACCESS
+// ============================================================================
 function normalizePosko(name) {
   return String(name || "").trim().toUpperCase().replace(/\s+/g, " ");
+}
+
+function normalizePhoneID(raw) {
+  let digits = String(raw || "").replace(/\D/g, "");
+  if (!digits) return "";
+  if (digits.indexOf("62") === 0) digits = "0" + digits.slice(2);
+  else if (digits.indexOf("8") === 0) digits = "0" + digits;
+  return digits;
+}
+
+function nowWibString() {
+  return Utilities.formatDate(new Date(), "Asia/Jakarta", "dd MMM yyyy, HH:mm:ss") + " WIB";
 }
 
 function parsePercent(raw) {
@@ -54,7 +151,6 @@ function parsePercent(raw) {
 }
 
 function parseAllocatedQty(raw) {
-  // "-" atau sel kosong berarti hadiah TIDAK dialokasikan untuk Posko ini (bukan 0 / HABIS)
   if (raw === undefined || raw === null) return null;
   const str = String(raw).trim();
   if (str === "" || str === "-" || str === "—") return null;
@@ -63,20 +159,61 @@ function parseAllocatedQty(raw) {
   return Math.max(0, parseInt(cleaned, 10));
 }
 
-function ensureWinnerSheet(ss) {
-  let winnerSheet = ss.getSheetByName(WINNER_SHEET_NAME);
-  if (!winnerSheet) {
-    winnerSheet = ss.insertSheet(WINNER_SHEET_NAME);
-    winnerSheet.appendRow(["Waktu", "Nomor HP", "No Hadiah", "Hadiah Dimenangkan", "Sisa Stok", "Posko"]);
-  } else {
-    const f1 = String(winnerSheet.getRange(1, 6).getValue() || "").trim();
-    if (!f1) {
-      winnerSheet.getRange(1, 6).setValue("Posko");
-    }
-  }
-  return winnerSheet;
+function maskPhoneLast5(raw) {
+  const clean = String(raw || "").replace(/\D/g, "");
+  if (clean.length <= 5) return "XXXXX";
+  return clean.slice(0, -5) + "XXXXX";
 }
 
+function jsonResponse(obj) {
+  return ContentService.createTextOutput(JSON.stringify(obj))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+function ensureSheetWithHeader(ss, name, headers) {
+  let sh = ss.getSheetByName(name);
+  if (!sh) {
+    sh = ss.insertSheet(name);
+    sh.appendRow(headers);
+  }
+  return sh;
+}
+
+function ensureWinnerSheet(ss) {
+  const headers = [
+    "Waktu", "Nomor HP", "No Hadiah", "Hadiah Dimenangkan", "Sisa Stok", "Posko",
+    "Kode OTP", "Kategori Belanja", "No HP Petugas", "Status Dokumentasi", "Link Foto Dokumentasi"
+  ];
+  const sh = ensureSheetWithHeader(ss, WINNER_SHEET_NAME, headers);
+  for (let c = 1; c <= headers.length; c++) {
+    const v = String(sh.getRange(1, c).getValue() || "").trim();
+    if (!v) sh.getRange(1, c).setValue(headers[c - 1]);
+  }
+  return sh;
+}
+
+function ensureOfficerSheet(ss) {
+  return ensureSheetWithHeader(ss, OFFICER_SHEET_NAME, [
+    "Posko", "No HP Petugas", "Nama Petugas", "Telegram Chat ID", "Status", "Terakhir Cek-In"
+  ]);
+}
+
+function ensureOtpSheet(ss) {
+  return ensureSheetWithHeader(ss, OTP_SHEET_NAME, [
+    "Kode OTP", "Posko", "Kategori Belanja", "No HP Petugas", "Chat ID Petugas",
+    "Waktu Generate", "Status", "Waktu Dipakai", "No HP Pelanggan", "Hadiah"
+  ]);
+}
+
+function ensureCheckinSheet(ss) {
+  return ensureSheetWithHeader(ss, CHECKIN_SHEET_NAME, [
+    "Waktu Cek-In", "Posko", "No HP Petugas", "Nama Telegram", "Chat ID"
+  ]);
+}
+
+// ============================================================================
+// STOK POSKO & PEMENANG MATRIX
+// ============================================================================
 function readPoskoMatrix(ss) {
   const sheet = ss.getSheetByName(POSKO_SHEET_NAME);
   if (!sheet) {
@@ -85,10 +222,9 @@ function readPoskoMatrix(ss) {
 
   const values = sheet.getDataRange().getValues();
   if (values.length < 2) {
-    return { headers: [], chances: [], poskoRows: [] };
+    return { sheet: sheet, headers: [], chances: {}, poskoRows: [] };
   }
 
-  // Baris 1: Header (Kolom A = ALOKASI, Kolom B..N = Nama Hadiah)
   const headerRow = values[0];
   const headers = [];
   for (let c = 1; c < headerRow.length; c++) {
@@ -105,12 +241,10 @@ function readPoskoMatrix(ss) {
     const label = String(row[0] || "").trim();
     if (!label) continue;
 
-    // Deteksi baris PELUANG (%)
     if (/peluang|chance|persen/i.test(label)) {
       chanceRowValues = row;
       continue;
     }
-    // Lewati baris TOTAL / JUMLAH
     if (/^(total|jumlah|grand\s*total)$/i.test(label)) {
       continue;
     }
@@ -137,7 +271,7 @@ function buildPrizesForPosko(matrix, poskoRowObj, includeWeights) {
   const rawItems = [];
   matrix.headers.forEach(function (h, orderIdx) {
     const qty = parseAllocatedQty(poskoRowObj.rowValues[h.colIndex]);
-    if (qty === null) return; // Tidak dialokasikan di Posko ini (tanda "-")
+    if (qty === null) return; // Tidak dialokasikan di Posko ini ("-")
     const pct = matrix.chances[h.colIndex];
     rawItems.push({
       name: h.name,
@@ -149,7 +283,7 @@ function buildPrizesForPosko(matrix, poskoRowObj, includeWeights) {
     });
   });
 
-  // Urutkan dari hadiah paling langka / bernilai tinggi (Peluang % terkecil = Rank 1 / Grand Prize)
+  // Urutkan dari hadiah tertinggi / terlangka (Rank 1, 2, 3 = Hadiah Utama yang di-unlock khusus >= 100K!)
   rawItems.sort(function (a, b) {
     const pa = a.chancePct !== null ? a.chancePct : 999;
     const pb = b.chancePct !== null ? b.chancePct : 999;
@@ -222,6 +356,7 @@ function getPoskosOverview() {
   const winnersByPosko = readWinnersByPosko(winnerSheet);
   return {
     ok: true,
+    otpRequired: true,
     poskos: buildPoskosSummary(matrix, winnersByPosko)
   };
 }
@@ -237,6 +372,7 @@ function getLiveState(poskoRaw, includeWeights) {
   if (!reqNorm) {
     return {
       ok: true,
+      otpRequired: true,
       posko: null,
       poskos: poskosSummary,
       prizes: [],
@@ -249,6 +385,7 @@ function getLiveState(poskoRaw, includeWeights) {
   if (!matched) {
     return {
       ok: false,
+      otpRequired: true,
       error: "Posko '" + poskoRaw + "' tidak ditemukan di tab " + POSKO_SHEET_NAME + ".",
       poskos: poskosSummary
     };
@@ -259,11 +396,75 @@ function getLiveState(poskoRaw, includeWeights) {
 
   return {
     ok: true,
+    otpRequired: true,
     posko: matched.name,
     poskos: poskosSummary,
     prizes: prizes,
     winners: rawWinners.slice(0, 60),
     totalWinners: rawWinners.length
+  };
+}
+
+// ============================================================================
+// OTP VERIFICATION & SINGLE-USE ATOMIC SPIN LOGIC
+// ============================================================================
+function findOtpRecord(ss, otpRaw) {
+  const cleanOtp = String(otpRaw || "").replace(/\D/g, "");
+  if (cleanOtp.length !== 6) return null;
+
+  const otpSheet = ensureOtpSheet(ss);
+  const values = otpSheet.getDataRange().getValues();
+  // Cari dari baris paling bawah (paling baru)
+  for (let i = values.length - 1; i >= 1; i--) {
+    const row = values[i];
+    const rowOtp = String(row[0] || "").replace(/\D/g, "");
+    if (rowOtp === cleanOtp) {
+      return {
+        sheet: otpSheet,
+        sheetRow: i + 1,
+        code: cleanOtp,
+        posko: String(row[1] || "").trim(),
+        normPosko: normalizePosko(row[1]),
+        tier: String(row[2] || "").trim().toUpperCase(), // ">=100K" | "<100K" | "TEST"
+        officerPhone: normalizePhoneID(row[3]),
+        officerChatId: String(row[4] || "").trim(),
+        createdAt: String(row[5] || "").trim(),
+        status: String(row[6] || "").trim().toUpperCase()
+      };
+    }
+  }
+  return null;
+}
+
+function handleVerifyOtp(poskoRaw, otpRaw) {
+  const cleanOtp = String(otpRaw || "").replace(/\D/g, "");
+  if (cleanOtp.length !== 6) {
+    return { ok: false, error: "Kode unik wajib 6 digit angka dari petugas Posko." };
+  }
+  const reqNormPosko = normalizePosko(poskoRaw);
+  if (!reqNormPosko) {
+    return { ok: false, error: "Silakan pilih Posko terlebih dahulu." };
+  }
+
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const rec = findOtpRecord(ss, cleanOtp);
+  if (!rec) {
+    return { ok: false, error: "Kode unik tidak ditemukan. Periksa kembali kode dari petugas Posko." };
+  }
+  if (rec.status !== "ACTIVE") {
+    return { ok: false, error: "Kode unik ini sudah pernah dipakai. Minta petugas generate kode baru." };
+  }
+  if (rec.normPosko !== reqNormPosko) {
+    return { ok: false, error: "Kode unik ini terdaftar untuk Posko " + rec.posko + ", bukan Posko " + poskoRaw + "." };
+  }
+
+  // Kembalikan state Posko secara aman TANPA membocorkan kategori >=100K / <100K ke frontend!
+  const state = getLiveState(rec.posko, false);
+  return {
+    ok: true,
+    posko: rec.posko,
+    isTest: rec.tier === "TEST",
+    state: state
   };
 }
 
@@ -276,56 +477,153 @@ function computeDrawWeight(prize, totalPrizes) {
   return Math.max(0.1, prize.qty * tierFactor);
 }
 
-function handleSpin(phoneRaw, poskoRaw) {
-  const cleanPhone = String(phoneRaw || "").replace(/\D/g, "");
-  if (!/^(08|628)\d{8,12}$/.test(cleanPhone)) {
+function handleSpin(phoneRaw, poskoRaw, otpRaw) {
+  const cleanPhone = normalizePhoneID(phoneRaw);
+  if (!/^08\d{8,12}$/.test(cleanPhone)) {
     return { ok: false, error: "Format Nomor HP tidak valid." };
   }
 
-  if (!normalizePosko(poskoRaw)) {
+  const reqNormPosko = normalizePosko(poskoRaw);
+  if (!reqNormPosko) {
     return { ok: false, error: "Silakan pilih Posko terlebih dahulu." };
   }
 
-  const state = getLiveState(poskoRaw, true);
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const otpRec = findOtpRecord(ss, otpRaw);
+  if (!otpRec) {
+    return { ok: false, error: "Kode unik tidak valid. Silakan minta kode baru dari petugas Posko." };
+  }
+  if (otpRec.status !== "ACTIVE") {
+    return { ok: false, error: "Kode unik sudah pernah digunakan (1x pakai). Minta petugas generate kode baru." };
+  }
+  if (otpRec.normPosko !== reqNormPosko) {
+    return { ok: false, error: "Kode unik tidak sesuai dengan Posko yang dipilih." };
+  }
+
+  const state = getLiveState(otpRec.posko, true);
   if (!state.ok) return state;
 
+  const isTest = otpRec.tier === "TEST";
+  const isHighTier = otpRec.tier === ">=100K" || otpRec.tier === "100K";
   const totalPrizes = state.prizes.length;
-  const available = state.prizes
+
+  const allInStock = state.prizes
     .map(function (p, idx) {
       return { p: p, idx: idx, weight: computeDrawWeight(p, totalPrizes) };
     })
     .filter(function (x) { return x.p.qty > 0 && x.weight > 0; });
 
-  if (available.length === 0) {
+  if (allInStock.length === 0) {
     return { ok: false, error: "Mohon maaf, stok seluruh hadiah di Posko " + state.posko + " telah habis." };
   }
 
-  const totalWeight = available.reduce(function (s, x) { return s + x.weight; }, 0);
+  // ATURAN INTERNAL (TIDAK DITAMPILKAN DI WEB):
+  // - OTP Belanja >= 100K : Hadiah urutan 1, 2, 3 DI-UNLOCK (semua hadiah bisa keluar).
+  // - OTP Belanja < 100K  : Hadiah urutan 1, 2, 3 DIKUNCI (tidak bisa keluar; fallback jika hanya rank 1-3 yang tersisa).
+  // - OTP TEST            : Simulasi penuh dari hadiah tersedia tanpa mengubah stok & tanpa dump pemenang.
+  let pool = allInStock;
+  if (!isTest && !isHighTier) {
+    const regularOnly = allInStock.filter(function (x) { return x.p.rank > 3; });
+    if (regularOnly.length > 0) {
+      pool = regularOnly;
+    }
+  }
+
+  const totalWeight = pool.reduce(function (s, x) { return s + x.weight; }, 0);
   let r = Math.random() * totalWeight;
-  let chosen = available[available.length - 1];
-  for (let i = 0; i < available.length; i++) {
-    r -= available[i].weight;
+  let chosen = pool[pool.length - 1];
+  for (let i = 0; i < pool.length; i++) {
+    r -= pool[i].weight;
     if (r <= 0) {
-      chosen = available[i];
+      chosen = pool[i];
       break;
     }
   }
 
-  const ss = SpreadsheetApp.getActiveSpreadsheet();
-  const poskoSheet = ss.getSheetByName(POSKO_SHEET_NAME);
-  const winnerSheet = ensureWinnerSheet(ss);
+  const nowStr = nowWibString();
 
-  // Kurangi stok tepat pada baris Posko & kolom hadiah yang dimenangkan
+  // MODE TEST: Tandai OTP TEST_USED (1x pakai), JANGAN kurangi stok & JANGAN catat di Data_Pemenang!
+  if (isTest) {
+    otpRec.sheet.getRange(otpRec.sheetRow, 7, 1, 4).setValues([
+      ["TEST_USED", nowStr, "SIMULASI (TEST)", chosen.p.name + " (TEST)"]
+    ]);
+
+    if (otpRec.officerChatId) {
+      sendTelegramMessage(
+        otpRec.officerChatId,
+        "🧪 *SIMULASI SPIN TEST SELESAI*\n\n" +
+        "📍 Posko: *" + escapeMd(state.posko) + "*\n" +
+        "🔑 Kode OTP Test: `" + otpRec.code + "`\n" +
+        "🎁 Hasil Simulasi: *" + escapeMd(chosen.p.name) + "*\n\n" +
+        "✅ Stok hadiah TIDAK berkurang & data pelanggan TIDAK dicatat di web/dump.",
+        buildOfficerInlineMenu(state.posko)
+      );
+    }
+
+    const cleanState = getLiveState(state.posko, false);
+    return {
+      ok: true,
+      isTest: true,
+      posko: state.posko,
+      winIndex: chosen.idx,
+      totalPrizes: cleanState.prizes.length,
+      wonPrize: {
+        rank: chosen.p.rank,
+        sheetNo: String(chosen.p.rank),
+        name: chosen.p.name,
+        remainingQty: chosen.p.qty
+      },
+      maskedPhone: maskPhoneLast5(cleanPhone),
+      state: cleanState
+    };
+  }
+
+  // MODE ASLI (>=100K atau <100K):
+  // 1) Tandai OTP langsung USED (1x pakai, atomik dalam LockService)
+  otpRec.sheet.getRange(otpRec.sheetRow, 7, 1, 4).setValues([
+    ["USED", nowStr, "'" + cleanPhone, chosen.p.name]
+  ]);
+
+  // 2) Kurangi stok persis di sel Posko & hadiah tersebut
+  const poskoSheet = ss.getSheetByName(POSKO_SHEET_NAME);
   const newQty = Math.max(0, chosen.p.qty - 1);
   poskoSheet.getRange(chosen.p.sheetRow, chosen.p.sheetCol).setValue(newQty);
 
-  const nowStr = Utilities.formatDate(new Date(), "Asia/Jakarta", "dd MMM yyyy, HH:mm:ss") + " WIB";
-  winnerSheet.appendRow([nowStr, "'" + cleanPhone, chosen.p.rank, chosen.p.name, newQty, state.posko]);
+  // 3) Catat ke Data_Pemenang (termasuk Posko, OTP, Kategori, Petugas, Status Dokumentasi)
+  const winnerSheet = ensureWinnerSheet(ss);
+  const tierLabel = isHighTier ? "Belanja >= 100K" : "Belanja < 100K";
+  winnerSheet.appendRow([
+    nowStr,
+    "'" + cleanPhone,
+    chosen.p.rank,
+    chosen.p.name,
+    newQty,
+    state.posko,
+    "'" + otpRec.code,
+    tierLabel,
+    "'" + otpRec.officerPhone,
+    "MENUNGGU FOTO",
+    ""
+  ]);
 
-  // Kembalikan state terbaru khusus Posko tersebut (tanpa membocorkan persentase ke frontend!)
+  // 4) Kirim notifikasi ke Telegram Petugas Posko untuk meminta FOTO DOKUMENTASI penyerahan hadiah!
+  if (otpRec.officerChatId) {
+    sendTelegramMessage(
+      otpRec.officerChatId,
+      "🎉 *HASIL SPIN PELANGGAN — POSKO " + escapeMd(state.posko) + "*\n\n" +
+      "📱 No HP Pelanggan: `" + cleanPhone + "`\n" +
+      "🎁 Hadiah Dimenangkan: *" + escapeMd(chosen.p.name) + "*\n" +
+      "🔑 Kode OTP: `" + otpRec.code + "` (" + escapeMd(tierLabel) + ")\n" +
+      "📦 Sisa Stok di Posko: *" + newQty + "*\n\n" +
+      "📸 *MOHON KIRIM FOTO DOKUMENTASI*\n" +
+      "Silakan langsung kirim *foto penyerahan hadiah* kepada pelanggan di chat ini sekarang untuk menyelesaikan pencatatan."
+    );
+  }
+
   const updatedState = getLiveState(state.posko, false);
   return {
     ok: true,
+    isTest: false,
     posko: state.posko,
     winIndex: chosen.idx,
     totalPrizes: updatedState.prizes.length,
@@ -340,13 +638,451 @@ function handleSpin(phoneRaw, poskoRaw) {
   };
 }
 
-function maskPhoneLast5(raw) {
-  const clean = String(raw || "").replace(/\D/g, "");
-  if (clean.length <= 5) return "XXXXX";
-  return clean.slice(0, -5) + "XXXXX";
+// ============================================================================
+// TELEGRAM BOT WEBHOOK HANDLERS (CEK-IN, GENERATE OTP, FOTO DOKUMENTASI)
+// ============================================================================
+function handleTelegramWebhook(update) {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+
+  // A. Callback dari tombol Inline Menu (Generate OTP / Cek Stok / Cek-In)
+  if (update.callback_query) {
+    const cq = update.callback_query;
+    const chatId = String(cq.message && cq.message.chat ? cq.message.chat.id : cq.from.id);
+    const data = String(cq.data || "");
+    const tgName = formatTgName(cq.from);
+    answerCallbackQuery(cq.id);
+
+    const officer = findOfficerByChatId(ss, chatId);
+    if (!officer) {
+      promptOfficerContactCheckin(chatId);
+      return;
+    }
+
+    if (data === "gen:100k") {
+      issueOtpForOfficer(ss, officer, ">=100K");
+    } else if (data === "gen:under100k") {
+      issueOtpForOfficer(ss, officer, "<100K");
+    } else if (data === "gen:test") {
+      issueOtpForOfficer(ss, officer, "TEST");
+    } else if (data === "stock") {
+      sendPoskoStockReport(ss, officer);
+    } else if (data === "cekin") {
+      recordOfficerCheckin(ss, officer, tgName);
+      sendTelegramMessage(
+        chatId,
+        "✅ *CEK-IN BERHASIL!*\n\n" +
+        "📍 Posko: *" + escapeMd(officer.posko) + "*\n" +
+        "📱 No HP: `" + officer.phone + "`\n" +
+        "🕒 Waktu: " + escapeMd(nowWibString()) + "\n\n" +
+        "Silakan pilih jenis kode unik (OTP 6 digit) di bawah ini:",
+        buildOfficerInlineMenu(officer.posko)
+      );
+    }
+    return;
+  }
+
+  // B. Pesan biasa / Contact Share / Foto Dokumentasi
+  const msg = update.message;
+  if (!msg || !msg.chat) return;
+  const chatId = String(msg.chat.id);
+  const from = msg.from || {};
+  const tgName = formatTgName(from);
+
+  // B1. Petugas membagikan Kontak Telegram (Verifikasi Nomor HP saat Cek-In)
+  if (msg.contact) {
+    if (msg.contact.user_id && from.id && String(msg.contact.user_id) !== String(from.id)) {
+      sendTelegramMessage(chatId, "⛔ Mohon bagikan nomor HP akun Telegram Anda sendiri menggunakan tombol *Cek-In Petugas* di bawah.");
+      return;
+    }
+    const sharedPhone = normalizePhoneID(msg.contact.phone_number);
+    const officer = findOfficerByPhone(ss, sharedPhone);
+    if (!officer) {
+      sendTelegramMessage(
+        chatId,
+        "⛔ *Akses Ditolak*\n\nNomor `" + sharedPhone + "` belum terdaftar sebagai petugas Posko aktif *TELKOMSEL PESTA G.A.R.U.T.*\n\nHubungi koordinator untuk mendaftarkan nomor Anda di tab `Petugas_Posko`.",
+        { remove_keyboard: true }
+      );
+      return;
+    }
+
+    // Bind Chat ID + catat Cek-In di Petugas_Posko & Log_Cekin_Petugas
+    officer.chatId = chatId;
+    const officerSheet = ensureOfficerSheet(ss);
+    officerSheet.getRange(officer.sheetRow, 4).setValue(chatId);
+    recordOfficerCheckin(ss, officer, tgName);
+
+    sendTelegramMessage(
+      chatId,
+      "🎉 *CEK-IN PETUGAS BERHASIL!*\n\n" +
+      "Halo *" + escapeMd(tgName || officer.name) + "*!\n" +
+      "📍 Posko Anda: *" + escapeMd(officer.posko) + "*\n" +
+      "📱 Nomor Terverifikasi: `" + officer.phone + "`\n\n" +
+      "Silakan pilih menu di bawah untuk generate kode unik 6 digit (berlaku 1x pakai):",
+      { remove_keyboard: true }
+    );
+    sendTelegramMessage(
+      chatId,
+      "👇 *MENU PETUGAS POSKO " + escapeMd(officer.posko) + "*",
+      buildOfficerInlineMenu(officer.posko)
+    );
+    return;
+  }
+
+  // B2. Petugas mengirim FOTO DOKUMENTASI penyerahan hadiah
+  if ((msg.photo && msg.photo.length > 0) || (msg.document && msg.document.mime_type && msg.document.mime_type.indexOf("image/") === 0)) {
+    const officer = findOfficerByChatId(ss, chatId);
+    if (!officer) {
+      promptOfficerContactCheckin(chatId);
+      return;
+    }
+    const fileId = (msg.photo && msg.photo.length > 0)
+      ? msg.photo[msg.photo.length - 1].file_id
+      : msg.document.file_id;
+    handleOfficerPhotoUpload(ss, officer, fileId);
+    return;
+  }
+
+  // B3. Perintah teks (/start, /cekin, /menu, dll)
+  const text = String(msg.text || "").trim().toLowerCase();
+  const officer = findOfficerByChatId(ss, chatId);
+
+  if (!officer) {
+    promptOfficerContactCheckin(chatId);
+    return;
+  }
+
+  if (text === "/start" || text === "/cekin" || text === "cekin" || text === "cek in") {
+    recordOfficerCheckin(ss, officer, tgName);
+    sendTelegramMessage(
+      chatId,
+      "✅ *CEK-IN PETUGAS — POSKO " + escapeMd(officer.posko) + "*\n\n" +
+      "Halo *" + escapeMd(tgName || officer.name) + "*!\n" +
+      "🕒 Cek-In tercatat: " + escapeMd(nowWibString()) + "\n\n" +
+      "Pilih tombol di bawah untuk generate kode unik 6 digit (otomatis untuk Posko *" + escapeMd(officer.posko) + "*):",
+      buildOfficerInlineMenu(officer.posko)
+    );
+    return;
+  }
+
+  // Pesan teks lainnya -> tampilkan menu cepat
+  sendTelegramMessage(
+    chatId,
+    "📍 *POSKO " + escapeMd(officer.posko) + "*\nSilakan pilih aksi di bawah ini (atau kirim *foto* jika sedang melengkapi dokumentasi penyerahan hadiah):",
+    buildOfficerInlineMenu(officer.posko)
+  );
 }
 
-function jsonResponse(obj) {
-  return ContentService.createTextOutput(JSON.stringify(obj))
-    .setMimeType(ContentService.MimeType.JSON);
+function findOfficerByPhone(ss, normPhone) {
+  if (!normPhone) return null;
+  const sh = ensureOfficerSheet(ss);
+  const values = sh.getDataRange().getValues();
+  for (let i = 1; i < values.length; i++) {
+    const row = values[i];
+    const posko = String(row[0] || "").trim();
+    const phone = normalizePhoneID(row[1]);
+    const status = String(row[4] || "").trim().toUpperCase();
+    if (posko && phone && phone === normPhone && status === "AKTIF") {
+      return {
+        sheetRow: i + 1,
+        posko: posko,
+        normPosko: normalizePosko(posko),
+        phone: phone,
+        name: String(row[2] || "").trim(),
+        chatId: String(row[3] || "").trim()
+      };
+    }
+  }
+  return null;
+}
+
+function findOfficerByChatId(ss, chatId) {
+  const target = String(chatId || "").trim();
+  if (!target) return null;
+  const sh = ensureOfficerSheet(ss);
+  const values = sh.getDataRange().getValues();
+  for (let i = 1; i < values.length; i++) {
+    const row = values[i];
+    const posko = String(row[0] || "").trim();
+    const rowChat = String(row[3] || "").trim();
+    const status = String(row[4] || "").trim().toUpperCase();
+    if (posko && rowChat === target && status === "AKTIF") {
+      return {
+        sheetRow: i + 1,
+        posko: posko,
+        normPosko: normalizePosko(posko),
+        phone: normalizePhoneID(row[1]),
+        name: String(row[2] || "").trim(),
+        chatId: rowChat
+      };
+    }
+  }
+  return null;
+}
+
+function recordOfficerCheckin(ss, officer, tgName) {
+  const nowStr = nowWibString();
+  const officerSheet = ensureOfficerSheet(ss);
+  officerSheet.getRange(officer.sheetRow, 6).setValue(nowStr);
+  const checkinSheet = ensureCheckinSheet(ss);
+  checkinSheet.appendRow([nowStr, officer.posko, "'" + officer.phone, tgName || officer.name, officer.chatId]);
+}
+
+function generateUnique6DigitOtp(otpSheet) {
+  const values = otpSheet.getDataRange().getValues();
+  const activeSet = {};
+  for (let i = 1; i < values.length; i++) {
+    if (String(values[i][6] || "").toUpperCase() === "ACTIVE") {
+      activeSet[String(values[i][0] || "").replace(/\D/g, "")] = true;
+    }
+  }
+  for (let attempt = 0; attempt < 50; attempt++) {
+    const code = String(Math.floor(100000 + Math.random() * 900000));
+    if (!activeSet[code]) return code;
+  }
+  return String(Math.floor(100000 + Math.random() * 900000));
+}
+
+function countPendingPhotosForPosko(ss, normPosko) {
+  const winnerSheet = ensureWinnerSheet(ss);
+  const values = winnerSheet.getDataRange().getValues();
+  let count = 0;
+  for (let i = 1; i < values.length; i++) {
+    if (normalizePosko(values[i][5]) === normPosko && String(values[i][9] || "").trim().toUpperCase() === "MENUNGGU FOTO") {
+      count++;
+    }
+  }
+  return count;
+}
+
+function issueOtpForOfficer(ss, officer, tierCode) {
+  const lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  let code = "";
+  try {
+    const otpSheet = ensureOtpSheet(ss);
+    code = generateUnique6DigitOtp(otpSheet);
+    otpSheet.appendRow([
+      "'" + code,
+      officer.posko,
+      tierCode,
+      "'" + officer.phone,
+      officer.chatId,
+      nowWibString(),
+      "ACTIVE",
+      "",
+      "",
+      ""
+    ]);
+  } finally {
+    try { lock.releaseLock(); } catch (_) {}
+  }
+
+  let tierDisplay = "Belanja < 100K";
+  let extraNote = "Berlaku *1x pakai* untuk pelanggan di Posko *" + escapeMd(officer.posko) + "*.";
+  if (tierCode === ">=100K") {
+    tierDisplay = "Belanja ≥ 100K";
+  } else if (tierCode === "TEST") {
+    tierDisplay = "🧪 MODE TEST (Simulasi)";
+    extraNote = "Mode uji coba: *TIDAK mengurangi stok* dan *TIDAK tercatat* di web / dump pemenang.";
+  }
+
+  const pendingCount = countPendingPhotosForPosko(ss, officer.normPosko);
+  const pendingNote = (pendingCount > 0 && tierCode !== "TEST")
+    ? "\n\n⚠️ _Pengingat: Ada " + pendingCount + " pemenang sebelumnya yang masih menunggu foto dokumentasi._"
+    : "";
+
+  sendTelegramMessage(
+    officer.chatId,
+    "✅ *KODE UNIK (OTP) BERHASIL DIBUAT*\n\n" +
+    "📍 Posko: *" + escapeMd(officer.posko) + "*\n" +
+    "🏷️ Kategori: *" + escapeMd(tierDisplay) + "*\n" +
+    "🔑 Kode Unik (6 Digit): `" + code + "`\n\n" +
+    "📌 " + extraNote + pendingNote,
+    buildOfficerInlineMenu(officer.posko)
+  );
+}
+
+function sendPoskoStockReport(ss, officer) {
+  const state = getLiveState(officer.posko, false);
+  if (!state.ok) {
+    sendTelegramMessage(officer.chatId, "⚠️ " + state.error);
+    return;
+  }
+  const lines = state.prizes.map(function (p) {
+    return "• " + escapeMd(p.name) + ": *" + p.qty + "*";
+  });
+  const totalRem = state.prizes.reduce(function (s, p) { return s + p.qty; }, 0);
+  const pending = countPendingPhotosForPosko(ss, officer.normPosko);
+
+  sendTelegramMessage(
+    officer.chatId,
+    "📊 *SISA STOK POSKO " + escapeMd(officer.posko) + "*\n\n" +
+    lines.join("\n") + "\n\n" +
+    "📦 Total Sisa Hadiah: *" + totalRem + "*\n" +
+    "🏆 Total Pemenang: *" + state.totalWinners + "*\n" +
+    "📸 Menunggu Foto Dokumentasi: *" + pending + "*",
+    buildOfficerInlineMenu(officer.posko)
+  );
+}
+
+function handleOfficerPhotoUpload(ss, officer, fileId) {
+  const winnerSheet = ensureWinnerSheet(ss);
+  const values = winnerSheet.getDataRange().getValues();
+
+  // Cari baris MENUNGGU FOTO paling lama untuk Posko ini (prioritaskan yang dibuat petugas ini)
+  let targetRowIdx = -1;
+  for (let i = 1; i < values.length; i++) {
+    const row = values[i];
+    if (normalizePosko(row[5]) === officer.normPosko && String(row[9] || "").trim().toUpperCase() === "MENUNGGU FOTO") {
+      if (normalizePhoneID(row[8]) === officer.phone) {
+        targetRowIdx = i;
+        break;
+      }
+      if (targetRowIdx === -1) targetRowIdx = i;
+    }
+  }
+
+  if (targetRowIdx === -1) {
+    sendTelegramMessage(
+      officer.chatId,
+      "ℹ️ Saat ini tidak ada transaksi pemenang yang menunggu foto dokumentasi di Posko *" + escapeMd(officer.posko) + "*.",
+      buildOfficerInlineMenu(officer.posko)
+    );
+    return;
+  }
+
+  const row = values[targetRowIdx];
+  const custPhone = String(row[1] || "").replace(/\D/g, "");
+  const prizeName = String(row[3] || "").trim();
+  const otpCode = String(row[6] || "").replace(/\D/g, "");
+
+  try {
+    const fileUrl = saveTelegramPhotoToDrive(fileId, officer.posko, otpCode, custPhone);
+    winnerSheet.getRange(targetRowIdx + 1, 10, 1, 2).setValues([["SELESAI", fileUrl]]);
+
+    const stillPending = countPendingPhotosForPosko(ss, officer.normPosko);
+    const nextHint = stillPending > 0
+      ? "\n\n📸 Masih ada *" + stillPending + "* pemenang lagi yang menunggu foto. Silakan kirim foto berikutnya."
+      : "\n\nSilakan generate OTP baru untuk pelanggan berikutnya 👇";
+
+    sendTelegramMessage(
+      officer.chatId,
+      "✅ *FOTO DOKUMENTASI TERSIMPAN!*\n\n" +
+      "📍 Posko: *" + escapeMd(officer.posko) + "*\n" +
+      "📱 Pelanggan: `" + custPhone + "`\n" +
+      "🎁 Hadiah: *" + escapeMd(prizeName) + "*\n" +
+      "🔑 OTP: `" + otpCode + "`\n" +
+      "🔗 Link Foto: " + fileUrl + nextHint,
+      buildOfficerInlineMenu(officer.posko)
+    );
+  } catch (err) {
+    sendTelegramMessage(
+      officer.chatId,
+      "⚠️ Gagal menyimpan foto ke Google Drive (" + escapeMd(err.message || String(err)) + "). Silakan kirim ulang foto atau pastikan izin Google Drive sudah aktif di Apps Script."
+    );
+  }
+}
+
+function getOrCreateDriveFolder(folderName, parentFolder) {
+  const iter = parentFolder
+    ? parentFolder.getFoldersByName(folderName)
+    : DriveApp.getFoldersByName(folderName);
+  if (iter.hasNext()) return iter.next();
+  return parentFolder ? parentFolder.createFolder(folderName) : DriveApp.createFolder(folderName);
+}
+
+function saveTelegramPhotoToDrive(fileId, poskoName, otpCode, custPhone) {
+  const token = getBotToken();
+  if (!token) throw new Error("TELEGRAM_BOT_TOKEN kosong");
+
+  const metaRes = UrlFetchApp.fetch("https://api.telegram.org/bot" + token + "/getFile?file_id=" + encodeURIComponent(fileId));
+  const metaJson = JSON.parse(metaRes.getContentText());
+  if (!metaJson.ok || !metaJson.result || !metaJson.result.file_path) {
+    throw new Error("Telegram getFile gagal");
+  }
+
+  const filePath = metaJson.result.file_path;
+  const imgRes = UrlFetchApp.fetch("https://api.telegram.org/file/bot" + token + "/" + filePath);
+  const blob = imgRes.getBlob();
+
+  const stamp = Utilities.formatDate(new Date(), "Asia/Jakarta", "yyyyMMdd_HHmmss");
+  const safePosko = String(poskoName || "POSKO").replace(/[^A-Za-z0-9_-]/g, "_");
+  blob.setName(stamp + "_" + safePosko + "_OTP" + (otpCode || "000000") + "_" + (custPhone || "HP") + ".jpg");
+
+  const rootFolder = getOrCreateDriveFolder(DRIVE_ROOT_FOLDER_NAME);
+  const poskoFolder = getOrCreateDriveFolder(poskoName, rootFolder);
+  const driveFile = poskoFolder.createFile(blob);
+  try {
+    driveFile.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
+  } catch (_) {}
+  return driveFile.getUrl();
+}
+
+// ============================================================================
+// TELEGRAM API WRAPPERS & UI KEYBOARDS
+// ============================================================================
+function promptOfficerContactCheckin(chatId) {
+  sendTelegramMessage(
+    chatId,
+    "👋 *Selamat Datang di Bot Petugas*\n*TELKOMSEL PESTA G.A.R.U.T.*\n\n" +
+    "Untuk keamanan, hanya nomor petugas Posko terdaftar yang bisa generate kode unik (OTP).\n\n" +
+    "👇 Tekan tombol *📱 Cek-In Petugas* di bawah untuk verifikasi nomor HP Telegram Anda:",
+    {
+      keyboard: [[{ text: "📱 Cek-In Petugas (Verifikasi Nomor HP)", request_contact: true }]],
+      resize_keyboard: true,
+      one_time_keyboard: true
+    }
+  );
+}
+
+function buildOfficerInlineMenu(poskoName) {
+  return {
+    inline_keyboard: [
+      [{ text: "🎟️ Generate OTP Belanja ≥ 100K", callback_data: "gen:100k" }],
+      [{ text: "🎫 Generate OTP Belanja < 100K", callback_data: "gen:under100k" }],
+      [{ text: "🧪 Generate OTP TEST (Simulasi)", callback_data: "gen:test" }],
+      [
+        { text: "📊 Cek Stok " + poskoName, callback_data: "stock" },
+        { text: "🔄 Cek-In", callback_data: "cekin" }
+      ]
+    ]
+  };
+}
+
+function sendTelegramMessage(chatId, text, replyMarkup) {
+  const token = getBotToken();
+  if (!token || !chatId) return;
+  const body = {
+    chat_id: String(chatId),
+    text: text,
+    parse_mode: "Markdown"
+  };
+  if (replyMarkup) body.reply_markup = replyMarkup;
+
+  UrlFetchApp.fetch("https://api.telegram.org/bot" + token + "/sendMessage", {
+    method: "post",
+    contentType: "application/json",
+    payload: JSON.stringify(body),
+    muteHttpExceptions: true
+  });
+}
+
+function answerCallbackQuery(callbackQueryId) {
+  const token = getBotToken();
+  if (!token || !callbackQueryId) return;
+  UrlFetchApp.fetch("https://api.telegram.org/bot" + token + "/answerCallbackQuery", {
+    method: "post",
+    contentType: "application/json",
+    payload: JSON.stringify({ callback_query_id: callbackQueryId }),
+    muteHttpExceptions: true
+  });
+}
+
+function formatTgName(fromObj) {
+  if (!fromObj) return "";
+  return [fromObj.first_name || "", fromObj.last_name || ""].join(" ").trim() || fromObj.username || "";
+}
+
+function escapeMd(str) {
+  return String(str || "").replace(/([_*`\[])/g, "\\$1");
 }

@@ -550,6 +550,59 @@
     </div>
   </div>
 
+  <!-- MODAL 0.5: Verifikasi Kode Unik 6 Digit dari Petugas Posko (Anti-Abuse, 1x Pakai) -->
+  <div id="otpModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4 bg-[#001A41]/88 backdrop-blur-md">
+    <div class="modal-reveal w-full max-w-md max-h-[92vh] overflow-y-auto rounded-3xl bg-white text-[#001A41] border border-[#FFE29A]/60 shadow-2xl">
+      <div class="relative px-5 sm:px-6 py-4 sm:py-5 text-white overflow-hidden"
+           style="background: linear-gradient(115deg, #B90024 0%, #ED0226 48%, #001A41 100%);">
+        <div class="relative z-10 flex items-center gap-3">
+          <div class="w-10 h-10 rounded-2xl bg-white/15 border border-[#FFE29A]/50 flex items-center justify-center text-lg shrink-0 shadow">
+            🔑
+          </div>
+          <div class="min-w-0">
+            <div id="otpPoskoBadge" class="font-tsel text-[10px] sm:text-xs font-bold uppercase tracking-wider text-[#FFE29A] truncate">
+              📍 POSKO
+            </div>
+            <h2 class="font-tsel text-lg sm:text-xl font-bold leading-tight mt-0.5">
+              Masukkan Kode Unik
+            </h2>
+          </div>
+        </div>
+      </div>
+      <div class="tsel-red-amber-stripe h-1 w-full"></div>
+
+      <form id="otpForm" class="p-5 sm:p-6 space-y-4">
+        <p class="text-xs sm:text-sm text-[#4A5568] leading-relaxed">
+          Silakan masukkan <strong class="text-[#001A41]">6 digit kode unik</strong> yang diberikan oleh petugas <strong id="otpPoskoText" class="text-[#ED0226]">Posko</strong> untuk membuka roda undian.
+        </p>
+
+        <div>
+          <label for="inputOtp" class="block font-tsel text-xs font-bold uppercase tracking-wider text-[#001A41] mb-1.5">
+            Kode Unik (6 Digit)
+          </label>
+          <input id="inputOtp" type="tel" inputmode="numeric" maxlength="6" autocomplete="one-time-code"
+            placeholder="• • • • • •"
+            class="w-full px-4 py-3.5 rounded-2xl bg-[#F6F8FB] border-2 border-[#DAE0E9] focus:border-[#ED0226] focus:bg-white focus:outline-none font-tsel text-2xl sm:text-3xl font-bold text-center tracking-[0.38em] text-[#001A41] placeholder-[#94A3B8]/70 transition" />
+          <div id="otpFeedback" class="mt-2 text-xs font-medium min-h-[18px] text-[#5E6674] text-center">
+            Kode unik berlaku 1 kali putaran saja
+          </div>
+        </div>
+
+        <div class="flex gap-2.5 pt-1">
+          <button type="button" id="btnBackToPosko"
+            class="px-4 py-3 rounded-full bg-white hover:bg-[#F6F8FB] border border-[#DAE0E9] font-tsel text-xs sm:text-sm font-bold text-[#5E6674] cursor-pointer transition whitespace-nowrap">
+            ← Ganti Posko
+          </button>
+          <button id="btnVerifyOtp" type="submit"
+            class="tsel-pill-primary flex-1 py-3 px-5 text-sm sm:text-base font-bold cursor-pointer flex items-center justify-center gap-1.5 whitespace-nowrap">
+            <span id="btnVerifyOtpText">Verifikasi &amp; Masuk</span>
+            <svg viewBox="0 0 16 16" class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 3l5 5-5 5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- MODAL 1: Notifikasi Input Nomor HP Pelanggan -->
   <div id="phoneModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4 bg-[#001A41]/75 backdrop-blur-sm">
     <div class="modal-reveal w-full max-w-md max-h-[92vh] overflow-y-auto rounded-3xl bg-white text-[#001A41] border border-[#E2E7EF] shadow-2xl">
@@ -736,8 +789,12 @@
     }));
 
     let activePosko = null;
+    let pendingPosko = null;
+    let activeOtp = null;
+    let activeOtpIsTest = false;
     let livePoskos = DEFAULT_POSKO_LIST.slice();
     let serverSupportsPosko = null; // null = checking, true = new Code.gs live, false = old Code.gs
+    let serverSupportsOtp = null;   // true once Apps Script returns otpRequired: true
     let livePrizes = [];
     let liveWinners = [];
     let totalWinnersCount = 0;
@@ -861,16 +918,17 @@
       grid.querySelectorAll(".posko-choice-btn").forEach(btn => {
         btn.addEventListener("click", () => {
           const chosen = btn.getAttribute("data-posko");
-          if (chosen) selectPosko(chosen);
+          if (chosen) promptOtpForPosko(chosen);
         });
       });
     }
 
     function openPoskoModal(allowClose = false) {
+      closeOtpModal();
       renderPoskoModalGrid();
       const modal = document.getElementById("poskoModal");
       const closeBtn = document.getElementById("btnClosePoskoModal");
-      if (allowClose && activePosko) closeBtn.classList.remove("hidden");
+      if (allowClose && activePosko && activeOtp) closeBtn.classList.remove("hidden");
       else closeBtn.classList.add("hidden");
       modal.classList.remove("hidden");
       modal.classList.add("flex");
@@ -884,11 +942,42 @@
       modal.classList.remove("flex");
     }
 
+    function promptOtpForPosko(poskoName) {
+      if (isSpinning) return;
+      audio.ensureContext();
+      pendingPosko = String(poskoName || "").trim();
+      closePoskoModal();
+      openOtpModal(pendingPosko);
+    }
+
+    function openOtpModal(poskoName) {
+      pendingPosko = String(poskoName || pendingPosko || activePosko || "").trim();
+      document.getElementById("otpPoskoBadge").textContent = "📍 POSKO " + pendingPosko.toUpperCase();
+      document.getElementById("otpPoskoText").textContent = "Posko " + pendingPosko;
+      const input = document.getElementById("inputOtp");
+      const fb = document.getElementById("otpFeedback");
+      input.value = "";
+      fb.className = "mt-2 text-xs font-medium min-h-[18px] text-[#5E6674] text-center";
+      fb.textContent = "Kode unik berlaku 1 kali putaran saja";
+      const modal = document.getElementById("otpModal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      setTimeout(() => input.focus(), 80);
+    }
+
+    function closeOtpModal() {
+      const modal = document.getElementById("otpModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
     function updatePoskoHeaderUI() {
       const label = document.getElementById("activePoskoLabel");
       const sub = document.getElementById("catalogPoskoSub");
       if (activePosko) {
-        label.textContent = "Posko " + activePosko;
+        label.textContent = activeOtpIsTest
+          ? `Posko ${activePosko} (TEST)`
+          : `Posko ${activePosko}`;
         sub.textContent = "Stok & pemenang real-time • Posko " + activePosko;
       } else {
         label.textContent = "Belum Dipilih";
@@ -896,30 +985,78 @@
       }
     }
 
-    function selectPosko(poskoName, silent = false) {
-      if (isSpinning) return;
-      audio.ensureContext();
-      const switched = activePosko && activePosko.toUpperCase() !== String(poskoName).toUpperCase();
-      activePosko = String(poskoName).trim();
-      if (switched) {
+    async function verifyOtpAndEnterPosko(rawOtp) {
+      const cleanOtp = String(rawOtp || "").replace(/\D/g, "");
+      const fb = document.getElementById("otpFeedback");
+      const btn = document.getElementById("btnVerifyOtp");
+      const btnText = document.getElementById("btnVerifyOtpText");
+
+      if (cleanOtp.length !== 6) {
+        fb.className = "mt-2 text-xs font-bold min-h-[18px] text-[#ED0226] text-center";
+        fb.textContent = "Masukkan tepat 6 digit angka kode unik dari petugas Posko.";
+        return;
+      }
+      if (!pendingPosko) {
+        openPoskoModal(false);
+        return;
+      }
+
+      btn.disabled = true;
+      btnText.textContent = "Memverifikasi...";
+      fb.className = "mt-2 text-xs font-semibold min-h-[18px] text-[#001A41] text-center";
+      fb.textContent = "Memeriksa kode unik di server Posko...";
+
+      try {
+        const res = await fetch(APPS_SCRIPT_URL, {
+          method: "POST",
+          redirect: "follow",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({ action: "verify_otp", posko: pendingPosko, otp: cleanOtp })
+        });
+        const data = await res.json();
+
+        if (!data || !data.ok) {
+          throw new Error((data && data.error) || "Kode unik tidak valid atau sudah digunakan.");
+        }
+
+        // OTP VALID! Masuk ke Posko & tampilkan data stok + pemenang Posko tersebut
+        serverSupportsPosko = true;
+        serverSupportsOtp = true;
+        activePosko = data.posko || pendingPosko;
+        activeOtp = cleanOtp;
+        activeOtpIsTest = Boolean(data.isTest);
         activeCustomerPhone = null;
+
+        updatePoskoHeaderUI();
         updatePlayerStatusUI();
-      }
-      updatePoskoHeaderUI();
-      closePoskoModal();
+        closeOtpModal();
 
-      // 1) Hidrasi instan dari cache Posko ini atau default matriks agar roda langsung muncul 0ms!
-      const cached = hydrateCachedState(activePosko);
-      if (!cached) {
-        const key = activePosko.toUpperCase();
-        const fallbackPrizes = DEFAULT_POSKO_PRIZES[key] ? DEFAULT_POSKO_PRIZES[key].map(p => ({ ...p })) : [];
-        applyStateData({ prizes: fallbackPrizes, winners: [], totalWinners: 0 }, null, false);
-      }
+        if (data.state && Array.isArray(data.state.prizes)) {
+          applyStateData(data.state);
+        } else {
+          const cached = hydrateCachedState(activePosko);
+          if (!cached) {
+            const key = activePosko.toUpperCase();
+            const fallbackPrizes = DEFAULT_POSKO_PRIZES[key] ? DEFAULT_POSKO_PRIZES[key].map(p => ({ ...p })) : [];
+            applyStateData({ prizes: fallbackPrizes, winners: [], totalWinners: 0 }, null, false);
+          }
+          fetchLiveState();
+        }
 
-      // 2) Tarik data live paling baru khusus Posko ini dari Google Sheet
-      fetchLiveState();
-      if (!silent) {
-        showToast("Posko " + activePosko + " aktif!");
+        audio.playConfirmChime();
+        showToast(activeOtpIsTest
+          ? `Mode TEST aktif di Posko ${activePosko} (stok tidak berkurang)`
+          : `Kode terverifikasi! Selamat bermain di Posko ${activePosko}.`
+        );
+      } catch (err) {
+        fb.className = "mt-2 text-xs font-bold min-h-[18px] text-[#ED0226] text-center";
+        const msg = err && err.message ? err.message : "Gagal memverifikasi kode unik.";
+        fb.textContent = msg.includes("Unknown action")
+          ? "Apps Script belum di-Deploy versi terbaru (Code.gs Bot Telegram OTP)."
+          : msg;
+      } finally {
+        btn.disabled = false;
+        btnText.textContent = "Verifikasi & Masuk";
       }
     }
 
@@ -934,7 +1071,9 @@
         if (!res.ok) throw new Error("Gagal sinkronisasi data.");
         const data = await res.json();
 
-        // Deteksi apakah Google Apps Script sudah di-deploy versi Multi-Posko terbaru
+        if (typeof data.otpRequired === "boolean") {
+          serverSupportsOtp = data.otpRequired;
+        }
         if (Array.isArray(data.poskos)) {
           serverSupportsPosko = true;
           livePoskos = data.poskos;
@@ -944,7 +1083,6 @@
             applyStateData(data);
           }
         } else {
-          // Server masih menjalankan Apps Script versi lama (belum di-update New version)
           serverSupportsPosko = false;
         }
       } catch (err) {
@@ -1605,9 +1743,10 @@
     function startSpin() {
       if (isSpinning) return;
       if (!activePosko) { openPoskoModal(false); return; }
+      if (!activeOtp) { openOtpModal(activePosko); return; }
       if (!activeCustomerPhone) { openPhoneModal(); return; }
       if (serverSupportsPosko === false) {
-        showToast("Silakan update Apps Script (Deploy New version) agar stok per Posko aktif.", true);
+        showToast("Silakan update Apps Script (Deploy New version) agar sistem Posko & OTP aktif.", true);
         return;
       }
       if (livePrizes.length === 0 || livePrizes.every(p => p.qty <= 0)) {
@@ -1652,12 +1791,12 @@
         method: "POST",
         redirect: "follow",
         headers: { "Content-Type": "text/plain;charset=utf-8" },
-        body: JSON.stringify({ action: "spin", phone: activeCustomerPhone, posko: activePosko })
+        body: JSON.stringify({ action: "spin", phone: activeCustomerPhone, posko: activePosko, otp: activeOtp })
       })
         .then(res => res.json())
         .then(data => {
           if (!data || !data.ok) throw new Error((data && data.error) || "Gagal memproses undian.");
-          if (!data.posko) throw new Error("Apps Script belum di-update ke versi Multi-Posko (Deploy New version).");
+          if (!data.posko) throw new Error("Apps Script belum di-update ke versi Multi-Posko + OTP (Deploy New version).");
           spinResult = data;
         })
         .catch(err => {
@@ -1760,7 +1899,11 @@
     function finishSpin(spinResult) {
       isSpinning = false;
       document.getElementById("hubLabel").textContent = "SPIN";
-      const { wonPrize, maskedPhone, totalPrizes, state: updatedState } = spinResult;
+      // OTP 1x pakai langsung hangus begitu spin selesai!
+      activeOtp = null;
+      activeOtpIsTest = false;
+
+      const { wonPrize, maskedPhone, totalPrizes, state: updatedState, isTest } = spinResult;
       const ratio = (wonPrize.rank - 1) / Math.max(1, (totalPrizes || 8) - 1);
 
       if (wonPrize.rank === 1 || ratio <= 0.22) bulbMode = "win-high";
@@ -1771,8 +1914,10 @@
       audio.playWinMusic(wonPrize.rank, totalPrizes);
       triggerWinConfetti(wonPrize.rank, totalPrizes);
 
-      applyStateData(updatedState, wonPrize.name);
-      showWinModal(wonPrize, maskedPhone);
+      if (updatedState) {
+        applyStateData(updatedState, isTest ? null : wonPrize.name, !isTest);
+      }
+      showWinModal(wonPrize, maskedPhone, Boolean(isTest));
     }
 
     // =========================================================================
@@ -1907,24 +2052,42 @@
       return true;
     }
 
-    function showWinModal(wonPrize, maskedPhone) {
+    function showWinModal(wonPrize, maskedPhone, isTest = false) {
       const modal = document.getElementById("winModal");
       const badge = document.getElementById("winPoskoBadge");
-      if (badge) badge.textContent = activePosko ? `📍 POSKO ${activePosko}` : "📍 POSKO";
+      if (badge) {
+        badge.textContent = isTest
+          ? `🧪 SIMULASI TEST • POSKO ${activePosko || ""}`
+          : (activePosko ? `📍 POSKO ${activePosko}` : "📍 POSKO");
+      }
       document.getElementById("winPrizeName").textContent = wonPrize.name;
-      document.getElementById("winCustomerPhone").textContent = maskedPhone;
-      document.getElementById("winRemainingInfo").textContent = `Sisa hadiah ini di Posko ${activePosko || ""}: ${wonPrize.remainingQty}`;
-      document.getElementById("winBanner").textContent = wonPrize.rank === 1
-        ? "🏆 SELAMAT! GRAND PRIZE PESTA G.A.R.U.T. 🏆"
-        : "✨ SELAMAT PEMENANG PESTA G.A.R.U.T. ✨";
+      document.getElementById("winCustomerPhone").textContent = isTest ? "SIMULASI (TEST)" : maskedPhone;
+      document.getElementById("winRemainingInfo").textContent = isTest
+        ? "Mode TEST: Stok hadiah & data pemenang tidak berubah"
+        : `Sisa hadiah ini di Posko ${activePosko || ""}: ${wonPrize.remainingQty}`;
+      document.getElementById("winBanner").textContent = isTest
+        ? "🧪 HASIL SIMULASI TEST PESTA G.A.R.U.T. 🧪"
+        : (wonPrize.rank === 1
+          ? "🏆 SELAMAT! GRAND PRIZE PESTA G.A.R.U.T. 🏆"
+          : "✨ SELAMAT PEMENANG PESTA G.A.R.U.T. ✨");
       modal.classList.remove("hidden"); modal.classList.add("flex");
     }
 
     function closeWinModal() {
       const modal = document.getElementById("winModal");
       modal.classList.add("hidden"); modal.classList.remove("flex");
-      bulbMode = "idle"; activeCustomerPhone = null;
+      bulbMode = "idle";
+      activeCustomerPhone = null;
+      activeOtp = null;
+      activeOtpIsTest = false;
       updatePlayerStatusUI();
+      updatePoskoHeaderUI();
+      // Pelanggan berikutnya wajib input kode unik baru dari petugas Posko (OTP 1x pakai)
+      if (activePosko) {
+        openOtpModal(activePosko);
+      } else {
+        openPoskoModal(false);
+      }
     }
 
     let toastTimer = null;
@@ -1949,6 +2112,17 @@
       if (!isSpinning) openPoskoModal(true);
     });
     document.getElementById("btnClosePoskoModal").addEventListener("click", closePoskoModal);
+    document.getElementById("btnBackToPosko").addEventListener("click", () => {
+      closeOtpModal();
+      openPoskoModal(Boolean(activePosko && activeOtp));
+    });
+    document.getElementById("inputOtp").addEventListener("input", (e) => {
+      e.target.value = e.target.value.replace(/\D/g, "").slice(0, 6);
+    });
+    document.getElementById("otpForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      verifyOtpAndEnterPosko(document.getElementById("inputOtp").value);
+    });
 
     document.getElementById("phoneForm").addEventListener("submit", (e) => {
       e.preventDefault();
@@ -1984,10 +2158,10 @@
     updatePlayerStatusUI();
     updatePoskoHeaderUI();
 
-    // Cek apakah link langsung menyertakan ?posko=... (opsional); jika tidak, munculkan pemilih Posko terlebih dahulu!
+    // Cek apakah link langsung menyertakan ?posko=... (tetap wajib input Kode Unik 6 digit anti-abuse!)
     const urlPoskoParam = new URLSearchParams(window.location.search).get("posko");
     if (urlPoskoParam && urlPoskoParam.trim()) {
-      selectPosko(urlPoskoParam.trim(), true);
+      promptOtpForPosko(urlPoskoParam.trim());
     } else {
       openPoskoModal(false);
     }
